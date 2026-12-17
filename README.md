@@ -1,6 +1,8 @@
 # Essensplanung – Januar 2027
 
-Ein strukturierter, alltagstauglicher Monats-Essensplan für **Januar 2027 (31 Tage)**, zugeschnitten auf eine **Frau (aktuell ca. 72 kg)**, die **ab und zu joggen geht** (2–3× pro Woche), ein **nachhaltiges Kaloriendefizit** halten möchte und dabei Wert auf **sehr viel Protein** sowie **ausreichend Kohlenhydrate für Laufenergie** legt.
+Ein strukturierter, alltagstauglicher Monats-Essensplan für **Januar 2027 (31 Tage)**, zugeschnitten auf eine **Frau (aktuell ca. 72 kg)**, die **ab und zu joggen geht** (2–3× pro Woche), ein **nachhaltiges Kaloriendefizit** halten möchte und sich **tendenziell pescetarisch** ernährt (**viel Fisch & vegetarische High-Protein-Quellen, ab und zu Hähnchen, kein rotes Fleisch**).
+
+> **Interaktive Übersicht:** Öffne [`index.html`](index.html) im Browser für die visuelle Wochenansicht mit empfohlenen Uhrzeiten, Rezepten, Nährwertbalken und abhakbaren Einkaufslisten.
 
 ---
 
@@ -8,8 +10,8 @@ Ein strukturierter, alltagstauglicher Monats-Essensplan für **Januar 2027 (31 T
 
 | Tagestyp | Rhythmus (Beispiel) | Kalorien | Protein | Kohlenhydrate | Fett |
 | :--- | :--- | :---: | :---: | :---: | :---: |
-| **Ruhetag** | Mo, Mi, Fr, Sa | **~1.600 kcal** | **135–145 g** (~1,9–2,0 g/kg) | **145–165 g** | **45–52 g** |
-| **Lauftag** | Di, Do, So | **~1.780 kcal** | **135–145 g** (~1,9–2,0 g/kg) | **190–215 g** | **45–50 g** |
+| **Ruhetag** | Mo, Mi, Fr, Sa | **~1.635 kcal** | **~147 g** (~2,0 g/kg) | **~159 g** | **~46 g** |
+| **Lauftag** | Di, Do, So | **~1.800 kcal** | **~139 g** (~1,95 g/kg) | **~220 g** | **~41 g** |
 
 > **Flexibilität im Alltag:** Die Tage im Plan lassen sich innerhalb einer Woche frei tauschen. Wenn du statt Dienstag am Mittwoch joggst, tausche einfach den Lauftag mit dem Ruhetag — oder ergänze an einem Ruhetag den Pre-Run-Snack (+150–180 kcal aus schnellen Kohlenhydraten), falls du spontan laufen gehst.
 
@@ -19,6 +21,7 @@ Ein strukturierter, alltagstauglicher Monats-Essensplan für **Januar 2027 (31 T
 
 ```text
 essensplanung/
+├── index.html                             # Interaktive HTML-Visualisierung (Wochen, Uhrzeiten, Rezepte, Makros)
 ├── README.md                              # Übersicht & Schnellstart
 ├── grundlagen/
 │   └── naehrwerte-und-strategie.md        # Berechnung, Carb-Cycling, Lauf-Timing & Tauschliste

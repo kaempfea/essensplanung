@@ -1,48 +1,44 @@
 # Start-Wochenende: Fr 01.01. – So 03.01.2027
 
-Ein entspannter Einstieg ins neue Jahr mit einfachen, wintertauglichen Gerichten und einem ersten lockeren Lauf am Sonntag.
+**Wochenfokus:** Entspannter Einstieg ins neue Jahr mit warmen Wintergerichten, Fisch-Klassikern und dem ersten lockeren Lauf am Sonntag.
 
-**Übersicht:**
-- **Ruhetage:** Fr 01.01., Sa 02.01. (~1.600 kcal)
-- **Lauftag:** So 03.01. (~1.780 kcal)
-- **Einkaufsliste:** [Einkaufsliste Start-Wochenende](../einkaufslisten/start-wochenende.md)
+- **Ernährungsform:** Pescetarisch + ab und zu Hähnchen (kein rotes Fleisch)
+- **Einkaufsliste:** [Einkaufsliste Start (01.–03.01.)](../einkaufslisten/start-wochenende.md)
 
 ---
 
 ## Freitag, 01.01.2027 — Ruhetag
 
-| Mahlzeit | Gericht & Zutaten | kcal | P (g) | K (g) | F (g) |
-| :--- | :--- | :---: | :---: | :---: | :---: |
-| **Frühstück** | **Winter-Skyr-Bowl:** 250 g Skyr natur, 50 g Haferflocken, 100 g TK-Beeren (warm), 10 g Walnüsse, Zimt | 440 | 37 | 49 | 10 |
-| **Mittagessen** | **Rote-Linsen-Kokos-Suppe mit Skyr-Klecks:** 75 g rote Linsen (trocken), 150 g Möhren, 100 g Tomaten stückig, 40 ml leichte Kokosmilch, 100 g Skyr als Topping, 1 Scheibe Vollkornbrot (50 g), Ingwer & Curry | 505 | 35 | 70 | 8 |
-| **Snack** | **Quark-Apfel:** 200 g Magerquark, 1 Apfel (150 g), 10 g gehackte Mandeln, Zimt | 275 | 27 | 28 | 6 |
-| **Abendessen** | **Hähnchen-Gemüse-Pfanne:** 160 g Hähnchenbrust, 250 g Brokkoli & Paprika, 200 g Kartoffeln (als Wedges aus dem Ofen), 1 EL Olivenöl (10 g), Kräuter | 405 | 44 | 31 | 12 |
-| **Tagessumme** | | **1.625** | **143** | **178** | **36** |
-
-> *Hinweis:* Wenn du 1 EL Olivenöl oder 15 g Nüsse mehr für etwas mehr Fett möchtest, kannst du am Mittag 1 Scheibe Brot weglassen (ca. -105 kcal) und 15 g Nüsse ergänzen.
+| Uhrzeit | Mahlzeit | Gericht & Zutaten | kcal | P (g) | K (g) | F (g) |
+| :---: | :--- | :--- | :---: | :---: | :---: | :---: |
+| 08:30 | **Frühstück** | **Winter-Skyr-Bowl:** 250 g Skyr natur, 50 g Haferflocken, 100 g TK-Beeren (warm), 10 g Walnüsse, Zimt | 435 | 37 | 49 | 10 |
+| 13:00 | **Mittagessen** | **Rote-Linsen-Kokos-Suppe mit Skyr:** 75 g rote Linsen (trocken), 150 g Möhren, 100 g stückige Tomaten, 40 ml leichte Kokosmilch, 100 g Skyr, 1 Scheibe Vollkornbrot (50 g), Ingwer & Curry | 485 | 35 | 68 | 8 |
+| 16:15 | **Snack** | **Quark-Apfel mit Mandeln:** 200 g Magerquark, 1 Apfel (150 g), 15 g gehackte Mandeln, Zimt | 305 | 28 | 28 | 9 |
+| 19:15 | **Abendessen** | **Ofen-Kabeljau mit Kartoffel-Wedges & Brokkoli:** 180 g Kabeljaufilet, 220 g Kartoffeln, 200 g Brokkoli, 1 EL Olivenöl (10 g), Zitrone & Kräuter | 450 | 42 | 41 | 13 |
+| | **Tagessumme** | | **1.675** | **142** | **186** | **40** |
 
 ---
 
 ## Samstag, 02.01.2027 — Ruhetag
 
-| Mahlzeit | Gericht & Zutaten | kcal | P (g) | K (g) | F (g) |
-| :--- | :--- | :---: | :---: | :---: | :---: |
-| **Frühstück** | **Herzhaftes Rührei-Brot:** 2 Eier (M) + 100 g körniger Frischkäse light verrührt, 2 Scheiben Vollkornbrot (100 g), 150 g Tomate & Gurke, 1 TL Rapsöl (5 g) | 505 | 36 | 47 | 19 |
-| **Mittagessen** | **Linsen-Suppe (Meal-Prep vom Freitag) + Puten-Upgrade:** 70 g rote Linsen (trocken), 150 g Möhren, 100 g Tomaten stückig, 120 g gebratene Putenbruststreifen, 1 TL Olivenöl (5 g) | 455 | 49 | 47 | 8 |
-| **Snack** | **Beeren-Skyr:** 250 g Skyr natur, 100 g TK-Beeren, 10 g Leinsamen | 245 | 30 | 19 | 5 |
-| **Abendessen** | **Ofenlachs mit Ofenkartoffeln & Spinat:** 130 g Lachsfilet, 220 g Kartoffeln, 200 g Blattspinat, 1 TL Olivenöl (5 g), Zitrone | 435 | 34 | 36 | 17 |
-| **Tagessumme** | | **1.640** | **149** | **149** | **49** |
+| Uhrzeit | Mahlzeit | Gericht & Zutaten | kcal | P (g) | K (g) | F (g) |
+| :---: | :--- | :--- | :---: | :---: | :---: | :---: |
+| 08:30 | **Frühstück** | **Cremiges Rührei-Vollkornbrot:** 2 Eier (M), 100 g körniger Frischkäse light, 2 Scheiben Vollkornbrot (100 g), 150 g Tomate & Gurke, 1 TL Rapsöl (5 g) | 500 | 36 | 46 | 19 |
+| 13:00 | **Mittagessen** | **Rote-Linsen-Suppe (Meal-Prep) mit Garnelen:** 70 g rote Linsen (trocken), 150 g Möhren, 100 g stückige Tomaten, 140 g Garnelen, 1 TL Olivenöl (5 g), Knoblauch | 450 | 46 | 48 | 8 |
+| 16:15 | **Snack** | **Beeren-Skyr mit Leinsamen:** 250 g Skyr natur, 100 g TK-Beeren, 10 g geschrotete Leinsamen | 240 | 30 | 19 | 5 |
+| 19:15 | **Abendessen** | **Ofenlachs mit Ofenkartoffeln & Spinat:** 130 g Lachsfilet, 200 g Kartoffeln, 200 g Blattspinat, 1 TL Olivenöl (5 g), Zitrone | 460 | 34 | 34 | 21 |
+| | **Tagessumme** | | **1.650** | **146** | **147** | **53** |
 
 ---
 
-## Sonntag, 03.01.2027 — Lauftag (lockerer Einstiegslauf, 30–45 Min.)
+## Sonntag, 03.01.2027 — Lauftag (11:15 Uhr · Lockerer Einstiegslauf (30–45 Min.))
 
-| Mahlzeit | Gericht & Zutaten | kcal | P (g) | K (g) | F (g) |
-| :--- | :--- | :---: | :---: | :---: | :---: |
-| **Frühstück** | **Warmes Protein-Porridge:** 65 g Haferflocken, 250 g Magerquark (untergerührt nach dem Kochen), 1 Apfel (150 g) gerieben, 10 g Mandelmus, Zimt | 540 | 41 | 71 | 10 |
-| **Pre-Run-Snack** | **Lauf-Energie (30–45 Min. vor dem Lauf):** 1 Banane (110 g) + 2 Reiswaffeln mit 1 TL Honig (10 g) | 195 | 2 | 44 | 1 |
-| **Mittagessen (Post-Run)** | **Vollkornpasta mit Thunfisch-Tomaten-Soße:** 80 g Vollkornnudeln (roh), 1 Dose Thunfisch im eigenen Saft (150 g), 200 g passierte Tomaten, 150 g Zucchini, 1 TL Olivenöl (5 g), Knoblauch & Basilikum | 565 | 51 | 68 | 9 |
-| **Abendessen** | **Körniger Frischkäse-Ofenkartoffel-Teller:** 250 g Kartoffeln, 200 g körniger Frischkäse light, 120 g Hähnchenbruststreifen, 200 g Brokkoli, 1 EL Olivenöl (10 g) | 495 | 46 | 44 | 15 |
-| **Tagessumme** | | **1.795** | **140** | **227** | **35** |
+| Uhrzeit | Mahlzeit | Gericht & Zutaten | kcal | P (g) | K (g) | F (g) |
+| :---: | :--- | :--- | :---: | :---: | :---: | :---: |
+| 08:30 | **Frühstück** | **Warmes Apfel-Zimt-Protein-Porridge:** 65 g Haferflocken, 250 g Magerquark, 1 Apfel (150 g) gerieben, 10 g Mandelmus, Zimt | 545 | 41 | 71 | 11 |
+| 10:30 | **Pre-Run-Snack** | **Lauf-Energie vor dem Start:** 1 Banane (110 g), 2 Reiswaffeln mit 1 TL Honig (10 g) | 195 | 2 | 44 | 1 |
+| 13:00 | **Mittagessen** | **Vollkornpasta mit Thunfisch-Tomaten-Soße:** 80 g Vollkornnudeln (roh), 1 Dose Thunfisch im eigenen Saft (150 g), 200 g passierte Tomaten, 150 g Zucchini, 1 TL Olivenöl (5 g), Knoblauch | 560 | 52 | 68 | 9 |
+| 18:45 | **Abendessen** | **Ofenkartoffel mit Hähnchen & Hüttenkäse:** 240 g Kartoffeln, 130 g Hähnchenbrust, 200 g körniger Frischkäse light, 200 g Brokkoli, 1 EL Olivenöl (10 g) | 540 | 60 | 44 | 14 |
+| | **Tagessumme** | | **1.840** | **155** | **227** | **35** |
 
-> *Tipp:* Abends für Montag gleich 1 Portion Hähnchenbrust extra mitbraten, dann ist das Mittagessen am Montag in 5 Minuten fertig.
+---

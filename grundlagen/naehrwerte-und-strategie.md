@@ -61,35 +61,35 @@ Diese Übersicht erklärt die Berechnung hinter dem Essensplan für Januar 2027 
 - **Trinkmenge:** Mindestens **2,0–2,5 Liter** Wasser oder ungesüßten Tee pro Tag; an Lauftagen zusätzlich ca. **500 ml pro 30–45 Min. Laufen**.
 - **Elektrolyte:** Nach schweißtreibenden Läufen eine Prise Salz ans Essen oder ins Wasser geben.
 - **Eisen, Vitamin D & Omega-3 (besonders relevant für Läuferinnen):**
-  - Der Plan enthält regelmäßig eisenreiche Quellen (Rinderhack mager, Linsen, Hafer, Spinat, Kürbiskerne) in Kombination mit Vitamin C (Paprika, Beeren, Zitrone).
+  - Da kein rotes Fleisch im Plan ist, liefert die Kombination aus **Linsen, Haferflocken, Spinat, Kürbiskernen, Eiern und Fisch** gemeinsam mit Vitamin C (Paprika, Beeren, Zitrone) sehr gut verfügbares Eisen.
   - Im Januar (Winter in Deutschland) ist die Sonneneinstrahlung gering — Vitamin D3 ggf. ärztlich prüfen lassen.
-  - 1–2× pro Woche fettreicher Fisch (Lachs/Forelle) oder Algenöl für Omega-3.
+  - Durch den hohen Fischanteil (Lachs, Forelle, Kabeljau, Seelachs, Thunfisch, Garnelen) ist die **Omega-3-Versorgung** hervorragend abgedeckt.
 
 ---
 
 ## 5. Praktische Meal-Prep-Strategie
 
 Damit du nicht jeden Tag zweimal aufwendig kochen musst:
-1. **Doppelte Abendessen-Strategie:** Viele warme Abendessen lassen sich in doppelter Menge kochen und am nächsten Tag als Mittagessen (oder in 2 Tagen Abstand) essen.
-2. **Protein-Basis vorbereiten (Sonntag & Mittwoch):** 300–400 g Hähnchenbrust im Ofen backen oder Eier vorkochen — spart unter der Woche enorm Zeit.
-3. **TK-Gemüse nutzen:** Tiefkühl-Brokkoli, -Erbsen, -Spinat und -Beeren sind nährstoffreich, sofort einsatzbereit und verhindern Lebensmittelverschwendung.
-4. **Standard-Frühstück:** Skyr/Magerquark-Bowls, Overnight Oats und Protein-Porridge sind in 3–5 Minuten fertig (oder abends vorbereitet).
+1. **Doppelte Mittags-/Abendessen-Strategie:** Linsensuppe, Currys und Chili sin Carne lassen sich in doppelter Menge kochen und am Folgetag (mit Reis für den Lauftag) genießen.
+2. **Protein-Basis vorbereiten:** Eier vorkochen, Overnight Oats für 2 Tage ansetzen und TK-Fisch (Lachs, Kabeljau, Garnelen) immer griffbereit im Gefrierfach haben.
+3. **TK-Gemüse nutzen:** Tiefkühl-Brokkoli, -Erbsen, -Edamame, -Spinat und -Beeren sind nährstoffreich, sofort einsatzbereit und verhindern Lebensmittelverschwendung.
+4. **Standard-Frühstück:** Skyr/Magerquark-Bowls, Overnight Oats und Protein-Porridge sind in 3–5 Minuten fertig.
 
 ---
 
 ## 6. Tauschliste (1:1 austauschen)
 
-Du magst eine Zutat nicht oder hast etwas anderes im Kühlschrank? Diese Bausteine haben sehr ähnliche Nährwerte:
+Du magst eine Zutat nicht oder hast etwas anderes im Kühlschrank? Diese Bausteine haben sehr ähnliche Nährwerte (pescetarisch + ab und zu Hähnchen):
 
 ### Proteinquellen (je ca. 25–30 g Protein)
-- 130 g Hähnchen- oder Putenbrust (roh)
-- 130 g mageres Rinderfilet / Tatar (5 % Fett)
-- 150 g Kabeljau, Seelachs oder Garnelen (roh)
-- 120 g Lachsfilet (etwas fettreicher → dafür 1 TL Öl weglassen)
-- 250 g Magerquark oder 250 g Skyr natur
-- 200 g körniger Frischkäse (light, 0,4–0,8 % Fett)
-- 150 g Räuchertofu oder 180 g Naturtofu (etwas mehr Fett → ½–1 TL Öl weniger)
+- 160–180 g Kabeljau, Seelachs oder Garnelen (roh/TK)
+- 130 g Lachsfilet oder geräuchertes Forellenfilet (etwas fettreicher → dafür 1 TL Öl weglassen)
+- 100 g Räucherlachs + 100 g körniger Frischkäse light
 - 1 Dose Thunfisch im eigenen Saft (150 g Abtropfgewicht)
+- 130 g Hähnchenbrust (roh, wenn gewünscht)
+- 250 g Magerquark oder 250 g Skyr natur
+- 200 g körniger Frischkäse light (0,4–0,8 % Fett)
+- 150 g Räuchertofu oder 180 g Naturtofu (etwas mehr Fett → ½–1 TL Öl weniger)
 - 30 g Whey- oder veganes Proteinpulver (falls es schnell gehen muss)
 
 ### Kohlenhydratquellen (je ca. 40–45 g Carbs)

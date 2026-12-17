@@ -34,16 +34,16 @@ Alle Gerichte im Monatsplan sind bewusst einfach gehalten und brauchen in der Re
 1. Zwiebel, Knoblauch und Ingwer fein würfeln und in 1 TL Öl mit 1 TL Currypulver kurz andünsten.
 2. Gewürfelte Möhren und abgespülte rote Linsen dazugeben, mit stückigen Tomaten + ca. 350 ml Gemüsebrühe (pro Portion) ablöschen.
 3. 12–15 Minuten köcheln lassen, bis die Linsen weich sind. Nach Belieben leicht anpürieren, mit Kokosmilch, Salz, Pfeffer und Zitronensaft abschmecken.
-4. Mit Skyr-Klecks (und am zweiten Tag ggf. mit gebratenen Putenstreifen oder Reis) servieren.
+4. Mit Skyr-Klecks (und am zweiten Tag ggf. mit gebratenen Garnelen oder Reis) servieren.
 
-### 6. Blech-Ofengericht (Hähnchen/Lachs + Kartoffeln/Süßkartoffeln + Gemüse)
+### 6. Blech-Ofengericht (Lachs/Kabeljau/Hähnchen + Kartoffeln/Süßkartoffeln + Gemüse)
 1. Backofen auf **200 °C Ober-/Unterhitze (180 °C Umluft)** vorheizen.
 2. Kartoffeln oder Süßkartoffeln in mundgerechte Spalten/Würfel schneiden, mit der Hälfte des Öls, Salz, Paprika edelsüß und Rosmarin mischen und 15 Minuten vorbacken.
-3. Brokkoli/Gemüse sowie gewürzte Hähnchenbrust (oder Lachsfilet) mit dem restlichen Öl aufs Blech geben und weitere **15–18 Minuten** garen (Lachs eher 12–14 Min., damit er saftig bleibt).
+3. Brokkoli/Gemüse sowie gewürztes Fischfilet (oder Hähnchenbrust) mit dem restlichen Öl aufs Blech geben und weitere **13–16 Minuten** garen (Lachs & Kabeljau eher 12–14 Min., damit der Fisch saftig bleibt).
 
 ### 7. Schnelle High-Protein-Pasta / Gnocchi-Pfanne
 1. Vollkorn- oder Linsennudeln bissfest kochen (etwas Nudelwasser aufheben!).
-2. Währenddessen Hähnchen, Pute, Garnelen oder mageres Rinderhack anbraten, Gemüse (Spinat, Zucchini, Kirschtomaten) kurz mitgaren.
+2. Währenddessen Garnelen, Lachs, Kabeljau oder Thunfisch kurz anbraten bzw. erwärmen und Gemüse (Spinat, Zucchini, Kirschtomaten) kurz mitgaren.
 3. Mit passierten Tomaten (oder körnigem Frischkäse + 3 EL Nudelwasser für eine cremige Soße ohne Sahne) ablöschen, würzen und Nudeln/Gnocchi darin schwenken.
 
 ### 8. Räuchertofu knusprig braten (Wok & Bowls)
