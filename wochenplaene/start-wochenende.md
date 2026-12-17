@@ -3,19 +3,19 @@
 **Wochenfokus:** Entspannter Einstieg ins neue Jahr mit warmen Wintergerichten, Fisch-Klassikern und dem ersten lockeren Lauf am Sonntag.
 
 - **Ernährungsform:** Pescetarisch + ab und zu Hähnchen (kein rotes Fleisch)
+- **Tagesrhythmus:** Mo–Fr ohne Frühstück (1. Mahlzeit ab **11:30 Uhr**) · Sa–So entspanntes Frühstück ab **08:30 Uhr**
 - **Einkaufsliste:** [Einkaufsliste Start (01.–03.01.)](../einkaufslisten/start-wochenende.md)
 
 ---
 
-## Freitag, 01.01.2027 — Ruhetag
+## Freitag, 01.01.2027 — Ruhetag · *Start 11:30 Uhr (ohne Frühstück)*
 
 | Uhrzeit | Mahlzeit | Gericht & Zutaten | kcal | P (g) | K (g) | F (g) |
 | :---: | :--- | :--- | :---: | :---: | :---: | :---: |
-| 08:30 | **Frühstück** | **Winter-Skyr-Bowl:** 250 g Skyr natur, 50 g Haferflocken, 100 g TK-Beeren (warm), 10 g Walnüsse, Zimt | 435 | 37 | 49 | 10 |
-| 13:00 | **Mittagessen** | **Rote-Linsen-Kokos-Suppe mit Skyr:** 75 g rote Linsen (trocken), 150 g Möhren, 100 g stückige Tomaten, 40 ml leichte Kokosmilch, 100 g Skyr, 1 Scheibe Vollkornbrot (50 g), Ingwer & Curry | 485 | 35 | 68 | 8 |
-| 16:15 | **Snack** | **Quark-Apfel mit Mandeln:** 200 g Magerquark, 1 Apfel (150 g), 15 g gehackte Mandeln, Zimt | 305 | 28 | 28 | 9 |
-| 19:15 | **Abendessen** | **Ofen-Kabeljau mit Kartoffel-Wedges & Brokkoli:** 180 g Kabeljaufilet, 220 g Kartoffeln, 200 g Brokkoli, 1 EL Olivenöl (10 g), Zitrone & Kräuter | 450 | 42 | 41 | 13 |
-| | **Tagessumme** | | **1.675** | **142** | **186** | **40** |
+| 11:30 | **Mittagessen (1. Mahlzeit)** | **Rote-Linsen-Kokos-Suppe mit Skyr:** 75 g rote Linsen (trocken), 150 g Möhren, 100 g stückige Tomaten, 40 ml leichte Kokosmilch, 100 g Skyr, 1 Scheibe Vollkornbrot (50 g), Ingwer & Curry, 120 g Skyr-Topping extra, 15 g Kürbiskerne | 640 | 51 | 75 | 15 |
+| 15:30 | **Nachmittags-Bowl** | **Winter-Skyr-Bowl:** 250 g Skyr natur, 50 g Haferflocken, 100 g TK-Beeren (warm), 10 g Walnüsse, Zimt | 435 | 37 | 49 | 10 |
+| 19:00 | **Abendessen** | **Ofen-Kabeljau mit Kartoffel-Wedges & Brokkoli:** 180 g Kabeljaufilet, 220 g Kartoffeln, 200 g Brokkoli, 1 EL Olivenöl (10 g), Zitrone & Kräuter, 150 g Magerquark mit Kräutern oder Beeren als Dessert | 560 | 60 | 49 | 14 |
+| | **Tagessumme** | | **1.635** | **148** | **173** | **39** |
 
 ---
 

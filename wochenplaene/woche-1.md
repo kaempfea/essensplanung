@@ -3,67 +3,65 @@
 **Wochenfokus:** Schnelle Alltags- & Bürogerichte mit viel Fisch, Skyr & Hülsenfrüchten — dazu 2× Hähnchen und 3 gezielte Lauftage.
 
 - **Ernährungsform:** Pescetarisch + ab und zu Hähnchen (kein rotes Fleisch)
+- **Tagesrhythmus:** Mo–Fr ohne Frühstück (1. Mahlzeit ab **11:30 Uhr**) · Sa–So entspanntes Frühstück ab **08:30 Uhr**
 - **Einkaufsliste:** [Einkaufsliste Woche 1 (04.–10.01.)](../einkaufslisten/woche-1.md)
 
 ---
 
-## Montag, 04.01.2027 — Ruhetag
+## Montag, 04.01.2027 — Ruhetag · *Start 11:30 Uhr (ohne Frühstück)*
 
 | Uhrzeit | Mahlzeit | Gericht & Zutaten | kcal | P (g) | K (g) | F (g) |
 | :---: | :--- | :--- | :---: | :---: | :---: | :---: |
-| 07:45 | **Frühstück** | **Overnight Oats Beere-Chia:** 50 g Haferflocken, 250 g Skyr natur, 100 g TK-Beeren, 10 g Chiasamen, Zimt | 430 | 38 | 49 | 9 |
-| 12:45 | **Mittagessen** | **Räucherlachs-Hüttenkäse-Wrap:** 1 Vollkorn-Wrap (62 g), 100 g Räucherlachs, 150 g körniger Frischkäse light, 150 g Salat, Gurke & Paprika, Dill & Zitronensaft | 485 | 48 | 39 | 15 |
-| 16:00 | **Snack** | **Magerquark mit Apfel & Mandeln:** 150 g Magerquark, 1 Apfel (150 g), 15 g Mandeln, Zimt | 270 | 22 | 27 | 8 |
-| 19:00 | **Abendessen** | **Seelachs mit Kartoffelstampf & Erbsen:** 180 g Seelachsfilet, 220 g Kartoffeln, 100 g TK-Erbsen, 1 EL Olivenöl (10 g), Dill & Zitrone | 455 | 44 | 43 | 12 |
-| | **Tagessumme** | | **1.640** | **152** | **158** | **44** |
+| 11:30 | **Mittagessen (1. Mahlzeit)** | **Räucherlachs-Hüttenkäse-Wrap:** 1 Vollkorn-Wrap (62 g), 100 g Räucherlachs, 150 g körniger Frischkäse light, 150 g Salat, Gurke & Paprika, Dill & Zitronensaft, 100 g körniger Frischkäse light als Dip, 1 kl. Apfel (120 g) danach | 615 | 61 | 57 | 16 |
+| 15:30 | **Nachmittags-Bowl** | **Overnight Oats Beere-Chia:** 50 g Haferflocken, 250 g Skyr natur, 100 g TK-Beeren, 10 g Chiasamen, Zimt | 430 | 38 | 49 | 9 |
+| 19:00 | **Abendessen** | **Seelachs mit Kartoffelstampf & Erbsen:** 180 g Seelachsfilet, 220 g Kartoffeln, 100 g TK-Erbsen, 1 EL Olivenöl (10 g), Dill & Zitrone, 150 g Magerquark mit Kräutern oder Beeren als Dessert | 570 | 62 | 51 | 13 |
+| | **Tagessumme** | | **1.615** | **161** | **157** | **38** |
 
 ---
 
-## Dienstag, 05.01.2027 — Lauftag (17:30 Uhr · Lockerer Dauerlauf (35–45 Min.))
+## Dienstag, 05.01.2027 — Lauftag (17:30 Uhr · Lockerer Dauerlauf (35–45 Min.)) · *Start 11:30 Uhr (ohne Frühstück)*
 
 | Uhrzeit | Mahlzeit | Gericht & Zutaten | kcal | P (g) | K (g) | F (g) |
 | :---: | :--- | :--- | :---: | :---: | :---: | :---: |
-| 07:45 | **Frühstück** | **Skyr-Hafer-Banane-Bowl:** 250 g Skyr natur, 55 g Haferflocken, ½ Banane (55 g), 10 g Walnüsse, Zimt | 470 | 37 | 56 | 11 |
-| 12:30 | **Mittagessen** | **Teriyaki-Lachs-Reis-Bowl:** 70 g Basmatireis (roh), 130 g Lachsfilet, 200 g Brokkoli, 1 TL Sesamöl (5 g), Sojasoße & Ingwer | 585 | 37 | 62 | 21 |
+| 11:30 | **Mittagessen (1. Mahlzeit)** | **Teriyaki-Lachs-Reis-Bowl:** 70 g Basmatireis (roh), 130 g Lachsfilet, 200 g Brokkoli, 1 TL Sesamöl (5 g), Sojasoße & Ingwer | 585 | 37 | 62 | 21 |
+| 15:00 | **Nachmittags-Bowl** | **Skyr-Hafer-Banane-Bowl:** 250 g Skyr natur, 55 g Haferflocken, ½ Banane (55 g), 10 g Walnüsse, Zimt | 470 | 37 | 56 | 11 |
 | 16:45 | **Pre-Run-Snack** | **Pre-Run Banane & Reiswaffeln:** ½ Banane (55 g), 2 Reiswaffeln mit 1 TL Honig (10 g) | 140 | 2 | 33 | 0 |
 | 19:00 | **Abendessen** | **Rote-Linsennudeln mit Tomaten & Mozzarella:** 75 g rote Linsennudeln (roh), 125 g Mozzarella light, 200 g Kirschtomaten, 100 g Babyspinat, 1 TL Olivenöl (5 g), Basilikum | 555 | 48 | 55 | 16 |
 | | **Tagessumme** | | **1.750** | **124** | **206** | **48** |
 
 ---
 
-## Mittwoch, 06.01.2027 — Ruhetag
+## Mittwoch, 06.01.2027 — Ruhetag · *Start 11:30 Uhr (ohne Frühstück)*
 
 | Uhrzeit | Mahlzeit | Gericht & Zutaten | kcal | P (g) | K (g) | F (g) |
 | :---: | :--- | :--- | :---: | :---: | :---: | :---: |
-| 07:45 | **Frühstück** | **Vollkorn-Toast mit Rührei & Forelle:** 2 Eier (M), 60 g geräuchertes Forellenfilet, 2 Scheiben Vollkornbrot (100 g), 150 g Tomate & Gurke, 1 TL Rapsöl (5 g) | 530 | 38 | 45 | 22 |
-| 12:45 | **Mittagessen** | **Mediterraner Couscous-Thunfisch-Salat:** 55 g Couscous (roh), 1 Dose Thunfisch im eigenen Saft (150 g), 200 g Gurke, Paprika & Tomate, 1 TL Olivenöl (5 g), Zitrone & Petersilie | 445 | 48 | 47 | 7 |
-| 16:00 | **Snack** | **Skyr mit Beeren & Kürbiskernen:** 250 g Skyr natur, 100 g TK-Beeren, 10 g Kürbiskerne | 255 | 31 | 19 | 6 |
-| 19:00 | **Abendessen** | **Knusprige Räuchertofu-Gemüse-Pfanne:** 150 g Räuchertofu, 45 g Basmatireis (roh), 250 g Wok-Gemüse (Brokkoli, Möhre, Paprika), 1 TL Rapsöl (5 g), Sojasoße | 475 | 35 | 48 | 16 |
-| | **Tagessumme** | | **1.705** | **152** | **159** | **51** |
+| 11:30 | **Mittagessen (1. Mahlzeit)** | **Mediterraner Couscous-Thunfisch-Salat:** 55 g Couscous (roh), 1 Dose Thunfisch im eigenen Saft (150 g), 200 g Gurke, Paprika & Tomate, 1 TL Olivenöl (5 g), Zitrone & Petersilie, 100 g körniger Frischkäse light als Dip, 1 kl. Apfel (120 g) danach | 575 | 61 | 65 | 8 |
+| 15:30 | **Nachmittags-Pause** | **Vollkorn-Toast mit Rührei & Forelle:** 2 Eier (M), 60 g geräuchertes Forellenfilet, 2 Scheiben Vollkornbrot (100 g), 150 g Tomate & Gurke, 1 TL Rapsöl (5 g) | 530 | 38 | 45 | 22 |
+| 19:00 | **Abendessen** | **Knusprige Räuchertofu-Gemüse-Pfanne:** 150 g Räuchertofu, 45 g Basmatireis (roh), 250 g Wok-Gemüse (Brokkoli, Möhre, Paprika), 1 TL Rapsöl (5 g), Sojasoße, 100 g Skyr mit Zimt als leichtes Dessert | 535 | 46 | 52 | 16 |
+| | **Tagessumme** | | **1.640** | **145** | **162** | **46** |
 
 ---
 
-## Donnerstag, 07.01.2027 — Lauftag (17:30 Uhr · Tempo-/Intervalllauf (40–50 Min.))
+## Donnerstag, 07.01.2027 — Lauftag (17:30 Uhr · Tempo-/Intervalllauf (40–50 Min.)) · *Start 11:30 Uhr (ohne Frühstück)*
 
 | Uhrzeit | Mahlzeit | Gericht & Zutaten | kcal | P (g) | K (g) | F (g) |
 | :---: | :--- | :--- | :---: | :---: | :---: | :---: |
-| 07:45 | **Frühstück** | **Warmes Hafer-Quark-Porridge:** 60 g Haferflocken, 250 g Magerquark, 100 g TK-Beeren, 10 g Erdnussmus, Zimt | 485 | 41 | 56 | 11 |
-| 12:30 | **Mittagessen** | **Süßkartoffel-Hähnchen-Blech:** 250 g Süßkartoffeln, 150 g Hähnchenbrust, 200 g Brokkoli, 1 EL Olivenöl (10 g), Paprikagewürz & Rosmarin | 520 | 43 | 58 | 13 |
+| 11:30 | **Mittagessen (1. Mahlzeit)** | **Süßkartoffel-Hähnchen-Blech:** 250 g Süßkartoffeln, 150 g Hähnchenbrust, 200 g Brokkoli, 1 EL Olivenöl (10 g), Paprikagewürz & Rosmarin | 520 | 43 | 58 | 13 |
+| 15:00 | **Nachmittags-Bowl** | **Warmes Hafer-Quark-Porridge:** 60 g Haferflocken, 250 g Magerquark, 100 g TK-Beeren, 10 g Erdnussmus, Zimt | 485 | 41 | 56 | 11 |
 | 16:45 | **Pre-Run-Snack** | **Banane & Reiswaffeln:** 1 Banane (110 g), 2 Reiswaffeln | 160 | 2 | 36 | 1 |
-| 19:15 | **Abendessen** | **Vollkornpasta mit Garnelen & Tomaten-Spinat:** 80 g Vollkornnudeln (roh), 180 g Garnelen, 200 g passierte Tomaten, 100 g Spinat, 1 EL Olivenöl (10 g), Knoblauch | 580 | 49 | 64 | 14 |
+| 19:00 | **Abendessen** | **Vollkornpasta mit Garnelen & Tomaten-Spinat:** 80 g Vollkornnudeln (roh), 180 g Garnelen, 200 g passierte Tomaten, 100 g Spinat, 1 EL Olivenöl (10 g), Knoblauch | 580 | 49 | 64 | 14 |
 | | **Tagessumme** | | **1.745** | **135** | **214** | **39** |
 
 ---
 
-## Freitag, 08.01.2027 — Ruhetag
+## Freitag, 08.01.2027 — Ruhetag · *Start 11:30 Uhr (ohne Frühstück)*
 
 | Uhrzeit | Mahlzeit | Gericht & Zutaten | kcal | P (g) | K (g) | F (g) |
 | :---: | :--- | :--- | :---: | :---: | :---: | :---: |
-| 07:45 | **Frühstück** | **Süßer Hüttenkäse-Apfel-Hafer:** 200 g körniger Frischkäse light, 50 g Haferflocken, 1 Apfel (150 g), 10 g Walnüsse, Zimt | 460 | 35 | 55 | 11 |
-| 12:45 | **Mittagessen** | **Linsen-Feta-Kartoffelpfanne:** 60 g rote Linsen (trocken), 180 g Kartoffeln, 50 g Feta light, 200 g passierte Tomaten & grüne Bohnen, 1 TL Olivenöl (5 g) | 485 | 33 | 66 | 10 |
-| 16:00 | **Snack** | **Skyr-Beeren-Cup:** 250 g Skyr natur, 100 g TK-Beeren, 10 g Leinsamen | 240 | 30 | 19 | 5 |
-| 19:00 | **Abendessen** | **Ofenlachs mit mediterranem Gemüse:** 135 g Lachsfilet, 250 g Zucchini, Paprika & Champignons, 140 g Kartoffeln, 1 TL Olivenöl (5 g) | 460 | 34 | 32 | 22 |
-| | **Tagessumme** | | **1.645** | **132** | **172** | **48** |
+| 11:30 | **Mittagessen (1. Mahlzeit)** | **Linsen-Feta-Kartoffelpfanne:** 60 g rote Linsen (trocken), 180 g Kartoffeln, 50 g Feta light, 200 g passierte Tomaten & grüne Bohnen, 1 TL Olivenöl (5 g), 120 g Skyr-Topping extra, 15 g Kürbiskerne | 640 | 49 | 73 | 17 |
+| 15:30 | **Nachmittags-Bowl** | **Süßer Hüttenkäse-Apfel-Hafer:** 200 g körniger Frischkäse light, 50 g Haferflocken, 1 Apfel (150 g), 10 g Walnüsse, Zimt | 460 | 35 | 55 | 11 |
+| 19:00 | **Abendessen** | **Ofenlachs mit mediterranem Gemüse:** 135 g Lachsfilet, 250 g Zucchini, Paprika & Champignons, 140 g Kartoffeln, 1 TL Olivenöl (5 g), 150 g Magerquark mit Kräutern oder Beeren als Dessert | 575 | 52 | 40 | 23 |
+| | **Tagessumme** | | **1.675** | **136** | **168** | **51** |
 
 ---
 

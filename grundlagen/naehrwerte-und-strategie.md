@@ -47,12 +47,16 @@ Diese Übersicht erklärt die Berechnung hinter dem Essensplan für Januar 2027 
 
 ---
 
-## 3. Ernährung rund ums Joggen (Timing)
+## 3. Tagesrhythmus & Ernährung rund ums Joggen (Timing)
 
-- **1,5–2,5 Stunden vor dem Lauf:** Normale, leicht verdauliche Hauptmahlzeit aus dem Plan (komplexe Carbs + Protein, eher wenig Fett/Rohkost).
-- **30–60 Minuten vor dem Lauf (Pre-Run-Snack):** Im Plan an Lauftagen bereits eingerechnet — z. B. 1 Banane, 2 Reiswaffeln mit etwas Honig oder 1 kleine Portion Haferflocken/Trockenobst (~25–35 g leicht verdauliche Carbs).
-- **Nach dem Lauf (innerhalb von 1–2 Stunden):** Die nächste Hauptmahlzeit aus dem Plan mit **35–45 g Protein + 50–70 g Kohlenhydraten** füllt Speicher auf und startet die Regeneration.
-- **Wenn du morgens nüchtern joggst:** Iss vor einem lockeren Lauf (< 40 Min.) optional eine halbe Banane oder laufe mit Wasser + Prise Salz und verschiebe den Pre-Run-Snack einfach in dein Frühstück danach.
+- **Unter der Woche (Mo–Fr, kein Frühstück · 16:8-Rhythmus):**
+  - **Morgens bis 11:30 Uhr:** Wasser, schwarzer Kaffee oder ungesüßter Tee (hält das Kaloriendefizit angenehm entspannt).
+  - **11:30 Uhr · Mittagessen (1. Mahlzeit):** Sättigende, proteinreiche Hauptmahlzeit.
+  - **15:00 – 15:30 Uhr · Nachmittags-Bowl:** Skyr-/Quark-Bowl, Porridge oder herzhafte Brotzeit (~430–500 kcal) gegen Nachmittagstief und als Energiebasis an Lauftagen.
+  - **16:45 Uhr (nur Lauftage Di & Do) · Pre-Run-Snack:** 2 Reiswaffeln + Banane/Honig (30–45 Min. vor dem Lauf für leichte Energie).
+  - **19:00 Uhr · Abendessen (bzw. Post-Run):** Proteinreiches, gut verdauliches Abendessen (~45–55 g Protein + komplexe Carbs an Lauftagen).
+- **Wochenende (Sa & So):** Gemütliches Frühstück ab **08:30 Uhr** (z. B. Pancakes, Shakshuka, Brötchen & Rührei); sonntags vor dem längeren Lauf (ca. **11:15 Uhr**) gibt es um **10:30 Uhr** den Pre-Run-Snack und danach um **13:00 Uhr** die Post-Run-Mahlzeit.
+- **Falls du morgens vor 11:30 Uhr joggst:** Laufe bei lockeren 30–40 Min. einfach mit Wasser + Prise Salz und iss direkt nach dem Lauf (oder um 11:30 Uhr) dein Mittagessen plus optional den Pre-Run-Snack als Kohlenhydrat-Nachschub.
 
 ---
 

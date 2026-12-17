@@ -10,10 +10,10 @@ Ein strukturierter, alltagstauglicher Monats-Essensplan für **Januar 2027 (31 T
 
 | Tagestyp | Rhythmus (Beispiel) | Kalorien | Protein | Kohlenhydrate | Fett |
 | :--- | :--- | :---: | :---: | :---: | :---: |
-| **Ruhetag** | Mo, Mi, Fr, Sa | **~1.635 kcal** | **~147 g** (~2,0 g/kg) | **~159 g** | **~46 g** |
-| **Lauftag** | Di, Do, So | **~1.800 kcal** | **~139 g** (~1,95 g/kg) | **~220 g** | **~41 g** |
+| **Ruhetag** | Mo, Mi, Fr, Sa | **~1.622 kcal** | **~150 g** (~2,08 g/kg) | **~154 g** | **~45 g** |
+| **Lauftag** | Di, Do, So | **~1.801 kcal** | **~139 g** (~1,93 g/kg) | **~220 g** | **~41 g** |
 
-> **Flexibilität im Alltag:** Die Tage im Plan lassen sich innerhalb einer Woche frei tauschen. Wenn du statt Dienstag am Mittwoch joggst, tausche einfach den Lauftag mit dem Ruhetag — oder ergänze an einem Ruhetag den Pre-Run-Snack (+150–180 kcal aus schnellen Kohlenhydraten), falls du spontan laufen gehst.
+> **Tagesrhythmus:** Unter der Woche (**Mo–Fr**) ist **kein Frühstück** eingeplant (morgens Wasser, schwarzer Kaffee oder ungesüßter Tee) — die erste Mahlzeit ist das **Mittagessen um 11:30 Uhr**. Am Wochenende (**Sa–So**) bleibt ein entspanntes Frühstück ab 08:30 Uhr erhalten. Lauftage und Ruhetage lassen sich innerhalb der Woche jederzeit frei tauschen.
 
 ---
 
