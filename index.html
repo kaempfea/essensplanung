@@ -562,7 +562,14 @@
       transition: all 0.16s ease;
     }
     .intro-toggle-btn:hover { border-color: var(--terracotta); color: var(--ink); }
-    .intro-compass.collapsed .compass-grid { display: none; }
+    .intro-compass.collapsed .intro-compass-body { display: none; }
+    .intro-extra-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 14px; }
+    .intro-extra-card { background: var(--bg); border: 1px solid var(--border); border-radius: 18px; padding: 15px 17px; }
+    .intro-extra-card.wide { grid-column: 1 / -1; overflow-x: auto; }
+    .intro-extra-card h3 { margin: 0 0 8px; font-family: var(--serif); font-size: 1.02rem; font-weight: 500; }
+    .intro-extra-card ul { margin: 0; padding-left: 17px; font-size: 0.84rem; color: var(--muted); line-height: 1.5; }
+    .intro-extra-card li { margin-bottom: 5px; }
+    .intro-extra-card strong { color: var(--ink); }
     .intro-compass.collapsed .intro-compass-head { margin-bottom: 0; }
     .compass-grid {
       display: grid;
@@ -1007,18 +1014,19 @@
       </div>
     </header>
 
-    <section class="intro-compass" id="introCompass" aria-label="Ernährungs-Kompass für die Trainingswoche">
+    <section class="intro-compass collapsed" id="introCompass" aria-label="Ernährungs-Kompass &amp; Lauf-Grundlagen">
       <div class="intro-compass-head">
         <div>
-          <div class="kicker">Ernährungs-Kompass · Typische Trainingswoche</div>
-          <h2>Was wann essen bei 3 Schlüsseleinheiten + lockerem Lauf?</h2>
+          <div class="kicker">Ernährungs-Kompass &amp; Lauf-Grundlagen</div>
+          <h2>Was wann essen bei Tempolauf, Intervallen, Long Run &amp; Ruhetag?</h2>
           <p>
-            In einer Woche mit <strong>Tempolauf</strong>, <strong>Intervallen</strong>, einem <strong>Long Run (15–30 km)</strong> und einem kurzen <strong>lockeren Lauf</strong> zwischendurch versorgst du deinen Körper gezielt dann mit schnellen Kohlenhydraten, wenn Leistung gefragt ist — und hältst an Ruhetagen dein Defizit entspannt über viel Protein &amp; Ballaststoffe.
+            Generische Übersicht zu Makrozielen, Vorabend-Carb-Loading, Magenkomfort vor schnellen Einheiten und 1:1-Tauschoptionen (pescetarisch + max. 1–2× Hähnchen).
           </p>
         </div>
-        <button class="intro-toggle-btn" id="toggleIntroBtn" type="button">Kompass ausblenden</button>
+        <button class="intro-toggle-btn" id="toggleIntroBtn" type="button">Kompass &amp; Tipps einblenden ▾</button>
       </div>
 
+      <div class="intro-compass-body">
       <div class="compass-grid">
         <article class="compass-card tempo">
           <div class="compass-top">
@@ -1080,6 +1088,41 @@
           </ul>
         </article>
       </div>
+
+        <div class="intro-extra-grid">
+          <div class="intro-extra-card wide">
+            <h3>🏃‍♀️ Ernährungs-Matrix für deine 5 Laufeinheiten (Profil: ~72 kg, nachhaltiges Defizit)</h3>
+            <div id="introMatrixWrap"></div>
+          </div>
+
+          <div class="intro-extra-card">
+            <h3>🍝 Automatisches Vorabend-Carb-Loading</h3>
+            <ul>
+              <li><strong>Vor Long Run 15–20 km:</strong> Am Vorabend ergänzt der Plan automatisch <strong>+30 g leicht verdauliche Carbs</strong> (extra Reis/Pasta/Kartoffeln) und vermeidet schwere Hülsenfrüchte.</li>
+              <li><strong>Vor Long Run 20–30 km:</strong> Intensives Vorabend-Carb-Loading mit <strong>+65 g magenfreundlichen Carbs</strong> (größere Beilage + reife Banane mit Honig), damit deine Glykogenspeicher morgens randvoll sind.</li>
+              <li><strong>Wochenübergreifend:</strong> Auch wenn dein Long Run auf einem Montag liegt, erkennt der Plan das bereits am Sonntagabend!</li>
+            </ul>
+          </div>
+
+          <div class="intro-extra-card">
+            <h3>⚡ Tempo, Intervalle &amp; Magenkomfort</h3>
+            <ul>
+              <li><strong>Keine Hülsenfrüchte vor schnellen Läufen:</strong> Bei Tempoläufen, Intervallen und Long Runs tauscht der Plan automatisch Linsen, Kichererbsen &amp; Chili gegen Reis, Gnocchi, Pasta &amp; Kartoffeln.</li>
+              <li><strong>Pre-Run-Timing:</strong> Letzte größere Mahlzeit 2,5–3 Std. vor dem Lauf; 35–45 Min. vor Start der schnelle Pre-Run-Snack (Banane + Reiswaffeln + Honig).</li>
+              <li><strong>Intra-Run bei Long Runs:</strong> Ab 15 km ca. 50–55 g Carbs unterwegs; bei 20–30 km konsequent 50–60 g Carbs/Stunde + Elektrolyte (Natrium).</li>
+            </ul>
+          </div>
+
+          <div class="intro-extra-card">
+            <h3>🐟 Entspannt 1:1 tauschen &amp; Mikronährstoffe</h3>
+            <ul>
+              <li><strong>Fisch &amp; Meer:</strong> 160–180 g Kabeljau, Seelachs oder Garnelen · 130 g Lachs oder Forelle · 1 Dose Thunfisch im eigenen Saft.</li>
+              <li><strong>Gelegentlich Geflügel:</strong> Max. 1–2× pro Woche 130–150 g Hähnchenbrust (kein rotes Fleisch).</li>
+              <li><strong>Eisen &amp; Elektrolyte:</strong> Linsen (an Ruhetagen), Hafer, Spinat, Kürbiskerne &amp; Eier + Vitamin C (Beeren/Zitrone); nach schweißtreibenden Läufen 1 Prise Salz ans Essen oder ins Wasser.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
     </section>
 
     <nav class="chapter-nav">
@@ -1088,7 +1131,6 @@
         <div class="view-links" id="viewLinks">
           <button class="view-link active" data-view="plan">Wochenplan</button>
           <button class="view-link" data-view="shopping">Einkaufsliste</button>
-          <button class="view-link" data-view="guide">Lauf-Rhythmus &amp; Tipps</button>
         </div>
       </div>
     </nav>
@@ -2699,74 +2741,35 @@
       `;
     }
 
-    function renderGuide() {
-      return `
-        <div class="story-grid">
-          <div class="story-card wide">
-            <h3>🏃‍♀️ Ernährungs-Matrix für deine 5 Laufeinheiten (Profil: ~72 kg, nachhaltiges Defizit)</h3>
-            <table class="guide-matrix">
-              <thead>
+    function renderIntroMatrix() {
+      const wrap = document.getElementById("introMatrixWrap");
+      if (!wrap) return;
+      wrap.innerHTML = `
+        <table class="guide-matrix">
+          <thead>
+            <tr>
+              <th>Einheit</th>
+              <th>Ziel-Kalorien</th>
+              <th>Protein</th>
+              <th>Carbs</th>
+              <th>Fokus &amp; Besonderheiten</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${WORKOUT_ORDER.map(id => {
+              const p = WORKOUT_PROFILES[id];
+              return `
                 <tr>
-                  <th>Einheit</th>
-                  <th>Ziel-Kalorien</th>
-                  <th>Protein</th>
-                  <th>Carbs</th>
-                  <th>Fokus &amp; Besonderheiten</th>
+                  <td><span class="soft-pill ${p.pillClass}">${p.icon} ${p.label}</span></td>
+                  <td><strong>~${fmt(p.target.kcal)} kcal</strong></td>
+                  <td>~${p.target.p} g</td>
+                  <td><strong>~${p.target.k} g</strong></td>
+                  <td style="color:var(--muted);">${p.summary}</td>
                 </tr>
-              </thead>
-              <tbody>
-                ${WORKOUT_ORDER.map(id => {
-                  const p = WORKOUT_PROFILES[id];
-                  return `
-                    <tr>
-                      <td><span class="soft-pill ${p.pillClass}">${p.icon} ${p.label}</span></td>
-                      <td><strong>~${fmt(p.target.kcal)} kcal</strong></td>
-                      <td>~${p.target.p} g</td>
-                      <td><strong>~${p.target.k} g</strong></td>
-                      <td style="color:var(--muted);">${p.summary}</td>
-                    </tr>
-                  `;
-                }).join("")}
-              </tbody>
-            </table>
-          </div>
-
-          <div class="story-card">
-            <h3>🍝 Automatisches Vorabend-Carb-Loading</h3>
-            <ul>
-              <li><strong>Vor Long Run 15–20 km:</strong> Am Vorabend ergänzt der Plan automatisch <strong>+30 g leicht verdauliche Carbs</strong> (extra Reis/Pasta/Kartoffeln) und vermeidet schwere Hülsenfrüchte.</li>
-              <li><strong>Vor Long Run 20–30 km:</strong> Intensives Vorabend-Carb-Loading mit <strong>+65 g magenfreundlichen Carbs</strong> (größere Beilage + reife Banane mit Honig), damit deine Glykogenspeicher morgens randvoll sind.</li>
-              <li><strong>Wochenübergreifend:</strong> Auch wenn dein Long Run auf einem Montag liegt, erkennt der Plan das bereits am Sonntagabend!</li>
-            </ul>
-          </div>
-
-          <div class="story-card">
-            <h3>⚡ Tempo, Intervalle &amp; Magenkomfort</h3>
-            <ul>
-              <li><strong>Keine Hülsenfrüchte vor schnellen Läufen:</strong> Bei Tempoläufen, Intervallen und Long Runs tauscht der Plan automatisch Linsen, Kichererbsen &amp; Chili gegen Reis, Gnocchi, Pasta &amp; Kartoffeln.</li>
-              <li><strong>Pre-Run-Timing:</strong> Letzte größere Mahlzeit 2,5–3 Std. vor dem Lauf; 35–45 Min. vor Start der schnelle Pre-Run-Snack (Banane + Reiswaffeln + Honig).</li>
-              <li><strong>Intra-Run bei Long Runs:</strong> Ab 15 km ca. 50–55 g Carbs unterwegs; bei 20–30 km konsequent 50–60 g Carbs/Stunde + Elektrolyte (Natrium).</li>
-            </ul>
-          </div>
-
-          <div class="story-card">
-            <h3>🌿 Dein Rhythmus am Ruhetag &amp; Mo–Fr</h3>
-            <ul>
-              <li><strong>Mo–Fr Abendläuferin (Standard):</strong> Kein Frühstück bis <strong>11:30 Uhr</strong> (Wasser, schwarzer Kaffee, ungesüßter Tee). Mittagessen 11:30, Nachmittags-Bowl 15:00/15:30, Abendessen 19:00.</li>
-              <li><strong>Mo–Fr Morgenläuferin:</strong> Einfach oben auf <em>„🌅 Mo–Fr Morgens“</em> schalten — dann wandern Pre-Run (06:15) und Post-Run-Bowl (08:15) automatisch an den Morgen, während Ruhetage bei 11:30 bleiben.</li>
-              <li><strong>Wochenende (Sa &amp; So):</strong> Entspanntes Frühstück ab 08:30 Uhr (vor Long Runs etwas früher um 07:00–07:45 Uhr).</li>
-            </ul>
-          </div>
-
-          <div class="story-card">
-            <h3>🐟 Entspannt 1:1 tauschen &amp; Mikronährstoffe</h3>
-            <ul>
-              <li><strong>Fisch &amp; Meer:</strong> 160–180 g Kabeljau, Seelachs oder Garnelen · 130 g Lachs oder Forelle · 1 Dose Thunfisch im eigenen Saft.</li>
-              <li><strong>Gelegentlich Geflügel:</strong> Max. 1–2× pro Woche 130–150 g Hähnchenbrust (kein rotes Fleisch).</li>
-              <li><strong>Eisen &amp; Elektrolyte:</strong> Linsen (an Ruhetagen), Hafer, Spinat, Kürbiskerne &amp; Eier + Vitamin C (Beeren/Zitrone); nach schweißtreibenden Läufen 1 Prise Salz ans Essen oder ins Wasser.</li>
-            </ul>
-          </div>
-        </div>
+              `;
+            }).join("")}
+          </tbody>
+        </table>
       `;
     }
 
@@ -2780,9 +2783,8 @@
       renderNav();
       const w = getEffectiveWeek(state.weekId);
       const app = document.getElementById("app");
-      if (state.view === "plan") app.innerHTML = renderPlan(w);
-      else if (state.view === "shopping") app.innerHTML = renderShopping(w);
-      else app.innerHTML = renderGuide();
+      if (state.view === "shopping") app.innerHTML = renderShopping(w);
+      else app.innerHTML = renderPlan(w);
 
       // Bind workout selectors (both planner top grid & inline day headers)
       app.querySelectorAll(".workout-select, .day-inline-select").forEach(sel => {
@@ -2883,7 +2885,7 @@
     if (introEl && introToggleBtn) {
       introToggleBtn.addEventListener("click", () => {
         const isCollapsed = introEl.classList.toggle("collapsed");
-        introToggleBtn.textContent = isCollapsed ? "Kompass einblenden" : "Kompass ausblenden";
+        introToggleBtn.textContent = isCollapsed ? "Kompass & Tipps einblenden ▾" : "Kompass & Tipps ausblenden ▴";
       });
     }
 
@@ -2901,6 +2903,7 @@
       if (e.key === "Escape") closeRecipe();
     });
 
+    renderIntroMatrix();
     render();
   </script>
 </body>
