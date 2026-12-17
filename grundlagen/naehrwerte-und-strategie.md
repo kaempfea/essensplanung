@@ -1,0 +1,107 @@
+# Nährwerte, Strategie & Lauf-Timing
+
+Diese Übersicht erklärt die Berechnung hinter dem Essensplan für Januar 2027 und gibt praktische Hinweise, wie du den Plan optimal an deinen Alltag und deine Laufeinheiten anpasst.
+
+---
+
+## 1. Kalorien- & Makronährstoff-Berechnung
+
+### Ausgangsprofil
+- **Geschlecht / Gewicht:** Frau, ca. 72 kg
+- **Aktivität:** Alltagsbewegung (leicht bis moderat aktiv) + 2–3× Joggen pro Woche (ca. 30–50 Min. pro Lauf)
+- **Geschätzter Gesamtumsatz (TDEE):**
+  - Grundumsatz (BMR, Richtwert): ca. **1.430–1.480 kcal**
+  - Ruhetag (Alltag ohne Sport): ca. **1.950–2.000 kcal**
+  - Lauftag (inkl. ~300–400 kcal Laufverbrauch): ca. **2.250–2.350 kcal**
+  - Wochendurchschnitt: ca. **2.080–2.150 kcal/Tag**
+
+### Zielwerte im Defizit
+
+| Parameter | Ruhetag (4×/Woche) | Lauftag (3×/Woche) | Wochen-Ø |
+| :--- | :---: | :---: | :---: |
+| **Kalorien** | **~1.600 kcal** | **~1.780 kcal** | **~1.675 kcal** |
+| **Defizit** | ~350–400 kcal | ~450–550 kcal | ~400–450 kcal |
+| **Protein** | **135–145 g** (~35 %) | **135–145 g** (~32 %) | **~140 g** (~1,95 g/kg) |
+| **Kohlenhydrate** | **145–165 g** (~38 %) | **190–215 g** (~45 %) | **~170 g** |
+| **Fett** | **45–52 g** (~27 %) | **45–50 g** (~23 %) | **~48 g** |
+| **Ballaststoffe** | 28–35 g | 30–38 g | > 30 g |
+
+> **Hinweis zur Anpassung:** Da der tatsächliche Umsatz je nach Körpergröße, Alter, Muskelmasse und Schrittzahl im Alltag schwankt, wiege dich am besten 2–3× pro Woche morgens und vergleiche den **Wochenschnitt**.
+> - Nimmst du nach 2–3 Wochen im Schnitt **0,3–0,6 kg/Woche** ab und fühlst dich fit beim Laufen: genau richtig!
+> - Passiert nach 3 Wochen gar nichts: reduziere täglich ca. **100–150 kcal** (z. B. 1 TL Öl weniger oder 20 g weniger trockene Beilage an Ruhetagen).
+> - Fühlst du dich dauerhaft schlapp oder verlierst > 0,8 kg/Woche: ergänze **100–150 kcal** (z. B. 1 Banane + 15 g Nüsse oder eine größere Portion Hafer/Reis).
+
+---
+
+## 2. Warum hohes Protein + moderate Kohlenhydrate?
+
+- **Hoher Proteinanteil (~1,9–2,0 g/kg):**
+  - Verhindert Muskelabbau im Kaloriendefizit.
+  - Sorgt für den höchsten Sättigungseffekt aller Makronährstoffe.
+  - Beschleunigt die muskuläre Regeneration nach Laufeinheiten.
+- **Moderate bis gezielt erhöhte Kohlenhydrate:**
+  - Zu wenig Kohlenhydrate führen beim Joggen schnell zu schweren Beinen, erhöhter Erschöpfung und Heißhunger am Abend.
+  - Durch das leichte **Carb-Cycling** (mehr Carbs an Lauftagen, moderat an Ruhetagen) stehen dir genau dann volle Glykogenspeicher zur Verfügung, wenn du läufst — während das Wochendefizit sicher bestehen bleibt.
+- **Ausreichend gesunde Fette (~45–52 g/Tag):**
+  - Wichtig für den weiblichen Hormonhaushalt, Sättigung und fettlösliche Vitamine (Olivenöl, Lachs, Eier, Nüsse, Avocado, Leinsamen).
+
+---
+
+## 3. Ernährung rund ums Joggen (Timing)
+
+- **1,5–2,5 Stunden vor dem Lauf:** Normale, leicht verdauliche Hauptmahlzeit aus dem Plan (komplexe Carbs + Protein, eher wenig Fett/Rohkost).
+- **30–60 Minuten vor dem Lauf (Pre-Run-Snack):** Im Plan an Lauftagen bereits eingerechnet — z. B. 1 Banane, 2 Reiswaffeln mit etwas Honig oder 1 kleine Portion Haferflocken/Trockenobst (~25–35 g leicht verdauliche Carbs).
+- **Nach dem Lauf (innerhalb von 1–2 Stunden):** Die nächste Hauptmahlzeit aus dem Plan mit **35–45 g Protein + 50–70 g Kohlenhydraten** füllt Speicher auf und startet die Regeneration.
+- **Wenn du morgens nüchtern joggst:** Iss vor einem lockeren Lauf (< 40 Min.) optional eine halbe Banane oder laufe mit Wasser + Prise Salz und verschiebe den Pre-Run-Snack einfach in dein Frühstück danach.
+
+---
+
+## 4. Flüssigkeit, Elektrolyte & Mikronährstoffe
+
+- **Trinkmenge:** Mindestens **2,0–2,5 Liter** Wasser oder ungesüßten Tee pro Tag; an Lauftagen zusätzlich ca. **500 ml pro 30–45 Min. Laufen**.
+- **Elektrolyte:** Nach schweißtreibenden Läufen eine Prise Salz ans Essen oder ins Wasser geben.
+- **Eisen, Vitamin D & Omega-3 (besonders relevant für Läuferinnen):**
+  - Der Plan enthält regelmäßig eisenreiche Quellen (Rinderhack mager, Linsen, Hafer, Spinat, Kürbiskerne) in Kombination mit Vitamin C (Paprika, Beeren, Zitrone).
+  - Im Januar (Winter in Deutschland) ist die Sonneneinstrahlung gering — Vitamin D3 ggf. ärztlich prüfen lassen.
+  - 1–2× pro Woche fettreicher Fisch (Lachs/Forelle) oder Algenöl für Omega-3.
+
+---
+
+## 5. Praktische Meal-Prep-Strategie
+
+Damit du nicht jeden Tag zweimal aufwendig kochen musst:
+1. **Doppelte Abendessen-Strategie:** Viele warme Abendessen lassen sich in doppelter Menge kochen und am nächsten Tag als Mittagessen (oder in 2 Tagen Abstand) essen.
+2. **Protein-Basis vorbereiten (Sonntag & Mittwoch):** 300–400 g Hähnchenbrust im Ofen backen oder Eier vorkochen — spart unter der Woche enorm Zeit.
+3. **TK-Gemüse nutzen:** Tiefkühl-Brokkoli, -Erbsen, -Spinat und -Beeren sind nährstoffreich, sofort einsatzbereit und verhindern Lebensmittelverschwendung.
+4. **Standard-Frühstück:** Skyr/Magerquark-Bowls, Overnight Oats und Protein-Porridge sind in 3–5 Minuten fertig (oder abends vorbereitet).
+
+---
+
+## 6. Tauschliste (1:1 austauschen)
+
+Du magst eine Zutat nicht oder hast etwas anderes im Kühlschrank? Diese Bausteine haben sehr ähnliche Nährwerte:
+
+### Proteinquellen (je ca. 25–30 g Protein)
+- 130 g Hähnchen- oder Putenbrust (roh)
+- 130 g mageres Rinderfilet / Tatar (5 % Fett)
+- 150 g Kabeljau, Seelachs oder Garnelen (roh)
+- 120 g Lachsfilet (etwas fettreicher → dafür 1 TL Öl weglassen)
+- 250 g Magerquark oder 250 g Skyr natur
+- 200 g körniger Frischkäse (light, 0,4–0,8 % Fett)
+- 150 g Räuchertofu oder 180 g Naturtofu (etwas mehr Fett → ½–1 TL Öl weniger)
+- 1 Dose Thunfisch im eigenen Saft (150 g Abtropfgewicht)
+- 30 g Whey- oder veganes Proteinpulver (falls es schnell gehen muss)
+
+### Kohlenhydratquellen (je ca. 40–45 g Carbs)
+- 60 g Haferflocken (roh)
+- 55 g Basmati-, Jasmin- oder Vollkornreis (roh)
+- 60 g Vollkornnudeln, Linsennudeln oder Gnocchi-Äquivalent (Gnocchi: ca. 140 g frisch)
+- 250–280 g Kartoffeln oder 220 g Süßkartoffeln (roh)
+- 60 g Quinoa, Couscous oder Bulgur (roh)
+- 2 Scheiben Vollkornbrot (ca. 100 g)
+
+### Gesunde Fette (je ca. 10 g Fett)
+- 10 g (ca. 1 EL) Oliven- oder Rapsöl
+- 15–20 g Mandeln, Walnüsse, Cashews oder Kürbiskerne
+- 15 g Erdnuss- oder Mandelmus (100 %)
+- 60–70 g Avocado
