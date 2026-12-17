@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dein Januar · Essensplanung &amp; Rezepte</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23faf6ef'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-size='36'%3E%F0%9F%8F%83%E2%80%8D%E2%99%80%EF%B8%8F%3C/text%3E%3C/svg%3E" />
   <style>
     :root {
       --bg: #faf6ef;
@@ -21,6 +22,10 @@
       --ocean-soft: #e9f2f6;
       --honey: #9a6b2f;
       --honey-soft: #fbf3e4;
+      --plum: #6c4668;
+      --plum-soft: #f3eaf2;
+      --auburn: #8e3b24;
+      --auburn-soft: #f8e5dc;
       --shadow-soft: 0 10px 30px rgba(43, 35, 29, 0.06);
       --shadow-hover: 0 16px 38px rgba(43, 35, 29, 0.11);
       --serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
@@ -448,6 +453,301 @@
     .story-card li { margin-bottom: 8px; }
     .story-card strong { color: var(--ink); }
 
+    .soft-pill.honey { background: var(--honey-soft); color: var(--honey); }
+    .soft-pill.plum { background: var(--plum-soft); color: var(--plum); }
+    .soft-pill.auburn { background: var(--auburn-soft); color: var(--auburn); }
+
+    .photo-cat.fuel { background: rgba(243, 234, 242, 0.95); color: var(--plum); }
+    .meal-card.is-fuel { border-color: #dfd0de; background: linear-gradient(180deg, #fffdf9 0%, #fcf8fb 100%); }
+
+    /* Interactive Running Planner Panel */
+    .planner-card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 22px 24px 20px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-soft);
+    }
+    .planner-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .planner-title-wrap h3 {
+      margin: 2px 0 4px;
+      font-family: var(--serif);
+      font-size: 1.32rem;
+      font-weight: 500;
+      color: var(--ink);
+    }
+    .planner-title-wrap p {
+      margin: 0;
+      font-size: 0.87rem;
+      color: var(--muted);
+      max-width: 58ch;
+    }
+    .planner-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .time-toggle {
+      display: inline-flex;
+      background: var(--sand);
+      padding: 3px;
+      border-radius: 999px;
+      gap: 2px;
+    }
+    .time-opt {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .time-opt.active {
+      background: var(--paper);
+      color: var(--ink);
+      box-shadow: 0 1px 4px rgba(43, 35, 29, 0.1);
+    }
+    .planner-presets {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 16px;
+    }
+    .presets-label {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--muted);
+      font-weight: 700;
+      margin-right: 4px;
+    }
+    .preset-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.79rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .preset-btn:hover {
+      border-color: var(--terracotta);
+      background: var(--terracotta-soft);
+      color: var(--terracotta);
+    }
+    .preset-btn.subtle {
+      background: transparent;
+      color: var(--muted);
+    }
+    .preset-btn.subtle:hover {
+      background: var(--sand);
+      color: var(--ink);
+      border-color: var(--sand-deep);
+    }
+
+    .planner-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(126px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .planner-day {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--sage);
+      border-radius: 16px;
+      padding: 10px 10px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .planner-day:hover {
+      box-shadow: 0 4px 14px rgba(43, 35, 29, 0.06);
+    }
+    .planner-day[data-wtype="rest"] { border-top-color: var(--sage); }
+    .planner-day[data-wtype="easy"] { border-top-color: var(--ocean); background: #f6fafb; }
+    .planner-day[data-wtype="tempo"] { border-top-color: var(--honey); background: #fdfaf2; }
+    .planner-day[data-wtype="intervals"] { border-top-color: var(--terracotta); background: #fdf6f2; }
+    .planner-day[data-wtype="long15"] { border-top-color: var(--plum); background: #fbf6fa; }
+    .planner-day[data-wtype="long20"] { border-top-color: var(--auburn); background: #fbf2ee; }
+
+    .planner-day-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 4px;
+    }
+    .planner-day-name {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .planner-day-name:hover { color: var(--terracotta); }
+    .carbload-dot {
+      font-size: 0.67rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: var(--honey-soft);
+      color: var(--honey);
+      white-space: nowrap;
+    }
+    .workout-select {
+      width: 100%;
+      appearance: none;
+      -webkit-appearance: none;
+      background: var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236f6358' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") no-repeat right 9px center;
+      border: 1px solid var(--sand-deep);
+      border-radius: 10px;
+      padding: 7px 26px 7px 9px;
+      font-family: var(--sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      transition: border-color 0.15s ease;
+    }
+    .workout-select:focus {
+      outline: none;
+      border-color: var(--terracotta);
+    }
+    .planner-day-stats {
+      font-size: 0.74rem;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+    .planner-day-stats strong { color: var(--ink); font-weight: 600; }
+
+    .planner-summary {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px 18px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--sand-deep);
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .summary-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      align-items: center;
+    }
+    .summary-metrics strong { color: var(--ink); font-weight: 700; }
+    .summary-note {
+      font-size: 0.8rem;
+      color: var(--honey);
+      background: var(--honey-soft);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .day-inline-select {
+      appearance: none;
+      -webkit-appearance: none;
+      border: 1px solid var(--border);
+      background: var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236f6358' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") no-repeat right 10px center;
+      border-radius: 999px;
+      padding: 5px 28px 5px 12px;
+      font-family: var(--sans);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .day-inline-select:hover { border-color: var(--terracotta); }
+
+    .run-ribbon.easy {
+      background: linear-gradient(135deg, var(--ocean-soft), #f6fbfc);
+      border-color: #c8dfe7;
+      color: var(--ocean);
+    }
+    .run-ribbon.tempo {
+      background: linear-gradient(135deg, var(--honey-soft), #fefaf0);
+      border-color: #ebd7b3;
+      color: var(--honey);
+    }
+    .run-ribbon.intervals {
+      background: linear-gradient(135deg, var(--terracotta-soft), #fdf6ef);
+      border-color: #efd5c6;
+      color: var(--terracotta);
+    }
+    .run-ribbon.long15 {
+      background: linear-gradient(135deg, var(--plum-soft), #fcf7fb);
+      border-color: #dec9dc;
+      color: var(--plum);
+    }
+    .run-ribbon.long20 {
+      background: linear-gradient(135deg, var(--auburn-soft), #fdf4ef);
+      border-color: #e6c4b5;
+      color: var(--auburn);
+    }
+    .carbload-ribbon {
+      background: linear-gradient(135deg, var(--honey-soft), #fffbf3);
+      border: 1px solid #ebd7b3;
+      border-radius: 16px;
+      padding: 11px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.86rem;
+      color: var(--honey);
+    }
+    .carbload-ribbon strong { font-weight: 700; }
+
+    .modal-tip-box {
+      margin-top: 14px;
+      padding: 12px 15px;
+      border-radius: 14px;
+      background: var(--honey-soft);
+      border: 1px solid #ebd7b3;
+      color: var(--honey);
+      font-size: 0.86rem;
+      line-height: 1.5;
+    }
+    .guide-matrix {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 0.88rem;
+    }
+    .guide-matrix th, .guide-matrix td {
+      text-align: left;
+      padding: 10px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .guide-matrix th {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+    .story-card.wide { grid-column: 1 / -1; overflow-x: auto; }
+
     @media (max-width: 820px) {
       .hero { grid-template-columns: 1fr; }
       .hero-copy { padding: 26px 22px; }
@@ -455,9 +755,11 @@
       .meal-grid { grid-template-columns: 1fr; }
       .ing-list { columns: 1; }
       .macro-pills { grid-template-columns: repeat(2, 1fr); }
+      .planner-card { padding: 18px 16px; }
+      .planner-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media print {
-      .chapter-nav, .day-jump, .quiet-filters, .modal-backdrop { display: none !important; }
+      .chapter-nav, .day-jump, .quiet-filters, .modal-backdrop, .planner-card, .day-inline-select { display: none !important; }
       .meal-card { break-inside: avoid; box-shadow: none; }
     }
   </style>
@@ -466,15 +768,15 @@
   <div class="page">
     <header class="hero">
       <div class="hero-copy">
-        <div class="kicker">Januar 2027 · Rezeptbuch &amp; Wochenplan</div>
+        <div class="kicker">Januar 2027 · Adaptiver Lauf- &amp; Essensplan</div>
         <h1>Genussvoll, leicht &amp; voller Laufenergie</h1>
         <p class="hero-lead">
-          Dein persönlicher Monatsplan für 31 Januartage — liebevoll zusammengestellt im nachhaltigen Kaloriendefizit, mit realistischen Portionsgrößen, viel Protein und der passenden Energie für deine Läufe.
+          Wähle einfach deine Lauftage und die geplante Einheit — vom lockeren Lauf über Tempo &amp; Intervalle bis zum 30-km-Long-Run. Dein optimaler Essensplan inkl. Carb-Loading, Intra-Run-Fueling &amp; Einkaufsliste passt sich sofort an.
         </p>
         <div class="hero-notes">
-          <span class="soft-pill ocean">🐟 Pescetarisch + 1–2×/Woche Hähnchen</span>
-          <span class="soft-pill sage">☕ Mo–Fr ab 11:30 Uhr (kein Frühstück)</span>
-          <span class="soft-pill terracotta">🏃‍♀️ Lauftage ~1.800 kcal · ~220 g Carbs</span>
+          <span class="soft-pill ocean">🐟 Pescetarisch + max. 1–2× Hähnchen</span>
+          <span class="soft-pill sage">☕ Mo–Fr ab 11:30 Uhr (Ruhetage)</span>
+          <span class="soft-pill terracotta">🏃‍♀️ 5 Laufeinheiten · Automatisches Carb-Cycling</span>
         </div>
       </div>
       <div class="hero-gallery">
@@ -509,10 +811,11 @@
       fisch: "Fisch & Meer",
       vegetarisch: "Vegetarisch",
       haehnchen: "Hähnchen",
-      snack: "Pre-Run"
+      snack: "Pre-Run",
+      fuel: "Intra-Run"
     };
 
-    // Portion-accurate editorial stoneware illustrations for slots where oversized photos were removed
+    // Portion-accurate editorial stoneware illustrations
     const EDITORIAL_SVGS = {
       "svg:flat_pancakes_three": `
         <svg viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3 kleine flache Hafer-Quark-Pancakes auf Keramikteller">
@@ -525,14 +828,12 @@
           <ellipse cx="300" cy="212" rx="185" ry="122" fill="#d9cebe"/>
           <ellipse cx="300" cy="205" rx="176" ry="114" fill="#fbf7f0" stroke="#dfd5c6" stroke-width="3"/>
           <ellipse cx="300" cy="205" rx="145" ry="90" fill="none" stroke="#eee6d9" stroke-width="2"/>
-          <!-- Exactly 3 modest flat pancakes arranged side-by-side (NO tall stack!) -->
           <ellipse cx="222" cy="218" rx="64" ry="42" fill="#b47132" opacity="0.25"/>
           <ellipse cx="220" cy="212" rx="62" ry="40" fill="url(#panG)" stroke="#b87638" stroke-width="1.5"/>
           <ellipse cx="302" cy="186" rx="64" ry="42" fill="#b47132" opacity="0.25"/>
           <ellipse cx="300" cy="180" rx="62" ry="40" fill="url(#panG)" stroke="#b87638" stroke-width="1.5"/>
           <ellipse cx="378" cy="222" rx="64" ry="42" fill="#b47132" opacity="0.25"/>
           <ellipse cx="376" cy="216" rx="62" ry="40" fill="url(#panG)" stroke="#b87638" stroke-width="1.5"/>
-          <!-- Small modest handful of berries -->
           <circle cx="282" cy="188" r="10" fill="#3a4068"/><circle cx="280" cy="185" r="3" fill="#6b73a3"/>
           <circle cx="306" cy="198" r="11" fill="#a83343"/><circle cx="304" cy="195" r="3" fill="#d66876"/>
           <circle cx="326" cy="182" r="9" fill="#3a4068"/><circle cx="324" cy="180" r="2.5" fill="#6b73a3"/>
@@ -547,20 +848,16 @@
           </defs>
           <rect width="600" height="400" fill="url(#bgB)"/>
           <path d="M0,290 Q110,260 210,320 L180,400 L0,400 Z" fill="#e5d9c7"/>
-          <!-- Small modest snack bowl -->
           <ellipse cx="305" cy="216" rx="126" ry="96" fill="#d5cab8"/>
           <ellipse cx="300" cy="206" rx="122" ry="92" fill="#f7f2e8" stroke="#d8cebe" stroke-width="4"/>
           <ellipse cx="300" cy="206" rx="102" ry="75" fill="#fffdf9"/>
-          <!-- Creamy swirl -->
           <path d="M235,195 Q275,165 320,185 T365,215 Q320,250 265,235" fill="none" stroke="#efe8dc" stroke-width="5" stroke-linecap="round"/>
-          <!-- Modest berry spoonful -->
           <circle cx="278" cy="196" r="12" fill="#3b436e"/><circle cx="275" cy="192" r="3.5" fill="#737db0"/>
           <circle cx="305" cy="186" r="13" fill="#ad3445"/><circle cx="302" cy="182" r="3.5" fill="#da6b7a"/>
           <circle cx="328" cy="204" r="11" fill="#3b436e"/><circle cx="325" cy="201" r="3" fill="#737db0"/>
           <circle cx="294" cy="216" r="12" fill="#b93e4e"/>
           <circle cx="268" cy="218" r="9" fill="#464f7d"/>
           <circle cx="316" cy="224" r="9" fill="#9a2c3b"/>
-          <!-- Teaspoon -->
           <path d="M362,162 L448,118" stroke="#9b9286" stroke-width="7" stroke-linecap="round"/>
           <ellipse cx="352" cy="168" rx="22" ry="13" transform="rotate(-26 352 168)" fill="#b3aaa0"/>
         </svg>`,
@@ -572,23 +869,377 @@
           <rect width="600" height="400" fill="url(#bgS)"/>
           <ellipse cx="304" cy="216" rx="178" ry="118" fill="#d9cebe"/>
           <ellipse cx="300" cy="208" rx="172" ry="112" fill="#fbf7f0" stroke="#dfd5c6" stroke-width="3"/>
-          <!-- Exactly 1 single slice of seeded whole-grain bread -->
           <rect x="200" y="150" width="155" height="114" rx="26" fill="#7c5638" transform="rotate(-6 277 207)"/>
           <rect x="208" y="158" width="139" height="98" rx="20" fill="#a87c54" transform="rotate(-6 277 207)"/>
-          <!-- Cottage cheese spread -->
           <ellipse cx="277" cy="205" rx="54" ry="34" fill="#fffdf8" transform="rotate(-6 277 205)"/>
           <circle cx="260" cy="198" r="6" fill="#f1eadf"/><circle cx="282" cy="195" r="7" fill="#f1eadf"/>
           <circle cx="298" cy="208" r="6" fill="#f1eadf"/><circle cx="272" cy="214" r="6" fill="#f1eadf"/>
-          <!-- Fresh chives -->
           <line x1="252" y1="196" x2="262" y2="201" stroke="#4a7c52" stroke-width="3" stroke-linecap="round"/>
           <line x1="278" y1="204" x2="290" y2="200" stroke="#4a7c52" stroke-width="3" stroke-linecap="round"/>
           <line x1="268" y1="216" x2="278" y2="211" stroke="#4a7c52" stroke-width="3" stroke-linecap="round"/>
-          <!-- Cucumber slices on the side -->
           <circle cx="386" cy="186" r="24" fill="#4f8252"/><circle cx="386" cy="186" r="19" fill="#d6e8c8"/>
           <circle cx="404" cy="224" r="24" fill="#4f8252"/><circle cx="404" cy="224" r="19" fill="#d6e8c8"/>
           <circle cx="366" cy="242" r="22" fill="#4f8252"/><circle cx="366" cy="242" r="17" fill="#d6e8c8"/>
+        </svg>`,
+      "svg:intra_run_fuel": `
+        <svg viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Intra-Run-Verpflegung: Trinkflasche, Energie-Gels und Datteln für 15-20 km">
+          <defs>
+            <linearGradient id="bgF1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f5edf4"/><stop offset="100%" stop-color="#eadde9"/></linearGradient>
+          </defs>
+          <rect width="600" height="400" fill="url(#bgF1)"/>
+          <path d="M0,310 Q180,275 360,315 T600,295 L600,400 L0,400 Z" fill="#e4d4e2"/>
+          <!-- Soft flask -->
+          <rect x="160" y="102" width="84" height="190" rx="34" fill="#326478"/>
+          <rect x="172" y="138" width="60" height="130" rx="18" fill="#52889c" opacity="0.55"/>
+          <rect x="182" y="76" width="40" height="28" rx="8" fill="#2b231d"/>
+          <rect x="193" y="56" width="18" height="22" rx="6" fill="#6f6358"/>
+          <text x="202" y="210" text-anchor="middle" fill="#fffdf9" font-family="sans-serif" font-size="15" font-weight="700">ISO</text>
+          <text x="202" y="229" text-anchor="middle" fill="#e9f2f6" font-family="sans-serif" font-size="11">500 ml</text>
+          <!-- Gel sachets -->
+          <rect x="285" y="148" width="76" height="134" rx="14" fill="#6c4668" transform="rotate(-7 323 215)"/>
+          <rect x="299" y="166" width="48" height="96" rx="8" fill="#895c84" transform="rotate(-7 323 215)"/>
+          <text x="323" y="212" text-anchor="middle" fill="#fffdf9" font-family="sans-serif" font-size="14" font-weight="700" transform="rotate(-7 323 215)">GEL</text>
+          <text x="323" y="230" text-anchor="middle" fill="#f3eaf2" font-family="sans-serif" font-size="11" transform="rotate(-7 323 215)">27 g K</text>
+          <rect x="355" y="156" width="76" height="134" rx="14" fill="#b85c38" transform="rotate(6 393 223)"/>
+          <rect x="369" y="174" width="48" height="96" rx="8" fill="#d0744f" transform="rotate(6 393 223)"/>
+          <text x="393" y="220" text-anchor="middle" fill="#fffdf9" font-family="sans-serif" font-size="14" font-weight="700" transform="rotate(6 393 223)">GEL</text>
+          <text x="393" y="238" text-anchor="middle" fill="#faede6" font-family="sans-serif" font-size="11" transform="rotate(6 393 223)">27 g K</text>
+          <!-- Medjool dates -->
+          <ellipse cx="468" cy="252" rx="26" ry="15" fill="#6b3e26" transform="rotate(-18 468 252)"/>
+          <ellipse cx="496" cy="274" rx="25" ry="14" fill="#7c4a2e" transform="rotate(14 496 274)"/>
+        </svg>`,
+      "svg:intra_run_fuel_long": `
+        <svg viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Marathon-Intra-Run-Verpflegung: Iso-Drink, 3 Energie-Gels und Datteln für 20-30 km">
+          <defs>
+            <linearGradient id="bgF2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f8ebe5"/><stop offset="100%" stop-color="#edd9ce"/></linearGradient>
+          </defs>
+          <rect width="600" height="400" fill="url(#bgF2)"/>
+          <path d="M0,312 Q190,278 370,316 T600,296 L600,400 L0,400 Z" fill="#e4ccbf"/>
+          <!-- Two soft flasks -->
+          <rect x="108" y="108" width="76" height="184" rx="30" fill="#326478"/>
+          <rect x="126" y="84" width="40" height="26" rx="7" fill="#2b231d"/>
+          <text x="146" y="206" text-anchor="middle" fill="#fffdf9" font-family="sans-serif" font-size="13" font-weight="700">ISO</text>
+          <rect x="196" y="118" width="74" height="174" rx="30" fill="#4a6b54"/>
+          <rect x="213" y="94" width="40" height="26" rx="7" fill="#2b231d"/>
+          <text x="233" y="210" text-anchor="middle" fill="#fffdf9" font-family="sans-serif" font-size="12" font-weight="700">H₂O+Na</text>
+          <!-- 3 Gel sachets -->
+          <rect x="300" y="150" width="68" height="126" rx="13" fill="#8e3b24" transform="rotate(-10 334 213)"/>
+          <text x="334" y="218" text-anchor="middle" fill="#fffdf9" font-family="sans-serif" font-size="13" font-weight="700" transform="rotate(-10 334 213)">GEL 1</text>
+          <rect x="366" y="144" width="68" height="126" rx="13" fill="#b85c38"/>
+          <text x="400" y="212" text-anchor="middle" fill="#fffdf9" font-family="sans-serif" font-size="13" font-weight="700">GEL 2</text>
+          <rect x="432" y="152" width="68" height="126" rx="13" fill="#9a6b2f" transform="rotate(10 466 215)"/>
+          <text x="466" y="218" text-anchor="middle" fill="#fffdf9" font-family="sans-serif" font-size="13" font-weight="700" transform="rotate(10 466 215)">GEL 3</text>
+          <!-- Dates -->
+          <ellipse cx="355" cy="306" rx="22" ry="12" fill="#6b3e26" transform="rotate(-8 355 306)"/>
+          <ellipse cx="402" cy="310" rx="22" ry="12" fill="#7c4a2e" transform="rotate(12 402 310)"/>
+          <ellipse cx="448" cy="304" rx="22" ry="12" fill="#6b3e26" transform="rotate(-14 448 304)"/>
         </svg>`
     };
+
+    const WORKOUT_ORDER = ["rest", "easy", "tempo", "intervals", "long15", "long20"];
+
+    const WORKOUT_PROFILES = {
+      rest: {
+        id: "rest",
+        label: "Ruhetag",
+        short: "Ruhetag",
+        compact: "Ruhetag",
+        icon: "🌿",
+        pillClass: "sage",
+        kmEst: 0,
+        duration: "Regeneration",
+        burnKcal: 0,
+        target: { kcal: 1620, p: 148, k: 155, f: 45 },
+        gutFriendly: false,
+        prevCarbLoad: 0,
+        summary: "Nachhaltiges Defizit (~360 kcal) mit hohem Protein für Sättigung & Muskelregeneration.",
+        timing: "Mo–Fr ab 11:30 Uhr (ohne Frühstück) · Sa–So gemütliches Frühstück um 08:30 Uhr"
+      },
+      easy: {
+        id: "easy",
+        label: "Lockerer Lauf",
+        short: "Lockerer Lauf",
+        compact: "Locker",
+        icon: "🏃‍♀️",
+        pillClass: "ocean",
+        kmEst: 7,
+        duration: "35–55 Min. · Grundlagenausdauer (Zone 2)",
+        burnKcal: 500,
+        target: { kcal: 1800, p: 142, k: 220, f: 41 },
+        gutFriendly: false,
+        prevCarbLoad: 0,
+        summary: "Moderates Carb-Cycling (~220 g Carbs) + leichter Pre-Run-Snack für lockere Beine im Defizit.",
+        timing: "Pre-Run-Snack 30–45 Min. vorher · Post-Run-Mahlzeit mit Protein & komplexen Carbs"
+      },
+      tempo: {
+        id: "tempo",
+        label: "Tempolauf",
+        short: "Tempolauf",
+        compact: "Tempo",
+        icon: "⚡",
+        pillClass: "honey",
+        kmEst: 10,
+        duration: "40–60 Min. · Schwellen-/Tempobereich",
+        burnKcal: 720,
+        target: { kcal: 1990, p: 146, k: 268, f: 40 },
+        gutFriendly: true,
+        prevCarbLoad: 0,
+        summary: "Erhöhte, magenfreundliche Kohlenhydrate (~268 g K), keine schweren Hülsenfrüchte vor dem Lauf & kräftiger Pre-Run.",
+        timing: "Letzte Hauptmahlzeit mind. 2,5 h vorher · 50 g schnelle Pre-Run-Carbs · Post-Run Refuel"
+      },
+      intervals: {
+        id: "intervals",
+        label: "Intervalle",
+        short: "Intervalle",
+        compact: "Intervalle",
+        icon: "🔥",
+        pillClass: "terracotta",
+        kmEst: 9,
+        duration: "40–55 Min. · Hohe Intensität (z. B. 6×800 m)",
+        burnKcal: 680,
+        target: { kcal: 2010, p: 150, k: 274, f: 37 },
+        gutFriendly: true,
+        prevCarbLoad: 0,
+        summary: "Maximal magenschonend (ballaststoff- & fettarm vor dem Start), schnelle Glukose-Energie & High-Protein-Regeneration danach.",
+        timing: "Kein schweres Fett/Hülsenfrüchte vor dem Start · Quick-Carb + Prise Salz 40 Min. vorher · Protein+Carbs direkt danach"
+      },
+      long15: {
+        id: "long15",
+        label: "Long Run (15–20 km)",
+        short: "Long Run 15–20 km",
+        compact: "Long 15–20",
+        icon: "🏅",
+        pillClass: "plum",
+        kmEst: 17.5,
+        duration: "90–125 Min. · Langer Dauerlauf (15–20 km)",
+        burnKcal: 1260,
+        target: { kcal: 2380, p: 150, k: 350, f: 45 },
+        gutFriendly: true,
+        prevCarbLoad: 1,
+        summary: "Gezielte Langdistanz-Versorgung (~350 g Carbs): Vorabend-Carb-Loading am Vortag, Intra-Run-Verpflegung (54 g K) & große Regeneration.",
+        timing: "Carb-Basis 2–2,5 h vorher · Ab Min. 40 alle 30 Min. 25–30 g Carbs + Elektrolyte · Großes Post-Run-Essen"
+      },
+      long20: {
+        id: "long20",
+        label: "Long Run (20–30 km)",
+        short: "Long Run 20–30 km",
+        compact: "Long 20–30",
+        icon: "🏆",
+        pillClass: "auburn",
+        kmEst: 25,
+        duration: "2–3 Std. · Marathon-Long-Run (20–30 km)",
+        burnKcal: 1800,
+        target: { kcal: 2780, p: 158, k: 440, f: 48 },
+        gutFriendly: true,
+        prevCarbLoad: 2,
+        summary: "Volle Langstrecken-Strategie (~440 g Carbs): Intensives Vorabend-Carb-Loading, 100 g Intra-Run-Fueling & 30-Min.-Sofort-Recovery gegen Heißhunger & Überlastung.",
+        timing: "Starkes Carb-Frühstück 2–2,5 h vorher · 50–60 g Carbs/Std. unterwegs + Natrium · Sofort-Recovery innerhalb 30 Min."
+      }
+    };
+
+    const WEEK_PRESETS = [
+      {
+        id: "default",
+        label: "Standard (3× Lauf)",
+        desc: "Di Locker · Do Tempo · So Locker",
+        byWeekday: { Montag: "rest", Dienstag: "easy", Mittwoch: "rest", Donnerstag: "tempo", Freitag: "rest", Samstag: "rest", Sonntag: "easy" }
+      },
+      {
+        id: "hm",
+        label: "10K / Halbmarathon",
+        desc: "Di Intervalle · Do Tempo · Sa Locker · So Long 15–20",
+        byWeekday: { Montag: "rest", Dienstag: "intervals", Mittwoch: "rest", Donnerstag: "tempo", Freitag: "rest", Samstag: "easy", Sonntag: "long15" }
+      },
+      {
+        id: "marathon",
+        label: "Marathon-Aufbau",
+        desc: "Di Intervalle · Mi Locker · Do Tempo · So Long 20–30",
+        byWeekday: { Montag: "rest", Dienstag: "intervals", Mittwoch: "easy", Donnerstag: "tempo", Freitag: "rest", Samstag: "rest", Sonntag: "long20" }
+      },
+      {
+        id: "recovery",
+        label: "Entlastungswoche",
+        desc: "Di Locker · So Locker",
+        byWeekday: { Montag: "rest", Dienstag: "easy", Mittwoch: "rest", Donnerstag: "rest", Freitag: "rest", Samstag: "rest", Sonntag: "easy" }
+      }
+    ];
+
+    // Extra gut-friendly & high-carb runner specials (100% pescetarian + occasional chicken, using existing photos)
+    const EXTRA_RECIPES = {
+      wkRunLunch: [
+        {
+          slot: "Mittagessen (1. Mahlzeit)", time: "11:30",
+          title: "Zitronen-Kabeljau mit Jasminreis & Spinat",
+          ingredients: "75 g Basmatireis (roh), 180 g Kabeljaufilet, 150 g Blattspinat, 100 g Möhren, 1 TL Olivenöl (5 g), Zitrone & Dill",
+          recipe: "Jasmin- oder Basmatireis weichkochen; Möhrenscheiben und Spinat kurz in Olivenöl dünsten, Kabeljaufilet mit Zitrone und Dill 6–7 Min. sanft garen. Sehr leicht verdaulich vor schnellen Läufen.",
+          kcal: 560, p: 45, k: 68, f: 10, category: "fisch", tag: "Magenfreundlich", img: "white_fish_veggies",
+          portion: "1 gut verdaulicher Teller · 180 g Fisch + 75 g Reis (roh)"
+        },
+        {
+          slot: "Mittagessen (1. Mahlzeit)", time: "11:30",
+          title: "Cremige Thunfisch-Reis-Pfanne mit Zucchini",
+          ingredients: "75 g Basmatireis (roh), 1 Dose Thunfisch im eigenen Saft (150 g), 150 g Zucchini, 100 g passierte Tomaten, 50 g körniger Frischkäse light, 1 TL Olivenöl (5 g)",
+          recipe: "Reis kochen; geschälte oder fein gewürfelte Zucchini in Olivenöl dünsten, Tomaten, Thunfisch und körnigen Frischkäse unterrühren und mit Reis mischen.",
+          kcal: 575, p: 48, k: 69, f: 10, category: "fisch", tag: "Magenfreundlich", img: "white_fish_veggies",
+          portion: "1 Läufer-Teller · 150 g Thunfisch + 75 g Reis (roh)"
+        },
+        {
+          slot: "Mittagessen (1. Mahlzeit)", time: "11:30",
+          title: "Gnocchi-Pfanne mit Lachs & Kirschtomaten",
+          ingredients: "170 g frische Gnocchi, 130 g Lachsfilet, 150 g Kirschtomaten, 100 g Babyspinat, 1 TL Olivenöl (5 g), Zitrone",
+          recipe: "Gnocchi in beschichteter Pfanne anrösten, Lachswürfel 4 Min. mitbraten, halbierte Kirschtomaten und Spinat kurz zusammenfallen lassen und mit Zitrone abschmecken.",
+          kcal: 605, p: 41, k: 66, f: 18, category: "fisch", tag: "Omega-3", img: "shrimp_pasta_gnocchi",
+          portion: "1 Läufer-Teller · 170 g Gnocchi + 130 g Lachs"
+        },
+        {
+          slot: "Mittagessen (1. Mahlzeit)", time: "11:30",
+          title: "Hähnchen-Jasminreis-Bowl mit Möhren & Ingwer",
+          ingredients: "75 g Basmatireis (roh), 145 g Hähnchenbrust, 150 g Möhren & Zucchini, 1 TL Sesamöl (5 g), Sojasoße & Ingwer",
+          recipe: "Reis kochen; Hähnchenstreifen mit Ingwer in Sesamöl anbraten, feine Möhren- und Zucchiniwürfel 5 Min. mitdünsten, mit Sojasoße ablöschen und auf Reis anrichten.",
+          kcal: 565, p: 46, k: 70, f: 9, category: "haehnchen", tag: "Magenfreundlich", img: "chicken_bowl_wrap",
+          portion: "1 saubere Pre-Run-Bowl · 145 g Hähnchen + 75 g Reis (roh)"
+        }
+      ],
+      longRunBreakfast: [
+        {
+          slot: "Frühstück", time: "07:45",
+          title: "Long-Run Power-Porridge mit Banane & Honig",
+          ingredients: "85 g Haferflocken, 250 g Skyr natur, 1 Banane (115 g), 1 EL Honig (20 g), 1 Prise Salz & Zimt",
+          recipe: "Zarte Haferflocken mit Wasser, einer Prise Salz und Zimt 4 Min. sehr weich köcheln, kurz abkühlen lassen, Skyr cremig unterrühren und mit reifer Banane und Honig toppen — leicht verdauliche Langstrecken-Carbs.",
+          kcal: 645, p: 39, k: 103, f: 8, category: "vegetarisch", tag: "Long-Run-Start", img: "warm_porridge_bowl",
+          portion: "1 große Läufer-Schale · 85 g Hafer + Skyr + Banane + Honig"
+        },
+        {
+          slot: "Frühstück", time: "07:45",
+          title: "Läufer-Brötchen mit Honig, Magerquark & Banane",
+          ingredients: "2 helle Dinkelbrötchen (130 g), 250 g Magerquark, 1 EL Honig (20 g), 1 Banane (115 g), Zimt & 1 Prise Salz",
+          recipe: "Dinkelbrötchen (bewusst ballaststoffärmer vor langen Läufen!) mit Magerquark bestreichen, mit Bananenscheiben und Honig toppen. Sichert ruhigen Magen und volle Glykogenspeicher.",
+          kcal: 640, p: 41, k: 100, f: 7, category: "vegetarisch", tag: "Magenfreundlich", img: "eggs_sourdough_breakfast",
+          portion: "2 leichte Läufer-Brötchen · Quark + Honig + Banane"
+        },
+        {
+          slot: "Frühstück", time: "07:45",
+          title: "Hafer-Bananen-Pancakes mit Honig & Skyr",
+          ingredients: "80 g Haferflocken, 200 g Skyr natur, 1 Ei (M), 1 Banane (115 g), 1 EL Honig (20 g), 1 TL Rapsöl (5 g)",
+          recipe: "Reife Banane zerdrücken, mit feinen Haferflocken, halbem Skyr, Ei und ½ TL Backpulver glattrühren, in Rapsöl ausbacken und mit übrigem Skyr und Honig servieren.",
+          kcal: 660, p: 42, k: 98, f: 11, category: "vegetarisch", tag: "Long-Run-Start", img: "svg:flat_pancakes_three",
+          portion: "3–4 Hafer-Bananen-Pancakes · Skyr + Honig"
+        }
+      ]
+    };
+
+    const cloneMeal = m => ({ ...m });
+    const hasLegumes = m => /linsen|kichererbsen|chili sin carne|kidneybohnen/i.test(`${m.title} ${m.ingredients}`);
+    const cleanPoolTitle = t => t.replace(/\s*\(von Mo\)/gi, "").replace(/\s*\(Meal-Prep\)/gi, "").trim();
+
+    // Build deduplicated recipe pools from all 31 curated January days + runner specials
+    function buildRecipePools() {
+      const pools = {
+        wkRestLunch: [], wkRunLunch: [...EXTRA_RECIPES.wkRunLunch],
+        wkRestAfternoon: [], wkRunAfternoon: [],
+        wkRestDinner: [], wkRunDinner: [],
+        weRestBreakfast: [], weRunBreakfast: [],
+        longRunBreakfast: [...EXTRA_RECIPES.longRunBreakfast],
+        weRestLunch: [], weRunLunch: [],
+        weRestSnack: [],
+        weRestDinner: [], weRunDinner: []
+      };
+      const seen = {};
+      const pushUnique = (poolKey, meal) => {
+        const clean = cloneMeal(meal);
+        clean.title = cleanPoolTitle(clean.title);
+        const sig = `${poolKey}|${clean.title.toLowerCase()}`;
+        if (seen[sig]) return;
+        seen[sig] = true;
+        pools[poolKey].push(clean);
+      };
+
+      WEEKS.forEach(w => w.days.forEach(d => {
+        const isWe = d.weekday === "Samstag" || d.weekday === "Sonntag";
+        const isRun = d.type === "Lauftag";
+        d.meals.forEach(m => {
+          if (m.category === "snack") return;
+          if (!isWe && !isRun) {
+            if (m.slot.startsWith("Mittag")) pushUnique("wkRestLunch", m);
+            else if (m.slot.startsWith("Nachmittag")) pushUnique("wkRestAfternoon", m);
+            else if (m.slot.startsWith("Abend")) pushUnique("wkRestDinner", m);
+          } else if (!isWe && isRun) {
+            if (m.slot.startsWith("Mittag")) pushUnique("wkRunLunch", m);
+            else if (m.slot.startsWith("Nachmittag")) pushUnique("wkRunAfternoon", m);
+            else if (m.slot.startsWith("Abend")) pushUnique("wkRunDinner", m);
+          } else if (isWe && !isRun) {
+            if (m.slot.startsWith("Frühstück")) pushUnique("weRestBreakfast", m);
+            else if (m.slot.startsWith("Mittag")) pushUnique("weRestLunch", m);
+            else if (m.slot.startsWith("Snack")) pushUnique("weRestSnack", m);
+            else if (m.slot.startsWith("Abend")) pushUnique("weRestDinner", m);
+          } else {
+            if (m.slot.startsWith("Frühstück")) pushUnique("weRunBreakfast", m);
+            else if (m.slot.startsWith("Mittag")) pushUnique("weRunLunch", m);
+            else if (m.slot.startsWith("Abend")) pushUnique("weRunDinner", m);
+          }
+        });
+      }));
+      return pools;
+    }
+
+    const RECIPE_POOLS = buildRecipePools();
+
+    // Flat chronological list of all 31 January days for cross-week lookahead (Vorabend-Carb-Loading!)
+    const ALL_DAYS_FLAT = WEEKS.flatMap(w => w.days.map(d => ({ weekId: w.id, day: d })));
+    const DATE_INDEX = Object.fromEntries(ALL_DAYS_FLAT.map((item, i) => [item.day.date, i]));
+
+    function getDefaultWorkoutForDay(day) {
+      if (day.type !== "Lauftag") return "rest";
+      if (/tempo|intervall/i.test(day.run_info || "")) return "tempo";
+      return "easy";
+    }
+
+    const DEFAULT_SCHEDULE = Object.fromEntries(
+      ALL_DAYS_FLAT.map(({ day }) => [day.date, getDefaultWorkoutForDay(day)])
+    );
+
+    function loadSavedPlanner() {
+      try {
+        const raw = JSON.parse(localStorage.getItem("essensplanung_run_schedule_v1") || "{}");
+        return {
+          schedule: (raw && typeof raw.schedule === "object" && raw.schedule) ? raw.schedule : {},
+          weekdayRunTime: raw && raw.weekdayRunTime === "morning" ? "morning" : "evening"
+        };
+      } catch (e) {
+        return { schedule: {}, weekdayRunTime: "evening" };
+      }
+    }
+
+    const savedPlanner = loadSavedPlanner();
+
+    const state = {
+      weekId: "woche-1",
+      view: "plan",
+      filter: "all",
+      schedule: savedPlanner.schedule,
+      weekdayRunTime: savedPlanner.weekdayRunTime,
+      checked: (() => { try { return JSON.parse(localStorage.getItem("essensplanung_cookbook_shop") || "{}"); } catch (e) { return {}; } })()
+    };
+
+    function savePlanner() {
+      try {
+        localStorage.setItem("essensplanung_run_schedule_v1", JSON.stringify({
+          schedule: state.schedule,
+          weekdayRunTime: state.weekdayRunTime
+        }));
+      } catch (e) {}
+    }
+
+    function getWorkout(dateIso) {
+      const v = state.schedule[dateIso];
+      return WORKOUT_PROFILES[v] ? v : (DEFAULT_SCHEDULE[dateIso] || "rest");
+    }
+
+    function getNextDayWorkout(dateIso) {
+      const idx = DATE_INDEX[dateIso];
+      if (idx === undefined || idx + 1 >= ALL_DAYS_FLAT.length) return "rest";
+      return getWorkout(ALL_DAYS_FLAT[idx + 1].day.date);
+    }
 
     function visualHtml(meal) {
       if (meal.img.startsWith("svg:")) {
@@ -597,16 +1248,749 @@
       return `<img src="assets/images/${meal.img}.jpg" alt="${meal.title}" loading="lazy" />`;
     }
 
-    const state = {
-      weekId: "woche-1",
-      view: "plan",
-      filter: "all",
-      checked: (() => { try { return JSON.parse(localStorage.getItem("essensplanung_cookbook_shop") || "{}"); } catch(e) { return {}; } })()
-    };
-
-    const fmt = n => n.toLocaleString("de-DE");
+    const fmt = n => Math.round(n).toLocaleString("de-DE");
     const fmtDateLong = iso => `${parseInt(iso.split("-")[2], 10)}. Januar`;
-    const getWeek = () => WEEKS.find(w => w.id === state.weekId) || WEEKS[0];
+    const getWeekRaw = id => WEEKS.find(w => w.id === (id || state.weekId)) || WEEKS[0];
+
+    function pickFromPool(pool, seed, usedTitles, chickenTracker, opts = {}) {
+      const { gutFriendly = false, preferFishOrVeg = false } = opts;
+      const ordered = pool.map((_, i) => pool[(seed + i) % pool.length]);
+
+      const scoreMeal = m => {
+        let score = 0;
+        if (usedTitles.has(m.title)) score -= 100;
+        if (gutFriendly && hasLegumes(m)) score -= 80;
+        if (m.category === "haehnchen" && chickenTracker.count >= 2) score -= 60;
+        if (preferFishOrVeg && m.category === "haehnchen") score -= 15;
+        return score;
+      };
+
+      let best = ordered[0];
+      let bestScore = -Infinity;
+      for (const m of ordered) {
+        const s = scoreMeal(m);
+        if (s > bestScore) {
+          bestScore = s;
+          best = m;
+        }
+      }
+      const chosen = cloneMeal(best);
+      usedTitles.add(chosen.title);
+      if (chosen.category === "haehnchen") chickenTracker.count++;
+      return chosen;
+    }
+
+    // Intelligently add easily-digestible carbs to a dish based on its existing carb base
+    function addCarbUpgrade(meal, extraGramsDry, labelNote, tipText) {
+      const m = cloneMeal(meal);
+      const ing = m.ingredients;
+      let additionText = "";
+      let dKcal = Math.round(extraGramsDry * 3.55);
+      let dK = Math.round(extraGramsDry * 0.77);
+      let dP = Math.round(extraGramsDry * 0.08);
+      let dF = 0;
+
+      if (/reis/i.test(ing)) {
+        additionText = `+ ${extraGramsDry} g Basmatireis extra (roh)`;
+      } else if (/nudeln|pasta/i.test(ing)) {
+        additionText = `+ ${extraGramsDry} g Vollkornnudeln extra (roh)`;
+        dP = Math.round(extraGramsDry * 0.12);
+      } else if (/gnocchi/i.test(ing)) {
+        const gnocchiExtra = Math.round(extraGramsDry * 2.2 / 10) * 10;
+        additionText = `+ ${gnocchiExtra} g frische Gnocchi extra`;
+      } else if (/kartoffel|süßkartoffel/i.test(ing)) {
+        const potExtra = Math.round(extraGramsDry * 4.2 / 10) * 10;
+        additionText = `+ ${potExtra} g Kartoffeln extra`;
+        dKcal = Math.round(potExtra * 0.78);
+        dK = Math.round(potExtra * 0.17);
+        dP = Math.round(potExtra * 0.02);
+      } else if (/haferflocken/i.test(ing)) {
+        additionText = `+ ${extraGramsDry} g Haferflocken extra, 1 TL Honig (10 g)`;
+        dKcal = Math.round(extraGramsDry * 3.7) + 32;
+        dK = Math.round(extraGramsDry * 0.6) + 8;
+        dP = Math.round(extraGramsDry * 0.13);
+        dF = Math.round(extraGramsDry * 0.07);
+      } else if (/bulgur/i.test(ing)) {
+        additionText = `+ ${extraGramsDry} g Bulgur extra (roh)`;
+      } else if (/couscous/i.test(ing)) {
+        additionText = `+ ${extraGramsDry} g Couscous extra (roh)`;
+      } else if (/brot|brötchen|wrap/i.test(ing)) {
+        additionText = `+ 1 helles Dinkelbrötchen (65 g)`;
+        dKcal = 165; dK = 33; dP = 5; dF = 1;
+      } else {
+        additionText = `+ ${extraGramsDry} g Basmatireis (roh) als Beilage`;
+      }
+
+      m.ingredients = `${m.ingredients}, ${additionText}`;
+      m.kcal += dKcal;
+      m.p += dP;
+      m.k += dK;
+      m.f += dF;
+      m.portion = `${m.portion} · ${labelNote}`;
+      m.workoutTip = tipText;
+      return m;
+    }
+
+    function addProteinRecoveryBoost(meal, tipText) {
+      const m = cloneMeal(meal);
+      if (/magerquark|skyr/i.test(m.ingredients)) {
+        m.ingredients += `, 1 TL Honig (10 g)`;
+        m.kcal += 32; m.k += 8;
+      } else {
+        m.ingredients += `, 120 g Skyr natur mit Zimt als Recovery-Finish`;
+        m.kcal += 78; m.p += 13; m.k += 5;
+      }
+      m.workoutTip = m.workoutTip ? `${m.workoutTip} ${tipText}` : tipText;
+      return m;
+    }
+
+    function makePreRunSnack(workoutId, time) {
+      const map = {
+        easy: {
+          title: "Pre-Run Banane & Reiswaffeln",
+          ingredients: "1 Banane (110 g), 2 Reiswaffeln",
+          recipe: "30–45 Min. vor dem lockeren Lauf essen und 250 ml Wasser dazu trinken — leichte, verträgliche Energie ohne Völlegefühl.",
+          kcal: 160, p: 2, k: 36, f: 1,
+          portion: "Leichter Pre-Run · 2 Reiswaffeln + Banane",
+          workoutTip: "Für lockere Grundlagenläufe reichen 35–40 g schnelle Kohlenhydrate kurz vor dem Start."
+        },
+        tempo: {
+          title: "Tempo-Pre-Run: Banane & 3 Honig-Reiswaffeln",
+          ingredients: "1 Banane (110 g), 3 Reiswaffeln, 1 TL Honig (10 g)",
+          recipe: "35–45 Min. vor dem Tempolauf essen und 300 ml Wasser trinken. Liefert ~50 g schnell verfügbare Glukose für konstante Schwellen-Pace.",
+          kcal: 225, p: 3, k: 51, f: 1,
+          portion: "Tempo-Pre-Run · 3 Reiswaffeln + Honig + Banane",
+          workoutTip: "Im Tempolauf greift der Körper stark auf Muskelglykogen zu — dieser Snack hält dein Tempo bis zum letzten Kilometer stabil."
+        },
+        intervals: {
+          title: "Intervall-Quick-Fuel: Banane, Honig & Salz",
+          ingredients: "1 reife Banane (120 g), 3 Reiswaffeln, 1,5 TL Honig (15 g), 1 Prise Salz im Wasser",
+          recipe: "40–45 Min. vor den Intervallen essen und 350 ml Wasser mit einer kleinen Prise Salz trinken. Bewusst fett- und ballaststoffarm gegen Seitenstechen.",
+          kcal: 245, p: 3, k: 56, f: 1,
+          portion: "Intervall-Fuel · 56 g schnelle Carbs + Elektrolyte",
+          workoutTip: "Perfekt für maximale Intervall-Leistung: null schweres Fett, kaum Ballaststoffe, sofort verfügbare Energie."
+        },
+        long15: {
+          title: "Long-Run Start-Snack & Elektrolyte",
+          ingredients: "1 Banane (110 g), 2 Reiswaffeln, 1 TL Honig (10 g), 1 Prise Salz im Wasser",
+          recipe: "30–40 Min. vor dem 15–20 km Long Run essen und 400 ml Wasser mit einer Prise Salz oder Elektrolyt-Pulver trinken.",
+          kcal: 195, p: 2, k: 44, f: 1,
+          portion: "Start-Fuel · Banane + 2 Honig-Reiswaffeln",
+          workoutTip: "Füllt den Leberglykogenspeicher unmittelbar vor dem Start auf, damit du stabil durch die ersten 45 Minuten kommst."
+        },
+        long20: {
+          title: "Marathon-Start-Boost & Natrium",
+          ingredients: "1 reife Banane (110 g), 3 Reiswaffeln, 1 TL Honig (10 g), 1 Prise Elektrolyt-Salz",
+          recipe: "30–40 Min. vor dem 20–30 km Long Run essen und 450–500 ml Wasser mit Elektrolyten trinken.",
+          kcal: 225, p: 3, k: 51, f: 1,
+          portion: "Marathon-Start · 3 Honig-Reiswaffeln + Banane",
+          workoutTip: "Zusätzliche 51 g schnelle Carbs + Natrium vor dem Start beugen frühem Einbruch und Krämpfen ab km 20 vor."
+        }
+      };
+      const base = map[workoutId] || map.easy;
+      return {
+        slot: "Pre-Run-Snack",
+        time,
+        category: "snack",
+        tag: "Pre-Run",
+        img: "prerun_snack_fruit",
+        ...base
+      };
+    }
+
+    function makeIntraRunMeal(workoutId, time) {
+      if (workoutId === "long15") {
+        return {
+          slot: "Intra-Run-Verpflegung",
+          time,
+          title: "Unterwegs-Energie (15–20 km)",
+          ingredients: "2 Energie-Gels (oder 4 Medjool-Datteln), 500 ml Wasser mit Elektrolyt-Pulver",
+          recipe: "Ab Minute 40–45 alle 30–35 Min. je 1 Gel (ca. 25–28 g Carbs) oder 2 Datteln nehmen und mit 150 ml Wasser nachtrinken. Elektrolyte sichern die Flüssigkeitsaufnahme.",
+          kcal: 220, p: 1, k: 54, f: 0,
+          category: "fuel",
+          tag: "Intra-Run",
+          img: "svg:intra_run_fuel",
+          portion: "Unterwegs · ~54 g Carbs + 500 ml Elektrolyte",
+          workoutTip: "Ab 75–90 Min. Laufdauer schützt gezieltes Intra-Run-Fueling vor dem „Mann mit dem Hammer“ und verhindert abendlichen Heißhunger."
+        };
+      }
+      return {
+        slot: "Intra-Run-Verpflegung",
+        time,
+        title: "Marathon-Fueling unterwegs (20–30 km)",
+        ingredients: "3 Energie-Gels (oder 2 Gels + 4 Medjool-Datteln), 500 ml Iso-Drink (30 g Pulver), 500 ml Wasser mit Elektrolyten",
+        recipe: "Konsequent ab Minute 30–35 alle 25–30 Min. 25–30 g Kohlenhydrate aufnehmen (Ziel: 50–60 g Carbs/Stunde) und regelmäßig kleine Schlucke Iso/Wasser trinken.",
+        kcal: 410, p: 2, k: 100, f: 0,
+        category: "fuel",
+        tag: "Intra-Run",
+        img: "svg:intra_run_fuel_long",
+        portion: "Langstrecke · ~100 g Carbs + 1 L Flüssigkeit & Natrium",
+        workoutTip: "Bei 20–30 km verbrauchst du 1.500–2.100 kcal. 50–60 g Carbs/Stunde trainieren den Magen und schützen Immunsystem & Muskeln."
+      };
+    }
+
+    function makeSofortRecoveryMeal(time) {
+      return {
+        slot: "Sofort-Recovery (30 Min.)",
+        time,
+        title: "Recovery-Bowl: Skyr, Banane & Honig",
+        ingredients: "200 g Skyr natur, 1 Banane (110 g), 1 TL Honig (10 g), 1 Prise Salz & Zimt",
+        recipe: "Innerhalb von 20–30 Min. nach dem 20–30 km Lauf essen und 500 ml Wasser dazu trinken: schnelle Kohlenhydrate + 22 g Protein starten die Glykogen- & Muskelreparatur sofort.",
+        kcal: 275, p: 23, k: 44, f: 1,
+        category: "vegetarisch",
+        tag: "Recovery",
+        img: "skyr_berry_bowl",
+        portion: "Sofort-Recovery · 200 g Skyr + Banane + Honig",
+        workoutTip: "Nach 2–3 Stunden Laufen ist die Muskulatur extrem aufnahmefähig — dieser kleine Snack halbiert deinen Muskelkater am Folgetag."
+      };
+    }
+
+    function computeTotals(meals) {
+      return meals.reduce((acc, m) => {
+        acc.kcal += m.kcal;
+        acc.p += m.p;
+        acc.k += m.k;
+        acc.f += m.f;
+        return acc;
+      }, { kcal: 0, p: 0, k: 0, f: 0 });
+    }
+
+    // Apply Vorabend-Carb-Loading to the evening meal when tomorrow is a 15-20 km or 20-30 km Long Run
+    function applyPrevEveningCarbLoad(meals, nextWorkoutId, seed, usedTitles, chickenTracker) {
+      const level = WORKOUT_PROFILES[nextWorkoutId]?.prevCarbLoad || 0;
+      if (!level) return { meals, carbLoadInfo: null };
+
+      const updated = meals.map(cloneMeal);
+      const dinnerIdx = updated.length - 1;
+      let dinner = updated[dinnerIdx];
+
+      // Ensure evening meal before a Long Run is gut-friendly (no heavy legumes)
+      if (hasLegumes(dinner)) {
+        const swap = pickFromPool(RECIPE_POOLS.wkRunDinner, seed + 3, usedTitles, chickenTracker, { gutFriendly: true });
+        swap.slot = dinner.slot;
+        swap.time = dinner.time;
+        dinner = swap;
+      }
+
+      if (level === 1) {
+        dinner = addCarbUpgrade(
+          dinner,
+          35,
+          "Vorabend-Carb-Load (+30 g K)",
+          "Automatisches Carb-Loading für deinen 15–20 km Long Run morgen: +30 g leicht verdauliche Kohlenhydrate am Vorabend füllen deine Muskelglykogenspeicher optimal."
+        );
+        updated[dinnerIdx] = dinner;
+        return {
+          meals: updated,
+          carbLoadInfo: {
+            level: 1,
+            nextLabel: WORKOUT_PROFILES[nextWorkoutId].label,
+            text: "Vorabend-Carb-Loading aktiv: +30 g leicht verdauliche Carbs im Abendessen für deinen Long Run (15–20 km) morgen."
+          }
+        };
+      }
+
+      // Level 2: Marathon Long Run (20-30 km) tomorrow!
+      dinner = addCarbUpgrade(
+        dinner,
+        50,
+        "Marathon-Carb-Load (+65 g K)",
+        "Intensives Vorabend-Carb-Loading für deinen 20–30 km Long Run morgen: größere Carb-Beilage + leichtes Banane-Honig-Finish für volle Speicher bei ruhigem Magen."
+      );
+      dinner.ingredients += `, 1 reife Banane (110 g) + 1 TL Honig (10 g) als leichtes Carb-Finish`;
+      dinner.kcal += 130;
+      dinner.k += 31;
+      dinner.p += 1;
+      updated[dinnerIdx] = dinner;
+
+      return {
+        meals: updated,
+        carbLoadInfo: {
+          level: 2,
+          nextLabel: WORKOUT_PROFILES[nextWorkoutId].label,
+          text: "Marathon-Carb-Loading aktiv: +65 g magenfreundliche Carbs am Abend (extra Beilage + Banane/Honig) für deinen Long Run (20–30 km) morgen."
+        }
+      };
+    }
+
+    function buildEffectiveDay(origDay, dayIdx, usedTitles, chickenTracker) {
+      const workoutId = getWorkout(origDay.date);
+      const profile = WORKOUT_PROFILES[workoutId];
+      const nextWorkoutId = getNextDayWorkout(origDay.date);
+      const nextCarbLoad = WORKOUT_PROFILES[nextWorkoutId]?.prevCarbLoad || 0;
+      const isWe = origDay.weekday === "Samstag" || origDay.weekday === "Sonntag";
+      const morningMode = !isWe && state.weekdayRunTime === "morning" && workoutId !== "rest";
+
+      // Check if we can preserve the exact hand-crafted original January day
+      const origType = origDay.type === "Lauftag" ? "easy" : "rest";
+      const canKeepExactOriginal = (
+        workoutId === origType &&
+        nextCarbLoad === 0 &&
+        !morningMode
+      );
+
+      if (canKeepExactOriginal) {
+        origDay.meals.forEach(m => {
+          usedTitles.add(cleanPoolTitle(m.title));
+          if (m.category === "haehnchen") chickenTracker.count++;
+        });
+        return {
+          ...origDay,
+          workoutId,
+          profile,
+          carbLoadInfo: null,
+          isCustomized: false,
+          runBanner: workoutId === "rest" ? null : {
+            headline: `${profile.icon} ${profile.label} · ${origDay.run_info || profile.duration}`,
+            detail: profile.timing
+          }
+        };
+      }
+
+      const seed = (DATE_INDEX[origDay.date] || dayIdx) * 3 + 1;
+      let meals = [];
+      let runTimeLabel = isWe
+        ? (workoutId === "long20" ? "09:15 Uhr" : workoutId === "long15" ? "10:00 Uhr" : workoutId === "intervals" ? "10:45 Uhr" : "11:15 Uhr")
+        : (morningMode ? (workoutId === "long20" ? "06:30 Uhr" : "07:00 Uhr") : (workoutId === "long20" || workoutId === "long15" ? "17:15 Uhr" : "17:30 Uhr"));
+
+      if (workoutId === "rest") {
+        if (!isWe) {
+          const lunch = pickFromPool(RECIPE_POOLS.wkRestLunch, seed, usedTitles, chickenTracker);
+          const aft = pickFromPool(RECIPE_POOLS.wkRestAfternoon, seed + 1, usedTitles, chickenTracker);
+          const din = pickFromPool(RECIPE_POOLS.wkRestDinner, seed + 2, usedTitles, chickenTracker, { gutFriendly: nextCarbLoad > 0 });
+          lunch.time = "11:30"; lunch.slot = "Mittagessen (1. Mahlzeit)";
+          aft.time = "15:30";
+          din.time = "19:00"; din.slot = "Abendessen";
+          meals = [lunch, aft, din];
+        } else {
+          const bf = pickFromPool(RECIPE_POOLS.weRestBreakfast, seed, usedTitles, chickenTracker);
+          const lunch = pickFromPool(RECIPE_POOLS.weRestLunch, seed + 1, usedTitles, chickenTracker);
+          const sn = pickFromPool(RECIPE_POOLS.weRestSnack, seed + 2, usedTitles, chickenTracker);
+          const din = pickFromPool(RECIPE_POOLS.weRestDinner, seed + 3, usedTitles, chickenTracker, { gutFriendly: nextCarbLoad > 0 });
+          bf.time = "08:30"; lunch.time = "13:00"; sn.time = "16:15"; din.time = "19:15";
+          meals = [bf, lunch, sn, din];
+        }
+      } else if (workoutId === "easy") {
+        if (!isWe && !morningMode) {
+          const lunch = pickFromPool(RECIPE_POOLS.wkRunLunch, seed, usedTitles, chickenTracker);
+          const aft = pickFromPool(RECIPE_POOLS.wkRunAfternoon, seed + 1, usedTitles, chickenTracker);
+          const pre = makePreRunSnack("easy", "16:45");
+          const din = pickFromPool(RECIPE_POOLS.wkRunDinner, seed + 2, usedTitles, chickenTracker, { gutFriendly: nextCarbLoad > 0 });
+          lunch.time = "11:30"; aft.time = "15:00"; din.time = "19:00"; din.tag = "Post-Run";
+          meals = [lunch, aft, pre, din];
+        } else if (!isWe && morningMode) {
+          const pre = makePreRunSnack("easy", "06:15");
+          const postBowl = pickFromPool(RECIPE_POOLS.wkRunAfternoon, seed + 1, usedTitles, chickenTracker);
+          postBowl.slot = "Post-Run-Bowl"; postBowl.time = "08:15"; postBowl.tag = "Post-Run";
+          const lunch = pickFromPool(RECIPE_POOLS.wkRunLunch, seed, usedTitles, chickenTracker);
+          lunch.slot = "Mittagessen"; lunch.time = "12:30";
+          const din = pickFromPool(RECIPE_POOLS.wkRunDinner, seed + 2, usedTitles, chickenTracker, { gutFriendly: nextCarbLoad > 0 });
+          din.time = "18:45";
+          meals = [pre, postBowl, lunch, din];
+        } else {
+          const bf = pickFromPool(RECIPE_POOLS.weRunBreakfast, seed, usedTitles, chickenTracker);
+          const pre = makePreRunSnack("easy", "10:30");
+          const lunch = pickFromPool(RECIPE_POOLS.weRunLunch, seed + 1, usedTitles, chickenTracker);
+          const din = pickFromPool(RECIPE_POOLS.weRunDinner, seed + 2, usedTitles, chickenTracker, { gutFriendly: nextCarbLoad > 0 });
+          bf.time = "08:30"; lunch.time = "13:00"; lunch.tag = "Post-Run"; din.time = "18:45";
+          meals = [bf, pre, lunch, din];
+        }
+      } else if (workoutId === "tempo") {
+        if (!isWe && !morningMode) {
+          let lunch = pickFromPool(RECIPE_POOLS.wkRunLunch, seed, usedTitles, chickenTracker, { gutFriendly: true });
+          lunch = addCarbUpgrade(lunch, 25, "Tempo-Carb-Basis", "Gut verdauliche Kohlenhydrate ohne Hülsenfrüchte 6 Stunden vor dem Tempolauf füllen deine Speicher ohne Magenbeschwerden.");
+          lunch.time = "11:30";
+          const aft = pickFromPool(RECIPE_POOLS.wkRunAfternoon, seed + 1, usedTitles, chickenTracker, { gutFriendly: true });
+          aft.time = "15:00";
+          const pre = makePreRunSnack("tempo", "16:45");
+          let din = pickFromPool(RECIPE_POOLS.wkRunDinner, seed + 2, usedTitles, chickenTracker, { gutFriendly: true });
+          din = addCarbUpgrade(din, 25, "Tempo-Post-Run", "Zusätzliche komplexe Carbs nach dem Tempolauf füllen das verbrauchte Muskelglykogen zügig wieder auf.");
+          din.time = "19:00"; din.tag = "Post-Run";
+          meals = [lunch, aft, pre, din];
+        } else if (!isWe && morningMode) {
+          const pre = makePreRunSnack("tempo", "06:15");
+          let postBowl = pickFromPool(RECIPE_POOLS.wkRunAfternoon, seed + 1, usedTitles, chickenTracker, { gutFriendly: true });
+          postBowl = addCarbUpgrade(postBowl, 15, "Post-Tempo-Refuel", "Hafer + Skyr/Quark + Honig direkt nach dem Morgen-Tempolauf.");
+          postBowl.slot = "Post-Run-Bowl"; postBowl.time = "08:15"; postBowl.tag = "Post-Run";
+          let lunch = pickFromPool(RECIPE_POOLS.wkRunLunch, seed, usedTitles, chickenTracker, { gutFriendly: true });
+          lunch = addCarbUpgrade(lunch, 25, "Glykogen-Nachschub", "Kräftiges Carb-Mittagessen sichert Energie für den restlichen Arbeitstag.");
+          lunch.slot = "Mittagessen"; lunch.time = "12:30";
+          const din = pickFromPool(RECIPE_POOLS.wkRunDinner, seed + 2, usedTitles, chickenTracker, { gutFriendly: nextCarbLoad > 0 });
+          din.time = "18:45";
+          meals = [pre, postBowl, lunch, din];
+        } else {
+          let bf = pickFromPool(RECIPE_POOLS.weRunBreakfast, seed, usedTitles, chickenTracker, { gutFriendly: true });
+          bf = addCarbUpgrade(bf, 20, "Tempo-Frühstück", "Leicht verdauliche Frühstücks-Carbs 2,5–3 Std. vor dem Tempolauf.");
+          bf.time = "08:15";
+          const pre = makePreRunSnack("tempo", "10:15");
+          let lunch = pickFromPool(RECIPE_POOLS.weRunLunch, seed + 1, usedTitles, chickenTracker, { gutFriendly: true });
+          lunch = addCarbUpgrade(lunch, 25, "Tempo-Post-Run", "Extra Pasta/Reis direkt nach dem Tempolauf für optimale Regeneration.");
+          lunch.time = "12:45"; lunch.tag = "Post-Run";
+          const din = pickFromPool(RECIPE_POOLS.weRunDinner, seed + 2, usedTitles, chickenTracker, { gutFriendly: nextCarbLoad > 0 });
+          din.time = "18:45";
+          meals = [bf, pre, lunch, din];
+        }
+      } else if (workoutId === "intervals") {
+        if (!isWe && !morningMode) {
+          let lunch = pickFromPool(RECIPE_POOLS.wkRunLunch, seed, usedTitles, chickenTracker, { gutFriendly: true });
+          lunch = addCarbUpgrade(lunch, 20, "Magenfreundliche Carbs", "Vor Intervallen bewusst ohne Hülsenfrüchte — leichte Reis-/Kartoffel-/Gnocchi-Carbs für maximale Spritzigkeit.");
+          lunch.time = "11:30";
+          const aft = pickFromPool(RECIPE_POOLS.wkRunAfternoon, seed + 1, usedTitles, chickenTracker, { gutFriendly: true });
+          aft.time = "14:45";
+          aft.workoutTip = "Spätestens 2,5 Std. vor den Intervallen essen, damit der Magen beim Start komplett frei ist.";
+          const pre = makePreRunSnack("intervals", "16:45");
+          let din = pickFromPool(RECIPE_POOLS.wkRunDinner, seed + 2, usedTitles, chickenTracker, { gutFriendly: true });
+          din = addCarbUpgrade(din, 25, "Intervall-Recovery", "Schnelle Glykogen-Auffüllung nach hoher anaerober Belastung.");
+          din = addProteinRecoveryBoost(din, "Extra Protein unterstützt die Reparatur beanspruchter schneller Muskelfasern.");
+          din.time = "19:00"; din.tag = "Post-Run";
+          meals = [lunch, aft, pre, din];
+        } else if (!isWe && morningMode) {
+          const pre = makePreRunSnack("intervals", "06:15");
+          let postBowl = pickFromPool(RECIPE_POOLS.wkRunAfternoon, seed + 1, usedTitles, chickenTracker, { gutFriendly: true });
+          postBowl = addCarbUpgrade(postBowl, 15, "Post-Intervall-Bowl", "Schnelle Carbs + hohes Protein direkt nach der Bahn-/Intervall-Einheit.");
+          postBowl.slot = "Post-Run-Bowl"; postBowl.time = "08:15"; postBowl.tag = "Post-Run";
+          let lunch = pickFromPool(RECIPE_POOLS.wkRunLunch, seed, usedTitles, chickenTracker, { gutFriendly: true });
+          lunch = addCarbUpgrade(lunch, 20, "Glykogen-Basis", "Sichert konstante Energie nach intensiven Morgen-Intervallen.");
+          lunch.slot = "Mittagessen"; lunch.time = "12:30";
+          let din = pickFromPool(RECIPE_POOLS.wkRunDinner, seed + 2, usedTitles, chickenTracker, { gutFriendly: nextCarbLoad > 0 });
+          din = addProteinRecoveryBoost(din, "Extra Protein am Abend fördert die nächtliche Muskelregeneration.");
+          din.time = "18:45";
+          meals = [pre, postBowl, lunch, din];
+        } else {
+          let bf = pickFromPool(RECIPE_POOLS.weRunBreakfast, seed, usedTitles, chickenTracker, { gutFriendly: true });
+          bf = addCarbUpgrade(bf, 15, "Intervall-Frühstück", "Ballaststoffmoderat & gut verträglich 2,5–3 Std. vor den Intervallen.");
+          bf.time = "08:00";
+          const pre = makePreRunSnack("intervals", "10:00");
+          let lunch = pickFromPool(RECIPE_POOLS.weRunLunch, seed + 1, usedTitles, chickenTracker, { gutFriendly: true });
+          lunch = addCarbUpgrade(lunch, 25, "Intervall-Post-Run", "Kräftige Carb- & Protein-Kombination direkt nach dem Training.");
+          lunch = addProteinRecoveryBoost(lunch, "Zusätzliches Protein beschleunigt die muskuläre Erholung.");
+          lunch.time = "12:30"; lunch.tag = "Post-Run";
+          const din = pickFromPool(RECIPE_POOLS.weRunDinner, seed + 2, usedTitles, chickenTracker, { gutFriendly: nextCarbLoad > 0 });
+          din.time = "18:45";
+          meals = [bf, pre, lunch, din];
+        }
+      } else if (workoutId === "long15") {
+        if (!isWe && !morningMode) {
+          let lunch = pickFromPool(RECIPE_POOLS.wkRunLunch, seed, usedTitles, chickenTracker, { gutFriendly: true });
+          lunch = addCarbUpgrade(lunch, 35, "Long-Run-Basis (+30 g K)", "Kräftige, magenfreundliche Kohlenhydratbasis für 15–20 km am Nachmittag/Abend.");
+          lunch.time = "11:30";
+          let aft = pickFromPool(RECIPE_POOLS.wkRunAfternoon, seed + 1, usedTitles, chickenTracker, { gutFriendly: true });
+          aft = addCarbUpgrade(aft, 20, "Pre-Long-Run-Bowl", "Extra Hafer & Honig ca. 2,5 Std. vor dem Start.");
+          aft.time = "14:45";
+          const pre = makePreRunSnack("long15", "16:35");
+          const intra = makeIntraRunMeal("long15", "17:15");
+          let din = pickFromPool(RECIPE_POOLS.wkRunDinner, seed + 2, usedTitles, chickenTracker, { gutFriendly: true });
+          din = addCarbUpgrade(din, 35, "Long-Run-Regeneration", "Große Post-Run-Portion füllt entleerte Speicher wieder auf und beugt Heißhunger am Folgetag vor.");
+          din.time = "19:30"; din.tag = "Post-Run";
+          meals = [lunch, aft, pre, intra, din];
+        } else if (!isWe && morningMode) {
+          const bf = pickFromPool(RECIPE_POOLS.longRunBreakfast, seed, usedTitles, chickenTracker);
+          bf.slot = "Pre-Long-Run-Frühstück"; bf.time = "05:45";
+          bf.workoutTip = "Bei 15–20 km niemals komplett nüchtern starten — dieses leichte Carb-Frühstück sichert konstante Leistung.";
+          const intra = makeIntraRunMeal("long15", "07:00");
+          let lunch = pickFromPool(RECIPE_POOLS.wkRunLunch, seed, usedTitles, chickenTracker, { gutFriendly: true });
+          lunch = addCarbUpgrade(lunch, 35, "Post-Long-Run-Teller", "Hohe Kohlenhydrat- & Proteinzufuhr nach dem 15–20 km Morgenlauf.");
+          lunch.slot = "Post-Run Mittagessen"; lunch.time = "11:30"; lunch.tag = "Post-Run";
+          const aft = pickFromPool(RECIPE_POOLS.wkRunAfternoon, seed + 1, usedTitles, chickenTracker);
+          aft.time = "15:30";
+          const din = pickFromPool(RECIPE_POOLS.wkRunDinner, seed + 2, usedTitles, chickenTracker, { gutFriendly: nextCarbLoad > 0 });
+          din.time = "19:00";
+          meals = [bf, intra, lunch, aft, din];
+        } else {
+          const bf = pickFromPool(RECIPE_POOLS.longRunBreakfast, seed, usedTitles, chickenTracker);
+          bf.time = "07:45";
+          const pre = makePreRunSnack("long15", "09:25");
+          const intra = makeIntraRunMeal("long15", "10:00");
+          let lunch = pickFromPool(RECIPE_POOLS.weRunLunch, seed + 1, usedTitles, chickenTracker, { gutFriendly: true });
+          lunch = addCarbUpgrade(lunch, 35, "Post-Long-Run (+30 g K)", "Große Portion Pasta/Reis + Fisch direkt nach 15–20 km für optimale Glykogensynthese.");
+          lunch.time = "12:30"; lunch.tag = "Post-Run";
+          let din = pickFromPool(RECIPE_POOLS.weRunDinner, seed + 2, usedTitles, chickenTracker, { gutFriendly: nextCarbLoad > 0 });
+          din = addCarbUpgrade(din, 25, "Regenerations-Abendessen", "Sorgt dafür, dass dein Körper über Nacht vollständig regeneriert.");
+          din.time = "18:30";
+          meals = [bf, pre, intra, lunch, din];
+        }
+      } else if (workoutId === "long20") {
+        if (!isWe && !morningMode) {
+          let lunch = pickFromPool(RECIPE_POOLS.wkRunLunch, seed, usedTitles, chickenTracker, { gutFriendly: true });
+          lunch = addCarbUpgrade(lunch, 40, "Marathon-Carb-Basis", "Große, gut verdauliche Kohlenhydratbasis für 20–30 km.");
+          lunch.time = "11:30";
+          let aft = pickFromPool(RECIPE_POOLS.wkRunAfternoon, seed + 1, usedTitles, chickenTracker, { gutFriendly: true });
+          aft = addCarbUpgrade(aft, 25, "Pre-Long-Run-Energie", "Reichlich Hafer & Honig für stabile Ausdauer über 2–3 Stunden.");
+          aft.time = "14:30";
+          const pre = makePreRunSnack("long20", "16:35");
+          const intra = makeIntraRunMeal("long20", "17:15");
+          const rec = makeSofortRecoveryMeal("19:45");
+          let din = pickFromPool(RECIPE_POOLS.wkRunDinner, seed + 2, usedTitles, chickenTracker, { gutFriendly: true });
+          din = addCarbUpgrade(din, 35, "Marathon-Post-Run", "Kräftige Abend-Regeneration mit hochwertigem Protein, Omega-3 & komplexen Carbs.");
+          din.time = "20:30"; din.tag = "Post-Run";
+          meals = [lunch, aft, pre, intra, rec, din];
+        } else if (!isWe && morningMode) {
+          const bf = pickFromPool(RECIPE_POOLS.longRunBreakfast, seed, usedTitles, chickenTracker);
+          bf.slot = "Marathon-Frühstück"; bf.time = "05:30";
+          const pre = makePreRunSnack("long20", "06:10");
+          const intra = makeIntraRunMeal("long20", "06:30");
+          const rec = makeSofortRecoveryMeal("09:15");
+          let lunch = pickFromPool(RECIPE_POOLS.wkRunLunch, seed, usedTitles, chickenTracker, { gutFriendly: true });
+          lunch = addCarbUpgrade(lunch, 40, "Post-Marathon-Mittag", "Große Portion Carbs + Fisch/Hähnchen füllt die Langstrecken-Speicher nachhaltig auf.");
+          lunch.slot = "Post-Run Mittagessen"; lunch.time = "12:00"; lunch.tag = "Post-Run";
+          let din = pickFromPool(RECIPE_POOLS.wkRunDinner, seed + 2, usedTitles, chickenTracker, { gutFriendly: nextCarbLoad > 0 });
+          din = addCarbUpgrade(din, 25, "Regenerations-Abend", "Hochwertiges Protein & komplexe Kohlenhydrate schützen vor Überlastung.");
+          din.time = "18:45";
+          meals = [bf, pre, intra, rec, lunch, din];
+        } else {
+          const bf = pickFromPool(RECIPE_POOLS.longRunBreakfast, seed, usedTitles, chickenTracker);
+          bf.time = "07:00";
+          const pre = makePreRunSnack("long20", "08:40");
+          const intra = makeIntraRunMeal("long20", "09:15");
+          const rec = makeSofortRecoveryMeal("12:00");
+          let lunch = pickFromPool(RECIPE_POOLS.weRunLunch, seed + 1, usedTitles, chickenTracker, { gutFriendly: true });
+          lunch = addCarbUpgrade(lunch, 40, "Großer Post-Run-Teller", "Reichlich Pasta/Reis + Fisch/Protein füllt deine Glykogenspeicher nach 20–30 km wieder auf.");
+          lunch.time = "13:30"; lunch.tag = "Post-Run";
+          let din = pickFromPool(RECIPE_POOLS.weRunDinner, seed + 2, usedTitles, chickenTracker, { gutFriendly: nextCarbLoad > 0 });
+          din = addCarbUpgrade(din, 25, "Regenerations-Abendessen", "Ruhige, nährstoffreiche Abschlussmahlzeit für erholsamen Schlaf nach dem Long Run.");
+          din.time = "19:00";
+          meals = [bf, pre, intra, rec, lunch, din];
+        }
+      }
+
+      // Apply automatic Vorabend-Carb-Loading if tomorrow is a Long Run!
+      const clResult = applyPrevEveningCarbLoad(meals, nextWorkoutId, seed, usedTitles, chickenTracker);
+      meals = clResult.meals;
+
+      const totals = computeTotals(meals);
+      let runBanner = null;
+      if (workoutId !== "rest") {
+        const extraHint = (!isWe && !morningMode && workoutId === "long20")
+          ? " · Tipp: Für 20–30 km ggf. oben auf „Morgens“ umschalten"
+          : "";
+        runBanner = {
+          headline: `${profile.icon} ${profile.label} · ${runTimeLabel} (${profile.duration})`,
+          detail: `${profile.summary}${extraHint}`
+        };
+      }
+
+      return {
+        ...origDay,
+        type: workoutId === "rest" ? "Ruhetag" : "Lauftag",
+        workoutId,
+        profile,
+        meals,
+        totals,
+        carbLoadInfo: clResult.carbLoadInfo,
+        isCustomized: true,
+        runBanner
+      };
+    }
+
+    // Dynamic Shopping List Aggregator for customized weeks
+    function classifyGrocery(name) {
+      const n = name.toLowerCase();
+      if (/energie-gel|iso-drink|elektrolyt|medjool|dattel|reiswaffel/.test(n)) return "Lauf-Verpflegung & Elektrolyte";
+      if (/tk-|tiefkühl|beeren|edamame|erbsen/.test(n)) return "Tiefkühl";
+      if (/lachs|kabeljau|seelachs|forelle|garnele|hähnchen/.test(n)) return "Fisch & Geflügel";
+      if (/skyr|magerquark|frischkäse|mozzarella|feta|ei\b|eier|tofu|gnocchi/.test(n)) return "Kühlregal & Milchprodukte";
+      if (/apfel|äpfel|banane|brokkoli|blumenkohl|paprika|zucchini|champignon|spinat|tomate|gurke|radieschen|salat|rucola|möhre|bohne|kartoffel|süßkartoffel|zitrone|ingwer|knoblauch|zwiebel|dill|petersilie|schnittlauch|basilikum|kräuter/.test(n)) return "Obst & Gemüse";
+      return "Trockensortiment & Konserven";
+    }
+
+    function normalizeGroceryName(raw) {
+      let s = raw
+        .replace(/^\+\s*/, "")
+        .replace(/\s*\((?:roh|trocken|gekocht\/dose|gekocht|m|frisch|warm|gerieben|gewürfelt|geschält|geschält,\s*tk|trocken geröstet|im teig|mit kräutern|als beilage|vorwiegend festkochend|ca\.[^)]*|\d+\s*g)\)/gi, "")
+        .replace(/\bextra\b/gi, "")
+        .replace(/\bals\s+(?:dip|dessert|leichtes dessert|recovery-finish|leichtes carb-finish|beilage).*$/i, "")
+        .replace(/\bmit\s+(?:kräutern|zimt|beeren|elektrolyt[^,]*).*$/i, "")
+        .replace(/\bdanach$/i, "")
+        .replace(/\bim wasser$/i, "")
+        .replace(/\s{2,}/g, " ")
+        .trim();
+
+      const low = s.toLowerCase();
+      if (/^skyr/.test(low)) return "Skyr natur";
+      if (/magerquark/.test(low)) return "Magerquark";
+      if (/körniger? frischkäse/.test(low)) return "Körniger Frischkäse light";
+      if (/haferflocken/.test(low)) return "Haferflocken (zart)";
+      if (/basmatireis|jasminreis/.test(low)) return "Basmati- / Jasminreis";
+      if (/vollkornnudeln/.test(low)) return "Vollkornnudeln";
+      if (/rote linsennudeln/.test(low)) return "Rote Linsennudeln";
+      if (/rote linsen/.test(low)) return "Rote Linsen (trocken)";
+      if (/süßkartoffel/.test(low)) return "Süßkartoffeln";
+      if (/kartoffel/.test(low)) return "Kartoffeln";
+      if (/reife bananen?|bananen?/.test(low)) return "Bananen";
+      if (/kl\.\s*apfel|apfel|äpfel/.test(low)) return "Äpfel";
+      if (/reiswaffeln?/.test(low)) return "Reiswaffeln";
+      if (/energie-gels?/.test(low)) return "Energie-Gels (á ~25–28 g Carbs)";
+      if (/medjool-datteln?|datteln?/.test(low)) return "Medjool-Datteln";
+      if (/iso-drink/.test(low)) return "Iso-Drink-Pulver / Elektrolyt-Drink";
+      if (/elektrolyt/.test(low)) return "Elektrolyt-Pulver / Prise Salz";
+      if (/honig/.test(low)) return "Honig";
+      if (/vollkornbrot/.test(low)) return "Vollkornbrot (Scheiben)";
+      if (/dinkelbrötchen/.test(low)) return "Helle Dinkelbrötchen";
+      if (/vollkornbrötchen/.test(low)) return "Vollkornbrötchen";
+      if (/vollkorn-wraps?/.test(low)) return "Vollkorn-Wraps";
+      if (/seelachs/.test(low)) return "Seelachsfilet (frisch oder TK)";
+      if (/räucherlachs/.test(low)) return "Räucherlachs";
+      if (/lachsfilet/.test(low)) return "Lachsfilet (frisch oder TK)";
+      if (/kabeljau/.test(low)) return "Kabeljaufilet (frisch oder TK)";
+      if (/forellenfilet/.test(low)) return "Geräuchertes Forellenfilet";
+      if (/garnelen/.test(low)) return "Garnelen (TK, geschält)";
+      if (/hähnchenbrust/.test(low)) return "Hähnchenbrustfilet";
+      if (/thunfisch/.test(low)) return "Thunfisch im eigenen Saft (Dose)";
+      if (/räuchertofu/.test(low)) return "Räuchertofu";
+      if (/frische gnocchi/.test(low)) return "Frische Gnocchi";
+      if (/tk-beeren/.test(low)) return "TK-Beeren";
+      if (/tk-erbsen/.test(low)) return "TK-Erbsen";
+      if (/edamame/.test(low)) return "TK-Edamame (geschält)";
+      if (/blattspinat|babyspinat|spinat/.test(low)) return "Blattspinat / Babyspinat";
+      if (/kirschtomaten/.test(low)) return "Kirschtomaten";
+      if (/passierte tomaten/.test(low)) return "Passierte Tomaten";
+      if (/stückige tomaten/.test(low)) return "Stückige Tomaten (Dose)";
+      if (/brokkoli/.test(low)) return "Brokkoli";
+      if (/eier|gekochte eier|\bei\b/.test(low)) return "Eier (Größe M)";
+      if (/feta/.test(low)) return "Feta light";
+      if (/mozzarella/.test(low)) return "Mozzarella light";
+      if (/olivenöl/.test(low)) return "Olivenöl";
+      if (/rapsöl/.test(low)) return "Rapsöl";
+      if (/sesamöl/.test(low)) return "Sesamöl";
+      if (/walnüsse/.test(low)) return "Walnüsse";
+      if (/mandeln|cashews/.test(low)) return "Mandeln / Cashews";
+      if (/kürbiskerne/.test(low)) return "Kürbiskerne";
+      return s.charAt(0).toUpperCase() + s.slice(1);
+    }
+
+    function parseFraction(str) {
+      if (!str) return 0;
+      const t = str.trim().replace(",", ".");
+      if (t === "½") return 0.5;
+      if (t === "¼") return 0.25;
+      if (t === "¾") return 0.75;
+      if (t.includes("–") || t.includes("-")) {
+        const parts = t.split(/[–-]/).map(Number).filter(n => !isNaN(n));
+        return parts.length ? parts[parts.length - 1] : 0;
+      }
+      return parseFloat(t) || 0;
+    }
+
+    function buildDynamicShopping(days) {
+      const catOrder = [
+        "Lauf-Verpflegung & Elektrolyte",
+        "Obst & Gemüse",
+        "Kühlregal & Milchprodukte",
+        "Fisch & Geflügel",
+        "Trockensortiment & Konserven",
+        "Tiefkühl"
+      ];
+      const bucket = {};
+      catOrder.forEach(c => { bucket[c] = new Map(); });
+
+      const addItem = (name, qty, unit) => {
+        if (!name || name.length < 2) return;
+        const low = name.toLowerCase();
+        if (/^(zimt|salz|pfeffer|prise salz|prise salz & zimt|wasser|backpulver|kräuter|paprikagewürz|rosmarin|curry|sojasoße|balsamico|senf)$/.test(low)) return;
+        const cat = classifyGrocery(name);
+        const map = bucket[cat];
+        const key = `${name}|${unit}`;
+        const prev = map.get(key) || { name, qty: 0, unit };
+        prev.qty += qty;
+        map.set(key, prev);
+      };
+
+      days.forEach(d => d.meals.forEach(m => {
+        // Split comma-separated ingredients, keeping parenthesis contents intact
+        const parts = m.ingredients.split(/,\s*(?![^()]*\))/).map(s => s.trim()).filter(Boolean);
+        parts.forEach(raw => {
+          // Handle "2 Reiswaffeln mit 1 TL Honig (10 g)" -> split off Honig if combined
+          const subParts = raw.split(/\s+mit\s+(?=\d|½|1\s*TL)/i);
+          subParts.forEach(part => {
+            const pClean = part.replace(/^\+\s*/, "").replace(/\s*\(oder [^)]*\)/gi, "").trim();
+            const mQty = pClean.match(/^(\d+(?:[.,]\d+)?(?:[–-]\d+)?|½|¼|¾)\s*(g|ml|EL|TL|Dose|Dosen|Scheibe|Scheiben)?\s+(.+)$/i);
+            if (mQty) {
+              const qty = parseFraction(mQty[1]);
+              const rawUnit = (mQty[2] || "").toLowerCase();
+              const name = normalizeGroceryName(mQty[3]);
+              if (name === "Elektrolyt-Pulver / Prise Salz") {
+                addItem(name, 0, "");
+              } else if (rawUnit === "g" || rawUnit === "ml") {
+                addItem(name, qty, rawUnit);
+              } else if (rawUnit === "el" || rawUnit === "tl") {
+                const gEst = rawUnit === "el" ? 10 : 5;
+                if (/öl|honig/i.test(name)) addItem(name, qty * gEst, "g");
+                else addItem(name, qty, rawUnit.toUpperCase());
+              } else if (rawUnit.startsWith("dose")) {
+                addItem(name, qty, "Dose");
+              } else if (rawUnit.startsWith("scheib")) {
+                addItem(name, qty, "Scheiben");
+              } else {
+                addItem(name, qty, "Stk");
+              }
+            } else {
+              const name = normalizeGroceryName(pClean);
+              if (/zitrone|ingwer|knoblauch|dill|petersilie|schnittlauch|basilikum/.test(name.toLowerCase())) {
+                addItem("Zitrone, Knoblauch, Ingwer & frische Kräuter (Vorrat)", 0, "");
+              } else if (/elektrolyt/i.test(name)) {
+                addItem("Elektrolyt-Pulver / Prise Salz", 0, "");
+              }
+            }
+          });
+        });
+      }));
+
+      const result = {};
+      catOrder.forEach(cat => {
+        const entries = Array.from(bucket[cat].values());
+        if (!entries.length) return;
+        // Merge duplicate names that had different units gently
+        const lines = entries.map(e => {
+          if (!e.qty) return e.name;
+          if (e.unit === "g") return `${fmt(Math.ceil(e.qty / 5) * 5)} g ${e.name}`;
+          if (e.unit === "ml") return `${fmt(Math.ceil(e.qty / 50) * 50)} ml ${e.name}`;
+          if (e.unit === "Dose") {
+            const c = Math.ceil(e.qty);
+            return `${c} ${c === 1 ? "Dose" : "Dosen"} ${e.name.replace(/\s*\(Dose\)/i, "")}`;
+          }
+          if (e.unit === "Scheiben") {
+            const c = Math.ceil(e.qty);
+            return `${c} Scheiben ${e.name.replace(/\s*\(Scheiben\)/i, "")}`;
+          }
+          if (e.unit === "Stk") {
+            const c = Math.ceil(e.qty);
+            return `${c}× ${e.name}`;
+          }
+          return `${Math.ceil(e.qty)} ${e.unit} ${e.name}`;
+        });
+        result[cat] = lines;
+      });
+      return result;
+    }
+
+    function getEffectiveWeek(weekId) {
+      const w = getWeekRaw(weekId);
+      const usedTitles = new Set();
+      const chickenTracker = { count: 0 };
+      const days = w.days.map((d, idx) => buildEffectiveDay(d, idx, usedTitles, chickenTracker));
+      const anyCustom = days.some(d => d.isCustomized);
+      const shopping = anyCustom ? buildDynamicShopping(days) : w.shopping;
+
+      const runDays = days.filter(d => d.workoutId !== "rest");
+      const estKm = runDays.reduce((s, d) => s + d.profile.kmEst, 0);
+      const avg = {
+        kcal: Math.round(days.reduce((s, d) => s + d.totals.kcal, 0) / days.length),
+        p: Math.round(days.reduce((s, d) => s + d.totals.p, 0) / days.length),
+        k: Math.round(days.reduce((s, d) => s + d.totals.k, 0) / days.length),
+        f: Math.round(days.reduce((s, d) => s + d.totals.f, 0) / days.length)
+      };
+      const carbLoadDays = days.filter(d => d.carbLoadInfo);
+
+      return { ...w, days, shopping, anyCustom, runDays, estKm, avg, carbLoadDays };
+    }
+
+    function workoutOptionsHtml(selectedId, compact = false) {
+      return WORKOUT_ORDER.map(id => {
+        const p = WORKOUT_PROFILES[id];
+        const text = compact ? p.compact : p.short;
+        return `<option value="${id}" ${id === selectedId ? "selected" : ""}>${p.icon} ${text}</option>`;
+      }).join("");
+    }
 
     function renderNav() {
       const strip = document.getElementById("weekStrip");
@@ -620,11 +2004,16 @@
     }
 
     function openRecipe(dayDate, mealIdx) {
-      const w = getWeek();
+      const w = getEffectiveWeek(state.weekId);
       const day = w.days.find(d => d.date === dayDate);
       if (!day) return;
       const meal = day.meals[mealIdx];
-      const ingItems = meal.ingredients.split(",").map(s => s.trim()).filter(Boolean);
+      if (!meal) return;
+      const ingItems = meal.ingredients.split(/,\s*(?![^()]*\))/).map(s => s.trim()).filter(Boolean);
+      const catColor = meal.category === "fisch" ? "ocean"
+        : meal.category === "snack" ? "terracotta"
+        : meal.category === "fuel" ? "plum"
+        : "sage";
 
       document.getElementById("modalSheet").innerHTML = `
         <div class="modal-photo">
@@ -634,17 +2023,20 @@
         <div class="modal-content">
           <div class="modal-meta">
             <span class="soft-pill">🕒 Empfohlen um ${meal.time} Uhr · ${meal.slot}</span>
-            <span class="soft-pill ${meal.category === "fisch" ? "ocean" : meal.category === "snack" ? "terracotta" : "sage"}">${CAT_LABELS[meal.category] || meal.category}</span>
-            <span class="soft-pill">🍽️ ${meal.portion}</span>
+            <span class="soft-pill ${catColor}">${CAT_LABELS[meal.category] || meal.category}</span>
+            <span class="soft-pill ${day.profile.pillClass}">${day.profile.icon} ${day.profile.label}</span>
           </div>
           <h3>${meal.title}</h3>
+          <div style="font-size:0.84rem; color:var(--muted); margin-top:-8px; margin-bottom:12px;">🍽️ ${meal.portion}</div>
+
+          ${meal.workoutTip ? `<div class="modal-tip-box"><strong>✨ Warum ideal für deinen Laufplan:</strong> ${meal.workoutTip}</div>` : ""}
 
           <div class="modal-section-title">Zutaten (1 Portion)</div>
           <ul class="ing-list">
             ${ingItems.map(i => `<li>${i}</li>`).join("")}
           </ul>
 
-          <div class="modal-section-title">Zubereitung</div>
+          <div class="modal-section-title">Zubereitung &amp; Timing</div>
           <p class="recipe-text">${meal.recipe}</p>
 
           <div class="macro-pills">
@@ -665,58 +2057,143 @@
       document.getElementById("recipeModal").classList.remove("open");
     }
 
-    function renderPlan(w) {
-      const days = state.filter === "all" ? w.days : w.days.filter(d => d.type === state.filter);
+    function renderPlannerCard(w) {
+      const clSummary = w.carbLoadDays.length
+        ? `<span class="summary-note">🍝 Automatisches Vorabend-Carb-Loading: ${w.carbLoadDays.map(d => d.weekday.slice(0, 2)).join(", ")}</span>`
+        : "";
 
       return `
+        <section class="planner-card" aria-label="Laufplan konfigurieren">
+          <div class="planner-top">
+            <div class="planner-title-wrap">
+              <div class="kicker">Dein Laufplan · ${w.label}</div>
+              <h3>Wann läufst du &amp; welche Einheit steht an?</h3>
+              <p>Wähle pro Tag deine geplante Einheit — der beste Essensplan inkl. Carb-Timing, Vorabend-Carb-Loading, Intra-Run-Verpflegung &amp; Einkaufsliste berechnet sich sofort neu.</p>
+            </div>
+            <div class="planner-controls">
+              <div class="time-toggle" role="group" aria-label="Werktags-Laufzeit">
+                <button class="time-opt ${state.weekdayRunTime === "evening" ? "active" : ""}" data-runtime="evening" title="Mo–Fr ohne Frühstück bis 11:30 Uhr, Lauf gegen 17:30 Uhr">🌆 Mo–Fr Abends</button>
+                <button class="time-opt ${state.weekdayRunTime === "morning" ? "active" : ""}" data-runtime="morning" title="Mo–Fr Pre-Run früh morgens, Lauf gegen 07:00 Uhr">🌅 Mo–Fr Morgens</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="planner-presets">
+            <span class="presets-label">Vorlagen:</span>
+            ${WEEK_PRESETS.map(pr => `
+              <button class="preset-btn" data-preset="${pr.id}" title="${pr.desc}">${pr.label}</button>
+            `).join("")}
+            ${w.days.length === 7 ? `<button class="preset-btn subtle" id="applyAllWeeksBtn" title="Übernimmt das Mo–So Muster dieser Woche auf alle vollen Wochen (KW 1–4)">↻ Auf alle Wochen anwenden</button>` : ""}
+            <button class="preset-btn subtle" id="resetWeekScheduleBtn">Zurücksetzen</button>
+          </div>
+
+          <div class="planner-grid">
+            ${w.days.map(d => `
+              <div class="planner-day" data-wtype="${d.workoutId}">
+                <div class="planner-day-head">
+                  <a class="planner-day-name" href="#day-${d.date}">${d.weekday.slice(0, 2)}, ${parseInt(d.date.slice(8, 10), 10)}.01.</a>
+                  ${d.carbLoadInfo ? `<span class="carbload-dot" title="${d.carbLoadInfo.text}">🍝 Load</span>` : ""}
+                </div>
+                <select class="workout-select" data-date="${d.date}" aria-label="Einheit für ${d.weekday}, ${fmtDateLong(d.date)}">
+                  ${workoutOptionsHtml(d.workoutId, true)}
+                </select>
+                <div class="planner-day-stats">
+                  <strong>${fmt(d.totals.kcal)} kcal</strong> · ${d.totals.k} g K<br/>
+                  ${d.totals.p} g Protein
+                </div>
+              </div>
+            `).join("")}
+          </div>
+
+          <div class="planner-summary">
+            <div class="summary-metrics">
+              <span>🏃‍♀️ <strong>${w.runDays.length}</strong> ${w.runDays.length === 1 ? "Lauftag" : "Lauftage"}${w.estKm > 0 ? ` (~${Math.round(w.estKm)} km)` : ""}</span>
+              <span>· Ø <strong>${fmt(w.avg.kcal)} kcal</strong>/Tag</span>
+              <span>· Ø <strong>${w.avg.p} g</strong> Protein</span>
+              <span>· Ø <strong>${w.avg.k} g</strong> Carbs</span>
+              <span>· Ø ${w.avg.f} g Fett</span>
+            </div>
+            ${clSummary}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderPlan(w) {
+      const days = state.filter === "all"
+        ? w.days
+        : state.filter === "Lauftag"
+          ? w.days.filter(d => d.workoutId !== "rest")
+          : w.days.filter(d => d.workoutId === "rest");
+
+      const runCount = w.days.filter(d => d.workoutId !== "rest").length;
+      const restCount = w.days.length - runCount;
+
+      return `
+        ${renderPlannerCard(w)}
+
         <section class="week-intro">
           <div>
             <h2>${w.title}</h2>
-            <p>${w.focus}</p>
+            <p>${w.anyCustom ? "Individuell optimierter Essensplan für deine gewählten Laufeinheiten — pescetarisch, proteinreich &amp; magenfreundlich getaktet." : w.focus}</p>
           </div>
           <div class="quiet-filters">
-            <button class="quiet-btn ${state.filter === "all" ? "active" : ""}" data-f="all">Alle Tage</button>
-            <button class="quiet-btn ${state.filter === "Lauftag" ? "active" : ""}" data-f="Lauftag">🏃‍♀️ Lauftage</button>
-            <button class="quiet-btn ${state.filter === "Ruhetag" ? "active" : ""}" data-f="Ruhetag">🌿 Ruhetage</button>
+            <button class="quiet-btn ${state.filter === "all" ? "active" : ""}" data-f="all">Alle Tage (${w.days.length})</button>
+            <button class="quiet-btn ${state.filter === "Lauftag" ? "active" : ""}" data-f="Lauftag">🏃‍♀️ Lauftage (${runCount})</button>
+            <button class="quiet-btn ${state.filter === "Ruhetag" ? "active" : ""}" data-f="Ruhetag">🌿 Ruhetage (${restCount})</button>
           </div>
         </section>
 
         <div class="day-jump">
           ${days.map(d => `
             <a class="jump-chip" href="#day-${d.date}">
-              <span>${d.type === "Lauftag" ? "🏃‍♀️" : "🌿"}</span>
-              <span>${d.weekday.slice(0, 2)}, ${parseInt(d.date.slice(8, 10), 10)}. Jan</span>
+              <span>${d.profile.icon}</span>
+              <span>${d.weekday.slice(0, 2)}, ${parseInt(d.date.slice(8, 10), 10)}. Jan · ${d.profile.short}</span>
             </a>
           `).join("")}
         </div>
 
-        ${days.map(d => {
-          const isRun = d.type === "Lauftag";
+        ${days.length === 0 ? `
+          <div class="story-card" style="text-align:center; padding:34px;">
+            <h3 style="margin-bottom:6px;">Keine Tage in diesem Filter</h3>
+            <p style="margin:0; color:var(--muted);">Wähle oben eine andere Einheit oder schalte auf „Alle Tage“ um.</p>
+          </div>
+        ` : days.map(d => {
           const t = d.totals;
           return `
             <section class="day-section" id="day-${d.date}">
               <div class="day-head">
                 <div class="day-title-group">
                   <h3>${d.weekday}, ${fmtDateLong(d.date)}</h3>
-                  <span class="soft-pill ${isRun ? "terracotta" : "sage"}">
-                    ${isRun ? "🏃‍♀️ Lauftag" : "🌿 Ruhetag"}
+                  <span class="soft-pill ${d.profile.pillClass}">
+                    ${d.profile.icon} ${d.profile.label}
                   </span>
+                  <select class="day-inline-select" data-date="${d.date}" aria-label="Einheit direkt ändern für ${d.weekday}">
+                    ${workoutOptionsHtml(d.workoutId)}
+                  </select>
                 </div>
                 <div class="day-balance">
-                  Tagesbalance: <strong>${fmt(t.kcal)} kcal</strong> · <strong>${t.p} g</strong> Protein · ${t.k} g Carbs · ${t.f} g Fett
+                  Tagesbalance: <strong>${fmt(t.kcal)} kcal</strong> · <strong>${t.p} g</strong> Protein · <strong>${t.k} g</strong> Carbs · ${t.f} g Fett
                 </div>
               </div>
 
-              ${isRun && d.run_info ? `
-                <div class="run-ribbon">
-                  <span>🏃‍♀️ <strong>Geplante Laufeinheit:</strong> ${d.run_info}</span>
-                  <span>Pre-Run-Snack 30–45 Min. vorher · Regeneration direkt danach</span>
+              ${d.runBanner ? `
+                <div class="run-ribbon ${d.workoutId}">
+                  <span><strong>${d.runBanner.headline}</strong></span>
+                  <span>${d.runBanner.detail}</span>
+                </div>
+              ` : ""}
+
+              ${d.carbLoadInfo ? `
+                <div class="carbload-ribbon">
+                  <span>🍝 <strong>Vorabend-Carb-Loading:</strong> ${d.carbLoadInfo.text}</span>
+                  <span>Ballaststoffmoderates Abendessen für ruhigen Magen</span>
                 </div>
               ` : ""}
 
               <div class="meal-grid">
                 ${d.meals.map((meal, idx) => `
-                  <article class="meal-card" data-day="${d.date}" data-idx="${idx}">
+                  <article class="meal-card ${meal.category === "fuel" ? "is-fuel" : ""}" data-day="${d.date}" data-idx="${idx}">
                     <div class="meal-photo-wrap">
                       ${visualHtml(meal)}
                       <span class="photo-time">${meal.time} Uhr · ${meal.slot}</span>
@@ -728,7 +2205,7 @@
                       <p class="meal-ing">${meal.ingredients}</p>
                       <div class="meal-footer">
                         <span><span class="kcal">${meal.kcal} kcal</span> · ${meal.p} g P · ${meal.k} g K · ${meal.f} g F</span>
-                        <span class="read-link">Rezept →</span>
+                        <span class="read-link">${meal.category === "fuel" ? "Timing &amp; Tipps →" : "Rezept →"}</span>
                       </div>
                     </div>
                   </article>
@@ -741,19 +2218,23 @@
     }
 
     function renderShopping(w) {
+      const shopSig = w.days.map(d => d.workoutId).join("-");
       let total = 0, done = 0;
-      Object.entries(w.shopping).forEach(([cat, items]) => items.forEach((_, i) => {
+      Object.entries(w.shopping).forEach(([cat, items]) => items.forEach((it, i) => {
         total++;
-        if (state.checked[`${w.id}|${cat}|${i}`]) done++;
+        if (state.checked[`${w.id}|${shopSig}|${cat}|${it}`]) done++;
       }));
 
       return `
         <div class="notepad-head">
           <div>
             <h2>Einkaufsliste · ${w.label}</h2>
-            <p style="margin:4px 0 0; color:var(--muted); font-size:0.9rem">${done} von ${total} Zutaten im Korb</p>
+            <p style="margin:4px 0 0; color:var(--muted); font-size:0.9rem">
+              ${done} von ${total} Zutaten im Korb
+              ${w.anyCustom ? ` · <strong style="color:var(--terracotta);">✨ Automatisch an deinen aktuellen Laufplan angepasst</strong>` : ""}
+            </p>
           </div>
-          <div style="display:flex; gap:8px;">
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button class="quiet-btn" id="resetShop">Liste zurücksetzen</button>
             <button class="quiet-btn" onclick="window.print()">Drucken</button>
           </div>
@@ -761,13 +2242,13 @@
         <div class="shop-grid">
           ${Object.entries(w.shopping).map(([cat, items]) => `
             <div class="shop-sheet">
-              <h3>${cat}</h3>
-              ${items.map((it, i) => {
-                const key = `${w.id}|${cat}|${i}`;
+              <h3>${cat === "Lauf-Verpflegung & Elektrolyte" ? "🏃‍♀️ " + cat : cat}</h3>
+              ${items.map(it => {
+                const key = `${w.id}|${shopSig}|${cat}|${it}`;
                 const ck = !!state.checked[key];
                 return `
                   <label class="shop-row ${ck ? "done" : ""}">
-                    <input type="checkbox" data-key="${key}" ${ck ? "checked" : ""} />
+                    <input type="checkbox" data-key="${key.replace(/"/g, "&quot;")}" ${ck ? "checked" : ""} />
                     <span>${it}</span>
                   </label>
                 `;
@@ -781,69 +2262,161 @@
     function renderGuide() {
       return `
         <div class="story-grid">
+          <div class="story-card wide">
+            <h3>🏃‍♀️ Ernährungs-Matrix für deine 5 Laufeinheiten (Profil: ~72 kg, nachhaltiges Defizit)</h3>
+            <table class="guide-matrix">
+              <thead>
+                <tr>
+                  <th>Einheit</th>
+                  <th>Ziel-Kalorien</th>
+                  <th>Protein</th>
+                  <th>Carbs</th>
+                  <th>Fokus &amp; Besonderheiten</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${WORKOUT_ORDER.map(id => {
+                  const p = WORKOUT_PROFILES[id];
+                  return `
+                    <tr>
+                      <td><span class="soft-pill ${p.pillClass}">${p.icon} ${p.label}</span></td>
+                      <td><strong>~${fmt(p.target.kcal)} kcal</strong></td>
+                      <td>~${p.target.p} g</td>
+                      <td><strong>~${p.target.k} g</strong></td>
+                      <td style="color:var(--muted);">${p.summary}</td>
+                    </tr>
+                  `;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+
           <div class="story-card">
-            <h3>🌿 Dein Rhythmus am Ruhetag</h3>
+            <h3>🍝 Automatisches Vorabend-Carb-Loading</h3>
             <ul>
-              <li><strong>Morgens bis 11:30 (Mo–Fr):</strong> Kein Frühstück — Wasser, schwarzer Kaffee oder ungesüßter Tee.</li>
-              <li><strong>11:30 · Mittagessen (1. Mahlzeit):</strong> Sättigende, proteinreiche Hauptmahlzeit als idealer Start.</li>
-              <li><strong>15:30 · Nachmittags-Bowl:</strong> Skyr-/Quark-Bowl, Porridge oder Brotzeit gegen das Nachmittagstief.</li>
-              <li><strong>19:00 – 19:30 · Abendessen:</strong> Leicht verdaulich und proteinreich, ideal 2–3 Stunden vor dem Schlafen.</li>
+              <li><strong>Vor Long Run 15–20 km:</strong> Am Vorabend ergänzt der Plan automatisch <strong>+30 g leicht verdauliche Carbs</strong> (extra Reis/Pasta/Kartoffeln) und vermeidet schwere Hülsenfrüchte.</li>
+              <li><strong>Vor Long Run 20–30 km:</strong> Intensives Vorabend-Carb-Loading mit <strong>+65 g magenfreundlichen Carbs</strong> (größere Beilage + reife Banane mit Honig), damit deine Glykogenspeicher morgens randvoll sind.</li>
+              <li><strong>Wochenübergreifend:</strong> Auch wenn dein Long Run auf einem Montag liegt, erkennt der Plan das bereits am Sonntagabend!</li>
             </ul>
           </div>
+
           <div class="story-card">
-            <h3>🏃‍♀️ Timing rund ums Joggen</h3>
+            <h3>⚡ Tempo, Intervalle &amp; Magenkomfort</h3>
             <ul>
-              <li><strong>Abendlauf (Di &amp; Do):</strong> Mittagessen um <strong>11:30</strong>, Nachmittags-Bowl um <strong>15:00</strong>, Pre-Run-Snack um <strong>16:45</strong>, Lauf um <strong>17:30</strong> und Post-Run-Abendessen um <strong>19:00</strong>.</li>
-              <li><strong>Wochenend-Lauf (So):</strong> Entspannt frühstücken um <strong>08:30</strong>, Pre-Run-Snack um <strong>10:30</strong>, Laufen um <strong>11:15</strong> und Post-Run-Pasta/Bowl um <strong>13:00</strong>.</li>
-              <li><strong>Wochenende (Sa &amp; So):</strong> Entspanntes Frühstück ab <strong>08:30 Uhr</strong> (oder flexibel als Brunch um 11:30).</li>
+              <li><strong>Keine Hülsenfrüchte vor schnellen Läufen:</strong> Bei Tempoläufen, Intervallen und Long Runs tauscht der Plan automatisch Linsen, Kichererbsen &amp; Chili gegen Reis, Gnocchi, Pasta &amp; Kartoffeln.</li>
+              <li><strong>Pre-Run-Timing:</strong> Letzte größere Mahlzeit 2,5–3 Std. vor dem Lauf; 35–45 Min. vor Start der schnelle Pre-Run-Snack (Banane + Reiswaffeln + Honig).</li>
+              <li><strong>Intra-Run bei Long Runs:</strong> Ab 15 km ca. 50–55 g Carbs unterwegs; bei 20–30 km konsequent 50–60 g Carbs/Stunde + Elektrolyte (Natrium).</li>
             </ul>
           </div>
+
           <div class="story-card">
-            <h3>🐟 Entspannt 1:1 tauschen</h3>
+            <h3>🌿 Dein Rhythmus am Ruhetag &amp; Mo–Fr</h3>
+            <ul>
+              <li><strong>Mo–Fr Abendläuferin (Standard):</strong> Kein Frühstück bis <strong>11:30 Uhr</strong> (Wasser, schwarzer Kaffee, ungesüßter Tee). Mittagessen 11:30, Nachmittags-Bowl 15:00/15:30, Abendessen 19:00.</li>
+              <li><strong>Mo–Fr Morgenläuferin:</strong> Einfach oben auf <em>„🌅 Mo–Fr Morgens“</em> schalten — dann wandern Pre-Run (06:15) und Post-Run-Bowl (08:15) automatisch an den Morgen, während Ruhetage bei 11:30 bleiben.</li>
+              <li><strong>Wochenende (Sa &amp; So):</strong> Entspanntes Frühstück ab 08:30 Uhr (vor Long Runs etwas früher um 07:00–07:45 Uhr).</li>
+            </ul>
+          </div>
+
+          <div class="story-card">
+            <h3>🐟 Entspannt 1:1 tauschen &amp; Mikronährstoffe</h3>
             <ul>
               <li><strong>Fisch &amp; Meer:</strong> 160–180 g Kabeljau, Seelachs oder Garnelen · 130 g Lachs oder Forelle · 1 Dose Thunfisch im eigenen Saft.</li>
-              <li><strong>Gelegentlich Geflügel:</strong> 130 g Hähnchenbrust (kein rotes Fleisch).</li>
-              <li><strong>Vegetarisch:</strong> 250 g Skyr oder Magerquark · 200 g körniger Frischkäse light · 150 g Räuchertofu.</li>
-              <li><strong>Tage flexibel schieben:</strong> Lauftag und Ruhetag lassen sich innerhalb der Woche jederzeit tauschen.</li>
-            </ul>
-          </div>
-          <div class="story-card">
-            <h3>💧 Kleine Wohlfühl-Gewohnheiten</h3>
-            <ul>
-              <li><strong>Trinken:</strong> 2–2,5 Liter Wasser oder Kräutertee am Tag, plus 500 ml rund um jede Laufeinheit.</li>
-              <li><strong>Eisen ohne rotes Fleisch:</strong> Linsen, Hafer, Spinat, Kürbiskerne und Eier — kombiniert mit Beeren, Paprika oder Zitrone ideal verwertbar.</li>
-              <li><strong>Omega-3 &amp; Winterlicht:</strong> Lachs, Forelle, Kabeljau und Walnüsse stärken Regeneration und Gelenke.</li>
+              <li><strong>Gelegentlich Geflügel:</strong> Max. 1–2× pro Woche 130–150 g Hähnchenbrust (kein rotes Fleisch).</li>
+              <li><strong>Eisen &amp; Elektrolyte:</strong> Linsen (an Ruhetagen), Hafer, Spinat, Kürbiskerne &amp; Eier + Vitamin C (Beeren/Zitrone); nach schweißtreibenden Läufen 1 Prise Salz ans Essen oder ins Wasser.</li>
             </ul>
           </div>
         </div>
       `;
     }
 
+    function applyWorkoutChange(dateIso, newWorkoutId) {
+      state.schedule[dateIso] = newWorkoutId;
+      savePlanner();
+      render();
+    }
+
     function render() {
       renderNav();
-      const w = getWeek();
+      const w = getEffectiveWeek(state.weekId);
       const app = document.getElementById("app");
       if (state.view === "plan") app.innerHTML = renderPlan(w);
       else if (state.view === "shopping") app.innerHTML = renderShopping(w);
       else app.innerHTML = renderGuide();
 
+      // Bind workout selectors (both planner top grid & inline day headers)
+      app.querySelectorAll(".workout-select, .day-inline-select").forEach(sel => {
+        sel.addEventListener("change", () => applyWorkoutChange(sel.dataset.date, sel.value));
+      });
+
+      // Bind weekday run-time toggle
+      app.querySelectorAll(".time-opt[data-runtime]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.weekdayRunTime = btn.dataset.runtime;
+          savePlanner();
+          render();
+        });
+      });
+
+      // Bind week presets
+      app.querySelectorAll(".preset-btn[data-preset]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const pr = WEEK_PRESETS.find(p => p.id === btn.dataset.preset);
+          if (!pr) return;
+          w.days.forEach(d => {
+            state.schedule[d.date] = pr.byWeekday[d.weekday] || "rest";
+          });
+          savePlanner();
+          render();
+        });
+      });
+
+      // Apply current week's Mo-So pattern to all full weeks
+      const applyAllBtn = document.getElementById("applyAllWeeksBtn");
+      if (applyAllBtn) {
+        applyAllBtn.addEventListener("click", () => {
+          const pattern = {};
+          w.days.forEach(d => { pattern[d.weekday] = getWorkout(d.date); });
+          WEEKS.forEach(wk => {
+            wk.days.forEach(d => {
+              if (pattern[d.weekday]) state.schedule[d.date] = pattern[d.weekday];
+            });
+          });
+          savePlanner();
+          render();
+        });
+      }
+
+      // Reset current week schedule to original defaults
+      const resetWeekBtn = document.getElementById("resetWeekScheduleBtn");
+      if (resetWeekBtn) {
+        resetWeekBtn.addEventListener("click", () => {
+          w.days.forEach(d => { delete state.schedule[d.date]; });
+          savePlanner();
+          render();
+        });
+      }
+
       app.querySelectorAll(".quiet-btn[data-f]").forEach(btn => btn.addEventListener("click", () => {
         state.filter = btn.dataset.f;
         render();
       }));
+
       app.querySelectorAll(".meal-card").forEach(card => card.addEventListener("click", () => {
         openRecipe(card.dataset.day, Number(card.dataset.idx));
       }));
+
       app.querySelectorAll("input[data-key]").forEach(cb => cb.addEventListener("change", () => {
         state.checked[cb.dataset.key] = cb.checked;
-        try { localStorage.setItem("essensplanung_cookbook_shop", JSON.stringify(state.checked)); } catch(e) {}
+        try { localStorage.setItem("essensplanung_cookbook_shop", JSON.stringify(state.checked)); } catch (e) {}
         render();
       }));
+
       const rs = document.getElementById("resetShop");
       if (rs) rs.addEventListener("click", () => {
         const pref = state.weekId + "|";
         Object.keys(state.checked).forEach(k => { if (k.startsWith(pref)) delete state.checked[k]; });
-        try { localStorage.setItem("essensplanung_cookbook_shop", JSON.stringify(state.checked)); } catch(e) {}
+        try { localStorage.setItem("essensplanung_cookbook_shop", JSON.stringify(state.checked)); } catch (e) {}
         render();
       });
     }
