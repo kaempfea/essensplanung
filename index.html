@@ -209,11 +209,10 @@
 
     .day-jump {
       display: flex;
+      flex-wrap: wrap;
       gap: 8px;
-      overflow-x: auto;
       padding-bottom: 6px;
       margin-bottom: 26px;
-      scrollbar-width: none;
     }
     .day-jump::-webkit-scrollbar { display: none; }
     .jump-chip {
@@ -519,45 +518,205 @@
       color: var(--ink);
       box-shadow: 0 1px 4px rgba(43, 35, 29, 0.1);
     }
-    .planner-presets {
+    /* Intro Food-Timing Compass Section */
+    .intro-compass {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 24px 26px 22px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-soft);
+    }
+    .intro-compass-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px 20px;
+      margin-bottom: 16px;
+    }
+    .intro-compass-head h2 {
+      margin: 2px 0 6px;
+      font-family: var(--serif);
+      font-size: clamp(1.28rem, 2.2vw, 1.56rem);
+      font-weight: 500;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+    .intro-compass-head p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+      max-width: 72ch;
+    }
+    .intro-toggle-btn {
+      flex: 0 0 auto;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .intro-toggle-btn:hover { border-color: var(--terracotta); color: var(--ink); }
+    .intro-compass.collapsed .compass-grid { display: none; }
+    .intro-compass.collapsed .intro-compass-head { margin-bottom: 0; }
+    .compass-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 12px;
+    }
+    .compass-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--sage);
+      border-radius: 18px;
+      padding: 13px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .compass-card.tempo { border-top-color: var(--honey); background: #fdfaf2; }
+    .compass-card.intervals { border-top-color: var(--terracotta); background: #fdf6f2; }
+    .compass-card.easy { border-top-color: var(--ocean); background: #f6fafb; }
+    .compass-card.longrun { border-top-color: var(--auburn); background: #fbf3f0; }
+    .compass-card.rest { border-top-color: var(--sage); background: #f6faf7; }
+    .compass-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+    .compass-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .compass-day {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(255, 253, 249, 0.9);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .compass-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.8rem;
+      line-height: 1.44;
+      color: var(--muted);
+    }
+    .compass-list strong { color: var(--ink); font-weight: 600; }
+
+    .planner-presets-wrap {
+      margin-bottom: 16px;
+      padding: 14px 15px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+    }
+    .planner-presets-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px 14px;
+      margin-bottom: 10px;
+    }
+    .presets-label {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--terracotta);
+      font-weight: 700;
+    }
+    .preset-scope-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 7px;
-      margin-bottom: 16px;
+      gap: 8px;
     }
-    .presets-label {
-      font-size: 0.76rem;
-      text-transform: uppercase;
-      letter-spacing: 0.09em;
-      color: var(--muted);
-      font-weight: 700;
-      margin-right: 4px;
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(152px, 1fr));
+      gap: 8px;
     }
     .preset-btn {
+      text-align: left;
       border: 1px solid var(--border);
-      background: var(--bg);
+      background: var(--paper);
       color: var(--ink);
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 0.79rem;
-      font-weight: 600;
+      padding: 9px 11px;
+      border-radius: 14px;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: all 0.16s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .preset-btn strong {
+      font-size: 0.81rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+    .preset-btn span {
+      font-size: 0.72rem;
+      line-height: 1.3;
+      color: var(--muted);
     }
     .preset-btn:hover {
       border-color: var(--terracotta);
       background: var(--terracotta-soft);
-      color: var(--terracotta);
     }
-    .preset-btn.subtle {
-      background: transparent;
+    .preset-btn.active {
+      border-color: var(--ink);
+      background: var(--ink);
+      box-shadow: 0 4px 12px rgba(43, 35, 29, 0.16);
+    }
+    .preset-btn.active strong { color: var(--paper); }
+    .preset-btn.active span { color: #d8cfc4; }
+    .preset-action-btn {
+      border: 1px solid var(--border);
+      background: var(--paper);
       color: var(--muted);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
     }
-    .preset-btn.subtle:hover {
+    .preset-action-btn:hover {
       background: var(--sand);
       color: var(--ink);
       border-color: var(--sand-deep);
+    }
+    .scope-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.77rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      user-select: none;
+    }
+    .scope-check input {
+      accent-color: var(--terracotta);
+      width: 14px;
+      height: 14px;
+      cursor: pointer;
     }
 
     .planner-grid {
@@ -613,12 +772,12 @@
       width: 100%;
       appearance: none;
       -webkit-appearance: none;
-      background: var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236f6358' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") no-repeat right 9px center;
+      background: var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236f6358' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") no-repeat right 7px center;
       border: 1px solid var(--sand-deep);
       border-radius: 10px;
-      padding: 7px 26px 7px 9px;
+      padding: 6px 21px 6px 7px;
       font-family: var(--sans);
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       font-weight: 600;
       color: var(--ink);
       cursor: pointer;
@@ -752,14 +911,16 @@
       .hero { grid-template-columns: 1fr; }
       .hero-copy { padding: 26px 22px; }
       .hero-gallery { min-height: 210px; }
+      .intro-compass { padding: 18px 16px; }
       .meal-grid { grid-template-columns: 1fr; }
       .ing-list { columns: 1; }
       .macro-pills { grid-template-columns: repeat(2, 1fr); }
       .planner-card { padding: 18px 16px; }
       .planner-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .preset-grid { grid-template-columns: 1fr; }
     }
     @media print {
-      .chapter-nav, .day-jump, .quiet-filters, .modal-backdrop, .planner-card, .day-inline-select { display: none !important; }
+      .chapter-nav, .day-jump, .quiet-filters, .modal-backdrop, .planner-card, .day-inline-select, .intro-toggle-btn { display: none !important; }
       .meal-card { break-inside: avoid; box-shadow: none; }
     }
   </style>
@@ -771,12 +932,12 @@
         <div class="kicker">Januar 2027 · Adaptiver Lauf- &amp; Essensplan</div>
         <h1>Genussvoll, leicht &amp; voller Laufenergie</h1>
         <p class="hero-lead">
-          Wähle einfach deine Lauftage und die geplante Einheit — vom lockeren Lauf über Tempo &amp; Intervalle bis zum 30-km-Long-Run. Dein optimaler Essensplan inkl. Carb-Loading, Intra-Run-Fueling &amp; Einkaufsliste passt sich sofort an.
+          Ausgerichtet auf deine Trainingswoche mit drei Schlüsseleinheiten (Tempolauf, Intervalle &amp; Long Run 15–30 km) plus lockerem Lauf zwischendurch — per One-Click anpassbar inkl. Carb-Loading &amp; Einkaufsliste.
         </p>
         <div class="hero-notes">
           <span class="soft-pill ocean">🐟 Pescetarisch + max. 1–2× Hähnchen</span>
           <span class="soft-pill sage">☕ Mo–Fr ab 11:30 Uhr (Ruhetage)</span>
-          <span class="soft-pill terracotta">🏃‍♀️ 5 Laufeinheiten · Automatisches Carb-Cycling</span>
+          <span class="soft-pill terracotta">🎯 Standard: Di Tempo · Do Intervall · Sa Locker · So Long Run</span>
         </div>
       </div>
       <div class="hero-gallery">
@@ -785,6 +946,81 @@
         <img src="assets/images/lentil_soup_curry.jpg" alt="Rote-Linsen-Kokos-Suppe" />
       </div>
     </header>
+
+    <section class="intro-compass" id="introCompass" aria-label="Ernährungs-Kompass für die Trainingswoche">
+      <div class="intro-compass-head">
+        <div>
+          <div class="kicker">Ernährungs-Kompass · Typische Trainingswoche</div>
+          <h2>Was wann essen bei 3 Schlüsseleinheiten + lockerem Lauf?</h2>
+          <p>
+            In einer Woche mit <strong>Tempolauf</strong>, <strong>Intervallen</strong>, einem <strong>Long Run (15–30 km)</strong> und einem kurzen <strong>lockeren Lauf</strong> zwischendurch versorgst du deinen Körper gezielt dann mit schnellen Kohlenhydraten, wenn Leistung gefragt ist — und hältst an Ruhetagen dein Defizit entspannt über viel Protein &amp; Ballaststoffe.
+          </p>
+        </div>
+        <button class="intro-toggle-btn" id="toggleIntroBtn" type="button">Kompass ausblenden</button>
+      </div>
+
+      <div class="compass-grid">
+        <article class="compass-card tempo">
+          <div class="compass-top">
+            <span class="compass-title">⚡ Tempolauf</span>
+            <span class="compass-day">z. B. Dienstag</span>
+          </div>
+          <ul class="compass-list">
+            <li><strong>Über den Tag:</strong> Gut verdauliche Carbs wie Basmatireis, Kartoffeln, Pasta &amp; Hafer — <em>keine schweren Hülsenfrüchte</em>.</li>
+            <li><strong>35–45 Min. vorher:</strong> Banane + 3 Reiswaffeln mit Honig (~50 g schnelle Carbs).</li>
+            <li><strong>Danach:</strong> Vollkornpasta/Reis + Fisch oder Hähnchen für volle Glykogenspeicher.</li>
+          </ul>
+        </article>
+
+        <article class="compass-card intervals">
+          <div class="compass-top">
+            <span class="compass-title">🔥 Intervalle</span>
+            <span class="compass-day">z. B. Donnerstag</span>
+          </div>
+          <ul class="compass-list">
+            <li><strong>2–3 Std. vorher:</strong> Sehr magenfreundlich, fett- &amp; ballaststoffarm (Jasminreis, Skyr, Hafer) gegen Seitenstechen.</li>
+            <li><strong>40 Min. vorher:</strong> Reife Banane + Honig-Reiswaffeln + Prise Salz im Wasser.</li>
+            <li><strong>Danach:</strong> Schnelle Carbs + Extra-Protein (Pasta/Gnocchi + Garnelen/Fisch + Skyr).</li>
+          </ul>
+        </article>
+
+        <article class="compass-card easy">
+          <div class="compass-top">
+            <span class="compass-title">🏃‍♀️ Lockerer Lauf</span>
+            <span class="compass-day">z. B. Samstag</span>
+          </div>
+          <ul class="compass-list">
+            <li><strong>Über den Tag:</strong> Ausgewogene Alltagskost mit moderaten Carbs (Porridge, Vollkornbrot, Eier, Fisch &amp; Gemüse).</li>
+            <li><strong>Vor dem Start:</strong> 1 kleine Banane oder 2 Reiswaffeln genügen für lockere Beine.</li>
+            <li><strong>Vorabend-Bonus:</strong> Am Abend vor dem Long Run gibt’s automatisch extra Reis/Pasta!</li>
+          </ul>
+        </article>
+
+        <article class="compass-card longrun">
+          <div class="compass-top">
+            <span class="compass-title">🏅 Long Run (15–30 km)</span>
+            <span class="compass-day">z. B. Sonntag</span>
+          </div>
+          <ul class="compass-list">
+            <li><strong>Vorabend &amp; Frühstück:</strong> Extra Reis/Pasta am Vorabend; morgens Hafer-Porridge oder helle Dinkelbrötchen mit Quark, Banane &amp; Honig.</li>
+            <li><strong>Unterwegs:</strong> Ab Min. 35–45 Gels/Datteln/Iso + Elektrolyte (50–60 g Carbs/Std. bei 20–30 km).</li>
+            <li><strong>Danach:</strong> Sofort Skyr + Banane, dann großer Teller Pasta/Reis + Lachs/Kabeljau.</li>
+          </ul>
+        </article>
+
+        <article class="compass-card rest">
+          <div class="compass-top">
+            <span class="compass-title">🌿 Ruhetage</span>
+            <span class="compass-day">Mo · Mi · Fr</span>
+          </div>
+          <ul class="compass-list">
+            <li><strong>Fokus:</strong> Hohes Protein (~150 g) &amp; Ballaststoffe für Sättigung im nachhaltigen Defizit.</li>
+            <li><strong>Beste Quellen:</strong> Skyr, Magerquark, körniger Frischkäse, Lachs, Kabeljau, Eier, Tofu &amp; rote Linsen/Kichererbsen (Eisen!).</li>
+            <li><strong>Rhythmus:</strong> Mo–Fr entspannt ab 11:30 Uhr ohne Frühstück.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
 
     <nav class="chapter-nav">
       <div class="nav-top">
@@ -1007,7 +1243,7 @@
         id: "long15",
         label: "Long Run (15–20 km)",
         short: "Long Run 15–20 km",
-        compact: "Long 15–20",
+        compact: "15–20 km",
         icon: "🏅",
         pillClass: "plum",
         kmEst: 17.5,
@@ -1023,7 +1259,7 @@
         id: "long20",
         label: "Long Run (20–30 km)",
         short: "Long Run 20–30 km",
-        compact: "Long 20–30",
+        compact: "20–30 km",
         icon: "🏆",
         pillClass: "auburn",
         kmEst: 25,
@@ -1037,30 +1273,52 @@
       }
     };
 
+    const DEFAULT_WEEK_PATTERN = {
+      Montag: "rest",
+      Dienstag: "tempo",
+      Mittwoch: "rest",
+      Donnerstag: "intervals",
+      Freitag: "rest",
+      Samstag: "easy",
+      Sonntag: "long15"
+    };
+
     const WEEK_PRESETS = [
       {
         id: "default",
-        label: "Standard (3× Lauf)",
-        desc: "Di Locker · Do Tempo · So Locker",
-        byWeekday: { Montag: "rest", Dienstag: "easy", Mittwoch: "rest", Donnerstag: "tempo", Freitag: "rest", Samstag: "rest", Sonntag: "easy" }
+        label: "⭐ Standard (Default)",
+        desc: "Di Tempo · Do Intervalle · Sa Locker · So Long 15–20",
+        byWeekday: { ...DEFAULT_WEEK_PATTERN }
       },
       {
-        id: "hm",
-        label: "10K / Halbmarathon",
+        id: "marathon",
+        label: "🏆 Long Run 20–30 km",
+        desc: "Di Tempo · Do Intervalle · Sa Locker · So Long 20–30",
+        byWeekday: { Montag: "rest", Dienstag: "tempo", Mittwoch: "rest", Donnerstag: "intervals", Freitag: "rest", Samstag: "easy", Sonntag: "long20" }
+      },
+      {
+        id: "interval-first",
+        label: "🔄 Intervall zuerst",
         desc: "Di Intervalle · Do Tempo · Sa Locker · So Long 15–20",
         byWeekday: { Montag: "rest", Dienstag: "intervals", Mittwoch: "rest", Donnerstag: "tempo", Freitag: "rest", Samstag: "easy", Sonntag: "long15" }
       },
       {
-        id: "marathon",
-        label: "Marathon-Aufbau",
-        desc: "Di Intervalle · Mi Locker · Do Tempo · So Long 20–30",
-        byWeekday: { Montag: "rest", Dienstag: "intervals", Mittwoch: "easy", Donnerstag: "tempo", Freitag: "rest", Samstag: "rest", Sonntag: "long20" }
+        id: "saturday-long",
+        label: "🗓️ Samstag Long Run",
+        desc: "Mo Locker · Mi Intervalle · Fr Tempo · Sa Long 15–20",
+        byWeekday: { Montag: "easy", Dienstag: "rest", Mittwoch: "intervals", Donnerstag: "rest", Freitag: "tempo", Samstag: "long15", Sonntag: "rest" }
+      },
+      {
+        id: "three-keys",
+        label: "🎯 Nur 3 Schlüsseleinheiten",
+        desc: "Di Tempo · Do Intervalle · So Long 15–20 (4 Ruhetage)",
+        byWeekday: { Montag: "rest", Dienstag: "tempo", Mittwoch: "rest", Donnerstag: "intervals", Freitag: "rest", Samstag: "rest", Sonntag: "long15" }
       },
       {
         id: "recovery",
-        label: "Entlastungswoche",
-        desc: "Di Locker · So Locker",
-        byWeekday: { Montag: "rest", Dienstag: "easy", Mittwoch: "rest", Donnerstag: "rest", Freitag: "rest", Samstag: "rest", Sonntag: "easy" }
+        label: "🌿 Entlastung / Taper",
+        desc: "Di Locker · Do Tempo · So Locker (ohne Long Run)",
+        byWeekday: { Montag: "rest", Dienstag: "easy", Mittwoch: "rest", Donnerstag: "tempo", Freitag: "rest", Samstag: "rest", Sonntag: "easy" }
       }
     ];
 
@@ -1189,9 +1447,7 @@
     const DATE_INDEX = Object.fromEntries(ALL_DAYS_FLAT.map((item, i) => [item.day.date, i]));
 
     function getDefaultWorkoutForDay(day) {
-      if (day.type !== "Lauftag") return "rest";
-      if (/tempo|intervall/i.test(day.run_info || "")) return "tempo";
-      return "easy";
+      return DEFAULT_WEEK_PATTERN[day.weekday] || "rest";
     }
 
     const DEFAULT_SCHEDULE = Object.fromEntries(
@@ -1200,13 +1456,14 @@
 
     function loadSavedPlanner() {
       try {
-        const raw = JSON.parse(localStorage.getItem("essensplanung_run_schedule_v1") || "{}");
+        const raw = JSON.parse(localStorage.getItem("essensplanung_run_schedule_v2") || "{}");
         return {
           schedule: (raw && typeof raw.schedule === "object" && raw.schedule) ? raw.schedule : {},
-          weekdayRunTime: raw && raw.weekdayRunTime === "morning" ? "morning" : "evening"
+          weekdayRunTime: raw && raw.weekdayRunTime === "morning" ? "morning" : "evening",
+          applyPresetAllWeeks: raw && typeof raw.applyPresetAllWeeks === "boolean" ? raw.applyPresetAllWeeks : false
         };
       } catch (e) {
-        return { schedule: {}, weekdayRunTime: "evening" };
+        return { schedule: {}, weekdayRunTime: "evening", applyPresetAllWeeks: false };
       }
     }
 
@@ -1218,14 +1475,16 @@
       filter: "all",
       schedule: savedPlanner.schedule,
       weekdayRunTime: savedPlanner.weekdayRunTime,
+      applyPresetAllWeeks: savedPlanner.applyPresetAllWeeks,
       checked: (() => { try { return JSON.parse(localStorage.getItem("essensplanung_cookbook_shop") || "{}"); } catch (e) { return {}; } })()
     };
 
     function savePlanner() {
       try {
-        localStorage.setItem("essensplanung_run_schedule_v1", JSON.stringify({
+        localStorage.setItem("essensplanung_run_schedule_v2", JSON.stringify({
           schedule: state.schedule,
-          weekdayRunTime: state.weekdayRunTime
+          weekdayRunTime: state.weekdayRunTime,
+          applyPresetAllWeeks: state.applyPresetAllWeeks
         }));
       } catch (e) {}
     }
@@ -2057,7 +2316,16 @@
       document.getElementById("recipeModal").classList.remove("open");
     }
 
+    function getMatchingPresetId(w) {
+      for (const pr of WEEK_PRESETS) {
+        const matches = w.days.every(d => d.workoutId === (pr.byWeekday[d.weekday] || "rest"));
+        if (matches) return pr.id;
+      }
+      return null;
+    }
+
     function renderPlannerCard(w) {
+      const activePresetId = getMatchingPresetId(w);
       const clSummary = w.carbLoadDays.length
         ? `<span class="summary-note">🍝 Automatisches Vorabend-Carb-Loading: ${w.carbLoadDays.map(d => d.weekday.slice(0, 2)).join(", ")}</span>`
         : "";
@@ -2068,7 +2336,7 @@
             <div class="planner-title-wrap">
               <div class="kicker">Dein Laufplan · ${w.label}</div>
               <h3>Wann läufst du &amp; welche Einheit steht an?</h3>
-              <p>Wähle pro Tag deine geplante Einheit — der beste Essensplan inkl. Carb-Timing, Vorabend-Carb-Loading, Intra-Run-Verpflegung &amp; Einkaufsliste berechnet sich sofort neu.</p>
+              <p>Wähle per <strong>One-Click</strong> eine komplette Trainingswoche oder passe einzelne Tage flexibel an — dein Essensplan, Carb-Loading &amp; Einkaufsliste aktualisieren sich sofort.</p>
             </div>
             <div class="planner-controls">
               <div class="time-toggle" role="group" aria-label="Werktags-Laufzeit">
@@ -2078,13 +2346,26 @@
             </div>
           </div>
 
-          <div class="planner-presets">
-            <span class="presets-label">Vorlagen:</span>
-            ${WEEK_PRESETS.map(pr => `
-              <button class="preset-btn" data-preset="${pr.id}" title="${pr.desc}">${pr.label}</button>
-            `).join("")}
-            ${w.days.length === 7 ? `<button class="preset-btn subtle" id="applyAllWeeksBtn" title="Übernimmt das Mo–So Muster dieser Woche auf alle vollen Wochen (KW 1–4)">↻ Auf alle Wochen anwenden</button>` : ""}
-            <button class="preset-btn subtle" id="resetWeekScheduleBtn">Zurücksetzen</button>
+          <div class="planner-presets-wrap">
+            <div class="planner-presets-bar">
+              <span class="presets-label">⚡ One-Click-Wochenfilter</span>
+              <div class="preset-scope-row">
+                <label class="scope-check" title="Wenn aktiv, übernimmt ein One-Click-Filter das Wochenmuster direkt für alle Wochen im Januar">
+                  <input type="checkbox" id="presetAllWeeksToggle" ${state.applyPresetAllWeeks ? "checked" : ""} />
+                  <span>Für alle Wochen übernehmen</span>
+                </label>
+                ${w.days.length === 7 ? `<button class="preset-action-btn" id="applyAllWeeksBtn" title="Übernimmt das aktuelle Mo–So Muster auf alle Wochen">↻ Muster auf alle Wochen</button>` : ""}
+                <button class="preset-action-btn" id="resetWeekScheduleBtn">Standard (Default)</button>
+              </div>
+            </div>
+            <div class="preset-grid">
+              ${WEEK_PRESETS.map(pr => `
+                <button class="preset-btn ${activePresetId === pr.id ? "active" : ""}" data-preset="${pr.id}" type="button">
+                  <strong>${pr.label}</strong>
+                  <span>${pr.desc}</span>
+                </button>
+              `).join("")}
+            </div>
           </div>
 
           <div class="planner-grid">
@@ -2119,14 +2400,27 @@
       `;
     }
 
+    function isKeyWorkout(wid) {
+      return wid === "tempo" || wid === "intervals" || wid === "long15" || wid === "long20";
+    }
+    function isLongRun(wid) {
+      return wid === "long15" || wid === "long20";
+    }
+
     function renderPlan(w) {
       const days = state.filter === "all"
         ? w.days
-        : state.filter === "Lauftag"
-          ? w.days.filter(d => d.workoutId !== "rest")
-          : w.days.filter(d => d.workoutId === "rest");
+        : state.filter === "key"
+          ? w.days.filter(d => isKeyWorkout(d.workoutId))
+          : state.filter === "Lauftag"
+            ? w.days.filter(d => d.workoutId !== "rest")
+            : state.filter === "long"
+              ? w.days.filter(d => isLongRun(d.workoutId))
+              : w.days.filter(d => d.workoutId === "rest");
 
+      const keyCount = w.days.filter(d => isKeyWorkout(d.workoutId)).length;
       const runCount = w.days.filter(d => d.workoutId !== "rest").length;
+      const longCount = w.days.filter(d => isLongRun(d.workoutId)).length;
       const restCount = w.days.length - runCount;
 
       return `
@@ -2135,11 +2429,13 @@
         <section class="week-intro">
           <div>
             <h2>${w.title}</h2>
-            <p>${w.anyCustom ? "Individuell optimierter Essensplan für deine gewählten Laufeinheiten — pescetarisch, proteinreich &amp; magenfreundlich getaktet." : w.focus}</p>
+            <p>${w.anyCustom ? "Optimierter Essensplan für deine gewählten Laufeinheiten — pescetarisch, proteinreich &amp; magenfreundlich getaktet." : w.focus}</p>
           </div>
           <div class="quiet-filters">
             <button class="quiet-btn ${state.filter === "all" ? "active" : ""}" data-f="all">Alle Tage (${w.days.length})</button>
-            <button class="quiet-btn ${state.filter === "Lauftag" ? "active" : ""}" data-f="Lauftag">🏃‍♀️ Lauftage (${runCount})</button>
+            <button class="quiet-btn ${state.filter === "key" ? "active" : ""}" data-f="key">🎯 Schlüsseleinheiten (${keyCount})</button>
+            <button class="quiet-btn ${state.filter === "Lauftag" ? "active" : ""}" data-f="Lauftag">🏃‍♀️ Alle Lauftage (${runCount})</button>
+            <button class="quiet-btn ${state.filter === "long" ? "active" : ""}" data-f="long">🏅 Long Runs (${longCount})</button>
             <button class="quiet-btn ${state.filter === "Ruhetag" ? "active" : ""}" data-f="Ruhetag">🌿 Ruhetage (${restCount})</button>
           </div>
         </section>
@@ -2358,13 +2654,25 @@
         });
       });
 
-      // Bind week presets
+      // Bind scope checkbox for One-Click week filters
+      const scopeCb = document.getElementById("presetAllWeeksToggle");
+      if (scopeCb) {
+        scopeCb.addEventListener("change", () => {
+          state.applyPresetAllWeeks = scopeCb.checked;
+          savePlanner();
+        });
+      }
+
+      // Bind One-Click week presets
       app.querySelectorAll(".preset-btn[data-preset]").forEach(btn => {
         btn.addEventListener("click", () => {
           const pr = WEEK_PRESETS.find(p => p.id === btn.dataset.preset);
           if (!pr) return;
-          w.days.forEach(d => {
-            state.schedule[d.date] = pr.byWeekday[d.weekday] || "rest";
+          const targetWeeks = state.applyPresetAllWeeks ? WEEKS : [getWeekRaw(state.weekId)];
+          targetWeeks.forEach(wk => {
+            wk.days.forEach(d => {
+              state.schedule[d.date] = pr.byWeekday[d.weekday] || "rest";
+            });
           });
           savePlanner();
           render();
@@ -2387,11 +2695,12 @@
         });
       }
 
-      // Reset current week schedule to original defaults
+      // Reset current week schedule (or all weeks if checkbox active) to Default
       const resetWeekBtn = document.getElementById("resetWeekScheduleBtn");
       if (resetWeekBtn) {
         resetWeekBtn.addEventListener("click", () => {
-          w.days.forEach(d => { delete state.schedule[d.date]; });
+          const targetWeeks = state.applyPresetAllWeeks ? WEEKS : [getWeekRaw(state.weekId)];
+          targetWeeks.forEach(wk => wk.days.forEach(d => { delete state.schedule[d.date]; }));
           savePlanner();
           render();
         });
@@ -2418,6 +2727,15 @@
         Object.keys(state.checked).forEach(k => { if (k.startsWith(pref)) delete state.checked[k]; });
         try { localStorage.setItem("essensplanung_cookbook_shop", JSON.stringify(state.checked)); } catch (e) {}
         render();
+      });
+    }
+
+    const introEl = document.getElementById("introCompass");
+    const introToggleBtn = document.getElementById("toggleIntroBtn");
+    if (introEl && introToggleBtn) {
+      introToggleBtn.addEventListener("click", () => {
+        const isCollapsed = introEl.classList.toggle("collapsed");
+        introToggleBtn.textContent = isCollapsed ? "Kompass einblenden" : "Kompass ausblenden";
       });
     }
 
