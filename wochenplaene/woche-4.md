@@ -3,8 +3,13 @@
 **Wochenfokus:** Starkes Finale des ersten Monats — bewährte Fisch- & Veggie-Favoriten, 2× Hähnchen und perfekter Abschlusslauf am Sonntag.
 
 - **Ernährungsform:** Pescetarisch + ab und zu Hähnchen (kein rotes Fleisch)
-- **Tagesrhythmus:** Mo–Fr ohne Frühstück (1. Mahlzeit ab **11:30 Uhr**) · Sa–So entspanntes Frühstück ab **08:30 Uhr**
+- **Tagesrhythmus:** Mo–Fr ohne Frühstück (1. Mahlzeit ab **11:30 Uhr**, an Lauftagen Bowl schon um **14:30 Uhr** für leichten Magen) · Sa–So Frühstück ab **08:30 Uhr**
 - **Einkaufsliste:** [Einkaufsliste Woche 4 (25.–31.01.)](../einkaufslisten/woche-4.md)
+
+### Sonntags-Meal-Prep (ca. 15–20 Min.)
+- Sonntagabend (20 Min.): Rote-Linsen-Curry mit Hähnchen in doppelter Menge für Montag & Dienstag (11:30 Uhr) vorkochen.
+- Overnight Oats Banane-Erdnuss für Dienstagnachmittag abends anrühren.
+- Kräuterquark (300 g Magerquark + Schnittlauch/Dill) für die Wochenmitte vorbereiten.
 
 ---
 
@@ -24,7 +29,7 @@
 | Uhrzeit | Mahlzeit | Gericht & Zutaten | kcal | P (g) | K (g) | F (g) |
 | :---: | :--- | :--- | :---: | :---: | :---: | :---: |
 | 11:30 | **Mittagessen (1. Mahlzeit)** | **Rote-Linsen-Curry (Meal-Prep) mit Reis:** 60 g rote Linsen (trocken), 120 g Hähnchenbrust, 150 g Gemüse/Tomate, 45 g Basmatireis (roh), 1 TL Olivenöl (5 g) | 585 | 50 | 78 | 8 |
-| 15:00 | **Nachmittags-Bowl** | **Overnight Oats Banane-Erdnuss:** 60 g Haferflocken, 250 g Skyr natur, ½ Banane (55 g), 10 g Erdnussmus | 485 | 38 | 58 | 11 |
+| 14:30 | **Nachmittags-Bowl** | **Overnight Oats Banane-Erdnuss:** 60 g Haferflocken, 250 g Skyr natur, ½ Banane (55 g), 10 g Erdnussmus | 485 | 38 | 58 | 11 |
 | 16:45 | **Pre-Run-Snack** | **Halbe Banane & Honig-Reiswaffeln:** ½ Banane (55 g), 2 Reiswaffeln mit 1 TL Honig (10 g) | 140 | 2 | 33 | 0 |
 | 19:00 | **Abendessen** | **Gnocchi-Pfanne mit Garnelen & Spinat:** 150 g frische Gnocchi, 160 g Garnelen, 150 g Spinat, 150 g Kirschtomaten, 1 EL Olivenöl (10 g), Knoblauch | 510 | 40 | 58 | 13 |
 | | **Tagessumme** | | **1.720** | **130** | **227** | **32** |
@@ -47,7 +52,7 @@
 | Uhrzeit | Mahlzeit | Gericht & Zutaten | kcal | P (g) | K (g) | F (g) |
 | :---: | :--- | :--- | :---: | :---: | :---: | :---: |
 | 11:30 | **Mittagessen (1. Mahlzeit)** | **Bulgur-Seelachs-Pfanne mit Feta:** 65 g Bulgur (roh), 180 g Seelachsfilet, 200 g Zucchini & Paprika, 40 g Feta light, 1 TL Olivenöl (5 g) | 545 | 51 | 56 | 13 |
-| 15:00 | **Nachmittags-Bowl** | **Apfel-Zimt-Hafer-Skyr:** 60 g Haferflocken, 250 g Skyr natur, 1 Apfel (150 g), 10 g Mandeln, Zimt | 510 | 39 | 66 | 10 |
+| 14:30 | **Nachmittags-Bowl** | **Apfel-Zimt-Hafer-Skyr:** 60 g Haferflocken, 250 g Skyr natur, 1 Apfel (150 g), 10 g Mandeln, Zimt | 510 | 39 | 66 | 10 |
 | 16:45 | **Pre-Run-Snack** | **Banane & Reiswaffeln:** 1 Banane (110 g), 2 Reiswaffeln | 160 | 2 | 36 | 1 |
 | 19:00 | **Abendessen** | **Vollkornpasta mit Linsen-Tomaten & Mozzarella:** 70 g Vollkornnudeln (roh), 50 g rote Linsen (trocken), 150 g passierte Tomaten, 65 g Mozzarella light, 1 EL Olivenöl (10 g) | 615 | 37 | 78 | 17 |
 | | **Tagessumme** | | **1.830** | **129** | **236** | **41** |

@@ -1,7 +1,9 @@
 # Einkaufsliste – Woche 4: Mo 25.01. – So 31.01.2027 (KW 4)
 
+*Abgeglichen auf den 11:30-Uhr-Werktagsrhythmus (Mo–Fr ohne Frühstück).*
+
 ## Obst & Gemüse
-- [ ] 3 Äpfel (~450 g)
+- [ ] 3 Äpfel (~420 g)
 - [ ] 3 Bananen
 - [ ] 2 Köpfe Brokkoli (~600 g)
 - [ ] 3 Paprika
@@ -18,9 +20,9 @@
 - [ ] 2 Zitronen, frischer Dill, Schnittlauch & Kräuter
 
 ## Kühlregal & Milchprodukte
-- [ ] 1.200 g Skyr natur (3× 450 g)
-- [ ] 1.050 g Magerquark (2–3× 500 g)
-- [ ] 500 g körniger Frischkäse light (3× 200 g)
+- [ ] 1.050 g Skyr natur (3× 450 g Becher)
+- [ ] 1.100 g Magerquark (3× 500 g Becher)
+- [ ] 700 g körniger Frischkäse light (4× 200 g Becher)
 - [ ] 1 Packung Feta light (40 g benötigt)
 - [ ] 1 Packung Mozzarella light (65 g benötigt — ggf. Rest aus Woche 3)
 - [ ] 1 Packung Eier (Größe M, 6 Stück benötigt)
@@ -49,6 +51,7 @@
 - [ ] 1 Dose stückige Tomaten (200 g)
 - [ ] 350 g passierte Tomaten
 - [ ] Mandeln, Walnüsse, Kürbiskerne, Leinsamen, Chiasamen, Erdnussmus, Mandelmus, Honig
+- [ ] Kürbiskerne & Cashews/Mandeln (für 11:30-Mittags-Toppings)
 
 ## Tiefkühl
 - [ ] 400 g TK-Beeren

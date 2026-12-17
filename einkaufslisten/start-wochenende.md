@@ -1,7 +1,9 @@
 # Einkaufsliste – Start-Wochenende: Fr 01.01. – So 03.01.2027
 
+*Abgeglichen auf den 11:30-Uhr-Werktagsrhythmus (Mo–Fr ohne Frühstück).*
+
 ## Obst & Gemüse
-- [ ] 2 Äpfel (~300 g)
+- [ ] 1 Äpfel (~140 g)
 - [ ] 1 Banane
 - [ ] 1 Kopf Brokkoli (~400 g)
 - [ ] 300 g Möhren
@@ -12,9 +14,9 @@
 - [ ] 1 Zitrone, frischer Ingwer & Knoblauch
 
 ## Kühlregal & Milchprodukte
-- [ ] 600 g Skyr natur (z. B. 2× 450 g)
-- [ ] 450 g Magerquark (1× 500 g)
-- [ ] 300 g körniger Frischkäse light (2× 200 g)
+- [ ] 720 g Skyr natur (2× 450 g Becher)
+- [ ] 400 g Magerquark (1× 500 g Becher)
+- [ ] 300 g körniger Frischkäse light (2× 200 g Becher)
 - [ ] 1 Packung Eier (Größe M, 6 Stück)
 
 ## Fisch & Geflügel
@@ -34,6 +36,7 @@
 - [ ] 200 g passierte Tomaten
 - [ ] 1 kleine Dose leichte Kokosmilch (40 ml)
 - [ ] Walnüsse, Mandeln, Leinsamen, Mandelmus, Honig (Vorrat)
+- [ ] Kürbiskerne & Cashews/Mandeln (für 11:30-Mittags-Toppings)
 
 ## Tiefkühl
 - [ ] 200 g TK-Beeren (1 Packung 500–750 g für den Monat)

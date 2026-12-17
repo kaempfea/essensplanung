@@ -3,8 +3,12 @@
 **Wochenfokus:** Entspannter Einstieg ins neue Jahr mit warmen Wintergerichten, Fisch-Klassikern und dem ersten lockeren Lauf am Sonntag.
 
 - **Ernährungsform:** Pescetarisch + ab und zu Hähnchen (kein rotes Fleisch)
-- **Tagesrhythmus:** Mo–Fr ohne Frühstück (1. Mahlzeit ab **11:30 Uhr**) · Sa–So entspanntes Frühstück ab **08:30 Uhr**
+- **Tagesrhythmus:** Mo–Fr ohne Frühstück (1. Mahlzeit ab **11:30 Uhr**, an Lauftagen Bowl schon um **14:30 Uhr** für leichten Magen) · Sa–So Frühstück ab **08:30 Uhr**
 - **Einkaufsliste:** [Einkaufsliste Start (01.–03.01.)](../einkaufslisten/start-wochenende.md)
+
+### Sonntags-Meal-Prep (ca. 15–20 Min.)
+- Rote-Linsen-Kokos-Suppe am Freitag direkt in doppelter Menge kochen (spart am Samstag Mittag 15 Min.).
+- TK-Beeren für Freitag & Samstag morgens aus dem Tiefkühlfach in den Kühlschrank legen.
 
 ---
 

@@ -3,8 +3,13 @@
 **Wochenfokus:** Mediterrane & asiatische High-Protein-Küche — viel Fisch, Chili sin Carne als Meal-Prep und 2× Hähnchen.
 
 - **Ernährungsform:** Pescetarisch + ab und zu Hähnchen (kein rotes Fleisch)
-- **Tagesrhythmus:** Mo–Fr ohne Frühstück (1. Mahlzeit ab **11:30 Uhr**) · Sa–So entspanntes Frühstück ab **08:30 Uhr**
+- **Tagesrhythmus:** Mo–Fr ohne Frühstück (1. Mahlzeit ab **11:30 Uhr**, an Lauftagen Bowl schon um **14:30 Uhr** für leichten Magen) · Sa–So Frühstück ab **08:30 Uhr**
 - **Einkaufsliste:** [Einkaufsliste Woche 3 (18.–24.01.)](../einkaufslisten/woche-3.md)
+
+### Sonntags-Meal-Prep (ca. 15–20 Min.)
+- Sonntagabend (15 Min.): Schoko-Beeren-Overnight-Oats für Montag ansetzen.
+- Mittwochabend oder vormittags: Chili sin Carne in doppelter Menge kochen — am Donnerstag mittags nur mit Reis erwärmen.
+- TK-Spinat, Garnelen & Seelachs jeweils am Vorabend auftauen.
 
 ---
 
@@ -24,7 +29,7 @@
 | Uhrzeit | Mahlzeit | Gericht & Zutaten | kcal | P (g) | K (g) | F (g) |
 | :---: | :--- | :--- | :---: | :---: | :---: | :---: |
 | 11:30 | **Mittagessen (1. Mahlzeit)** | **Teriyaki-Garnelen-Reis-Bowl:** 70 g Basmatireis (roh), 180 g Garnelen, 200 g Brokkoli & Möhre, 1 EL Sesamöl (10 g), Sojasoße & Ingwer | 545 | 43 | 62 | 14 |
-| 15:00 | **Nachmittags-Bowl** | **Warmes Apfel-Walnuss-Porridge:** 60 g Haferflocken, 250 g Skyr natur, 1 Apfel (150 g), 10 g Walnüsse, Zimt | 520 | 39 | 66 | 11 |
+| 14:30 | **Nachmittags-Bowl** | **Warmes Apfel-Walnuss-Porridge:** 60 g Haferflocken, 250 g Skyr natur, 1 Apfel (150 g), 10 g Walnüsse, Zimt | 520 | 39 | 66 | 11 |
 | 16:45 | **Pre-Run-Snack** | **Banane & Reiswaffeln:** 1 Banane (110 g), 2 Reiswaffeln | 160 | 2 | 36 | 1 |
 | 19:00 | **Abendessen** | **Rote-Linsennudeln mit Thunfisch & Rucola:** 75 g rote Linsennudeln (roh), 1 Dose Thunfisch im eigenen Saft (150 g), 150 g Kirschtomaten, 50 g Rucola, 1 EL Olivenöl (10 g), Zitrone | 540 | 59 | 47 | 13 |
 | | **Tagessumme** | | **1.765** | **143** | **211** | **39** |
@@ -47,7 +52,7 @@
 | Uhrzeit | Mahlzeit | Gericht & Zutaten | kcal | P (g) | K (g) | F (g) |
 | :---: | :--- | :--- | :---: | :---: | :---: | :---: |
 | 11:30 | **Mittagessen (1. Mahlzeit)** | **Chili sin Carne (Meal-Prep) mit Reis & Skyr:** 100 g Kidneybohnen, 60 g rote Linsen (trocken), 150 g Tomate/Paprika, 50 g Basmatireis (roh), 120 g Skyr als Topping | 580 | 42 | 92 | 5 |
-| 15:00 | **Nachmittags-Bowl** | **Quark-Hafer-Banane mit Mandelmus:** 60 g Haferflocken, 250 g Magerquark, ½ Banane (55 g), 10 g Mandelmus | 495 | 41 | 58 | 11 |
+| 14:30 | **Nachmittags-Bowl** | **Quark-Hafer-Banane mit Mandelmus:** 60 g Haferflocken, 250 g Magerquark, ½ Banane (55 g), 10 g Mandelmus | 495 | 41 | 58 | 11 |
 | 16:45 | **Pre-Run-Snack** | **Halbe Banane & Honig-Reiswaffeln:** ½ Banane (55 g), 2 Reiswaffeln mit 1 TL Honig (10 g) | 140 | 2 | 33 | 0 |
 | 19:00 | **Abendessen** | **Ofenlachs mit Kartoffel-Wedges & Brokkoli:** 140 g Lachsfilet, 240 g Kartoffeln, 200 g Brokkoli, 1 TL Olivenöl (5 g), Zitrone | 535 | 39 | 43 | 23 |
 | | **Tagessumme** | | **1.750** | **124** | **226** | **39** |

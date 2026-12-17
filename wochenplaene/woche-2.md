@@ -3,8 +3,13 @@
 **Wochenfokus:** Wärmende Currys, Ofenfisch & bunte Bowls für kalte Januartage — fisch- und pflanzenbetont mit 2× Hähnchen.
 
 - **Ernährungsform:** Pescetarisch + ab und zu Hähnchen (kein rotes Fleisch)
-- **Tagesrhythmus:** Mo–Fr ohne Frühstück (1. Mahlzeit ab **11:30 Uhr**) · Sa–So entspanntes Frühstück ab **08:30 Uhr**
+- **Tagesrhythmus:** Mo–Fr ohne Frühstück (1. Mahlzeit ab **11:30 Uhr**, an Lauftagen Bowl schon um **14:30 Uhr** für leichten Magen) · Sa–So Frühstück ab **08:30 Uhr**
 - **Einkaufsliste:** [Einkaufsliste Woche 2 (11.–17.01.)](../einkaufslisten/woche-2.md)
+
+### Sonntags-Meal-Prep (ca. 15–20 Min.)
+- Sonntagabend (20 Min.): Kichererbsen-Hähnchen-Curry direkt in doppelter Portion für Montag & Dienstag (11:30 Uhr) vorkochen.
+- Overnight Oats Apfel-Zimt für Montagnachmittag im Schraubglas vorbereiten.
+- Eier und gewaschene Rohkost (Paprika, Gurke, Möhren) griffbereit in eine Box legen.
 
 ---
 
@@ -24,7 +29,7 @@
 | Uhrzeit | Mahlzeit | Gericht & Zutaten | kcal | P (g) | K (g) | F (g) |
 | :---: | :--- | :--- | :---: | :---: | :---: | :---: |
 | 11:30 | **Mittagessen (1. Mahlzeit)** | **Meal-Prep Curry (von Mo) mit mehr Reis:** 140 g Hähnchenbrust, 100 g Kichererbsen (gekocht), 150 g Blumenkohl/Tomate, 60 g Basmatireis (roh), 1 TL Rapsöl (5 g) | 575 | 47 | 74 | 10 |
-| 15:00 | **Nachmittags-Bowl** | **Skyr-Porridge mit Banane & Erdnussmus:** 60 g Haferflocken, 250 g Skyr natur, 1 Banane (110 g), 10 g Erdnussmus | 530 | 38 | 70 | 11 |
+| 14:30 | **Nachmittags-Bowl** | **Skyr-Porridge mit Banane & Erdnussmus:** 60 g Haferflocken, 250 g Skyr natur, 1 Banane (110 g), 10 g Erdnussmus | 530 | 38 | 70 | 11 |
 | 16:45 | **Pre-Run-Snack** | **Apfel & Reiswaffeln:** 2 Reiswaffeln, 1 Apfel (150 g) | 135 | 2 | 32 | 0 |
 | 19:00 | **Abendessen** | **Seelachs mit Ofenkartoffeln & Kräuterquark:** 180 g Seelachsfilet, 260 g Kartoffeln, 150 g Magerquark mit Kräutern, 150 g Möhren, 1 EL Olivenöl (10 g) | 545 | 58 | 49 | 13 |
 | | **Tagessumme** | | **1.785** | **145** | **225** | **34** |
@@ -47,7 +52,7 @@
 | Uhrzeit | Mahlzeit | Gericht & Zutaten | kcal | P (g) | K (g) | F (g) |
 | :---: | :--- | :--- | :---: | :---: | :---: | :---: |
 | 11:30 | **Mittagessen (1. Mahlzeit)** | **Bulgur-Bowl mit knusprigem Räuchertofu:** 65 g Bulgur (roh), 150 g Räuchertofu, 200 g Ofengemüse (Paprika, Zucchini), 100 g Skyr-Knoblauch-Dip, 1 TL Olivenöl (5 g) | 600 | 49 | 61 | 18 |
-| 15:00 | **Nachmittags-Bowl** | **Beeren-Quark-Hafer-Bowl:** 60 g Haferflocken, 250 g Magerquark, 100 g TK-Beeren, 10 g Kürbiskerne, Zimt | 490 | 42 | 56 | 11 |
+| 14:30 | **Nachmittags-Bowl** | **Beeren-Quark-Hafer-Bowl:** 60 g Haferflocken, 250 g Magerquark, 100 g TK-Beeren, 10 g Kürbiskerne, Zimt | 490 | 42 | 56 | 11 |
 | 16:45 | **Pre-Run-Snack** | **Banane & Honig-Reiswaffeln:** 1 Banane (110 g), 2 Reiswaffeln mit 1 TL Honig (10 g) | 195 | 2 | 44 | 1 |
 | 19:00 | **Abendessen** | **Vollkornpasta mit Garnelen & Blattspinat:** 75 g Vollkornnudeln (roh), 180 g Garnelen, 150 g Blattspinat, 100 g Kirschtomaten, 1 EL Olivenöl (10 g), Knoblauch | 550 | 48 | 58 | 14 |
 | | **Tagessumme** | | **1.835** | **141** | **219** | **44** |
