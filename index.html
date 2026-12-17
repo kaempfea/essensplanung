@@ -601,7 +601,7 @@
       weekId: "woche-1",
       view: "plan",
       filter: "all",
-      checked: JSON.parse(localStorage.getItem("essensplanung_cookbook_shop") || "{}")
+      checked: (() => { try { return JSON.parse(localStorage.getItem("essensplanung_cookbook_shop") || "{}"); } catch(e) { return {}; } })()
     };
 
     const fmt = n => n.toLocaleString("de-DE");
@@ -836,14 +836,14 @@
       }));
       app.querySelectorAll("input[data-key]").forEach(cb => cb.addEventListener("change", () => {
         state.checked[cb.dataset.key] = cb.checked;
-        localStorage.setItem("essensplanung_cookbook_shop", JSON.stringify(state.checked));
+        try { localStorage.setItem("essensplanung_cookbook_shop", JSON.stringify(state.checked)); } catch(e) {}
         render();
       }));
       const rs = document.getElementById("resetShop");
       if (rs) rs.addEventListener("click", () => {
         const pref = state.weekId + "|";
         Object.keys(state.checked).forEach(k => { if (k.startsWith(pref)) delete state.checked[k]; });
-        localStorage.setItem("essensplanung_cookbook_shop", JSON.stringify(state.checked));
+        try { localStorage.setItem("essensplanung_cookbook_shop", JSON.stringify(state.checked)); } catch(e) {}
         render();
       });
     }
