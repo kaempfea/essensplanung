@@ -932,6 +932,57 @@
     .portion-toggle { display: inline-flex; background: var(--sand); border-radius: 999px; padding: 3px; gap: 2px; border: 1px solid var(--border); }
     .pt-btn { border: none; background: transparent; color: var(--muted); padding: 4px 11px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; cursor: pointer; }
     .pt-btn.active { background: var(--paper); color: var(--ink); box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+  
+    .planner-card.collapsed {
+      padding: 14px 18px;
+    }
+    .planner-collapse-bar {
+      width: 100%;
+      border: none;
+      background: transparent;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px 14px;
+      cursor: pointer;
+      text-align: left;
+      color: var(--ink);
+    }
+    .planner-collapse-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+    .planner-collapse-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .planner-collapse-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .planner-collapse-btn {
+      flex: 0 0 auto;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--sand);
+      color: var(--ink);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .planner-body-wrap {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px dashed var(--sand-deep);
+    }
   </style>
 </head>
 <body>
@@ -1486,7 +1537,8 @@
       weekdayRunTime: savedPlanner.weekdayRunTime,
       applyPresetAllWeeks: savedPlanner.applyPresetAllWeeks,
       checked: (() => { try { return JSON.parse(localStorage.getItem("essensplanung_cookbook_shop") || "{}"); } catch (e) { return {}; } })(),
-      prepOpen: false
+      prepOpen: false,
+      plannerOpen: false
     };
 
     const MEAL_PREP_BY_WEEK = {
@@ -2388,76 +2440,98 @@
 
     function renderPlannerCard(w) {
       const activePresetId = getMatchingPresetId(w);
+      const activePreset = WEEK_PRESETS.find(p => p.id === activePresetId);
       const clSummary = w.carbLoadDays.length
         ? `<span class="summary-note">🍝 Automatisches Vorabend-Carb-Loading: ${w.carbLoadDays.map(d => d.weekday.slice(0, 2)).join(", ")}</span>`
         : "";
+      const runListCompact = w.runDays.length
+        ? w.runDays.map(d => `${d.weekday.slice(0, 2)} ${d.profile.short}`).join(" · ")
+        : "Nur Ruhetage";
+      const runTimeCompact = state.weekdayRunTime === "evening" ? "Mo–Fr Abends" : "Mo–Fr Morgens";
 
       return `
-        <section class="planner-card" aria-label="Laufplan konfigurieren">
-          <div class="planner-top">
-            <div class="planner-title-wrap">
-              <div class="kicker">Dein Laufplan · ${w.label}</div>
-              <h3>Wann läufst du &amp; welche Einheit steht an?</h3>
-              <p>Wähle per <strong>One-Click</strong> eine komplette Trainingswoche oder passe einzelne Tage flexibel an — dein Essensplan, Carb-Loading &amp; Einkaufsliste aktualisieren sich sofort.</p>
-            </div>
-            <div class="planner-controls">
-              <div class="time-toggle" role="group" aria-label="Werktags-Laufzeit">
-                <button class="time-opt ${state.weekdayRunTime === "evening" ? "active" : ""}" data-runtime="evening" title="Mo–Fr ohne Frühstück bis 11:30 Uhr, Lauf gegen 17:30 Uhr">🌆 Mo–Fr Abends</button>
-                <button class="time-opt ${state.weekdayRunTime === "morning" ? "active" : ""}" data-runtime="morning" title="Mo–Fr Pre-Run früh morgens, Lauf gegen 07:00 Uhr">🌅 Mo–Fr Morgens</button>
+        <section class="planner-card ${state.plannerOpen ? "" : "collapsed"}" aria-label="Laufplan konfigurieren">
+          <button id="togglePlannerBtn" class="planner-collapse-bar" type="button" aria-expanded="${state.plannerOpen ? "true" : "false"}">
+            <div class="planner-collapse-meta">
+              <div class="planner-collapse-title">
+                <span>🏃‍♀️ Laufplan · ${w.label}</span>
+                <span class="soft-pill" style="padding:2px 9px; font-size:0.74rem;">${activePreset ? activePreset.label : "Individuell"}</span>
+              </div>
+              <div class="planner-collapse-sub">
+                ${runListCompact} · ${runTimeCompact}${w.estKm > 0 ? ` · ~${Math.round(w.estKm)} km` : ""}
               </div>
             </div>
-          </div>
+            <span class="planner-collapse-btn">${state.plannerOpen ? "Einklappen ▴" : "Anpassen ▾"}</span>
+          </button>
 
-          <div class="planner-presets-wrap">
-            <div class="planner-presets-bar">
-              <span class="presets-label">⚡ One-Click-Wochenfilter</span>
-              <div class="preset-scope-row">
-                <label class="scope-check" title="Wenn aktiv, übernimmt ein One-Click-Filter das Wochenmuster direkt für alle Wochen im Januar">
-                  <input type="checkbox" id="presetAllWeeksToggle" ${state.applyPresetAllWeeks ? "checked" : ""} />
-                  <span>Für alle Wochen übernehmen</span>
-                </label>
-                ${w.days.length === 7 ? `<button class="preset-action-btn" id="applyAllWeeksBtn" title="Übernimmt das aktuelle Mo–So Muster auf alle Wochen">↻ Muster auf alle Wochen</button>` : ""}
-                <button class="preset-action-btn" id="resetWeekScheduleBtn">Standard (Default)</button>
+          ${state.plannerOpen ? `
+          <div class="planner-body-wrap">
+            <div class="planner-top">
+              <div class="planner-title-wrap">
+                <div class="kicker">Dein Laufplan · ${w.label}</div>
+                <h3>Wann läufst du &amp; welche Einheit steht an?</h3>
+                <p>Wähle per <strong>One-Click</strong> eine komplette Trainingswoche oder passe einzelne Tage flexibel an — dein Essensplan, Carb-Loading &amp; Einkaufsliste aktualisieren sich sofort.</p>
+              </div>
+              <div class="planner-controls">
+                <div class="time-toggle" role="group" aria-label="Werktags-Laufzeit">
+                  <button class="time-opt ${state.weekdayRunTime === "evening" ? "active" : ""}" data-runtime="evening" title="Mo–Fr ohne Frühstück bis 11:30 Uhr, Lauf gegen 17:30 Uhr">🌆 Mo–Fr Abends</button>
+                  <button class="time-opt ${state.weekdayRunTime === "morning" ? "active" : ""}" data-runtime="morning" title="Mo–Fr Pre-Run früh morgens, Lauf gegen 07:00 Uhr">🌅 Mo–Fr Morgens</button>
+                </div>
               </div>
             </div>
-            <div class="preset-grid">
-              ${WEEK_PRESETS.map(pr => `
-                <button class="preset-btn ${activePresetId === pr.id ? "active" : ""}" data-preset="${pr.id}" type="button">
-                  <strong>${pr.label}</strong>
-                  <span>${pr.desc}</span>
-                </button>
+
+            <div class="planner-presets-wrap">
+              <div class="planner-presets-bar">
+                <span class="presets-label">⚡ One-Click-Wochenfilter</span>
+                <div class="preset-scope-row">
+                  <label class="scope-check" title="Wenn aktiv, übernimmt ein One-Click-Filter das Wochenmuster direkt für alle Wochen im Januar">
+                    <input type="checkbox" id="presetAllWeeksToggle" ${state.applyPresetAllWeeks ? "checked" : ""} />
+                    <span>Für alle Wochen übernehmen</span>
+                  </label>
+                  ${w.days.length === 7 ? `<button class="preset-action-btn" id="applyAllWeeksBtn" title="Übernimmt das aktuelle Mo–So Muster auf alle Wochen">↻ Muster auf alle Wochen</button>` : ""}
+                  <button class="preset-action-btn" id="resetWeekScheduleBtn">Standard (Default)</button>
+                </div>
+              </div>
+              <div class="preset-grid">
+                ${WEEK_PRESETS.map(pr => `
+                  <button class="preset-btn ${activePresetId === pr.id ? "active" : ""}" data-preset="${pr.id}" type="button">
+                    <strong>${pr.label}</strong>
+                    <span>${pr.desc}</span>
+                  </button>
+                `).join("")}
+              </div>
+            </div>
+
+            <div class="planner-grid">
+              ${w.days.map(d => `
+                <div class="planner-day" data-wtype="${d.workoutId}">
+                  <div class="planner-day-head">
+                    <a class="planner-day-name" href="#day-${d.date}">${d.weekday.slice(0, 2)}, ${parseInt(d.date.slice(8, 10), 10)}.01.</a>
+                    ${d.carbLoadInfo ? `<span class="carbload-dot" title="${d.carbLoadInfo.text}">🍝 Load</span>` : ""}
+                  </div>
+                  <select class="workout-select" data-date="${d.date}" aria-label="Einheit für ${d.weekday}, ${fmtDateLong(d.date)}">
+                    ${workoutOptionsHtml(d.workoutId, true)}
+                  </select>
+                  <div class="planner-day-stats">
+                    <strong>${fmt(d.totals.kcal)} kcal</strong> · ${d.totals.k} g K<br/>
+                    ${d.totals.p} g Protein
+                  </div>
+                </div>
               `).join("")}
             </div>
-          </div>
 
-          <div class="planner-grid">
-            ${w.days.map(d => `
-              <div class="planner-day" data-wtype="${d.workoutId}">
-                <div class="planner-day-head">
-                  <a class="planner-day-name" href="#day-${d.date}">${d.weekday.slice(0, 2)}, ${parseInt(d.date.slice(8, 10), 10)}.01.</a>
-                  ${d.carbLoadInfo ? `<span class="carbload-dot" title="${d.carbLoadInfo.text}">🍝 Load</span>` : ""}
-                </div>
-                <select class="workout-select" data-date="${d.date}" aria-label="Einheit für ${d.weekday}, ${fmtDateLong(d.date)}">
-                  ${workoutOptionsHtml(d.workoutId, true)}
-                </select>
-                <div class="planner-day-stats">
-                  <strong>${fmt(d.totals.kcal)} kcal</strong> · ${d.totals.k} g K<br/>
-                  ${d.totals.p} g Protein
-                </div>
+            <div class="planner-summary">
+              <div class="summary-metrics">
+                <span>🏃‍♀️ <strong>${w.runDays.length}</strong> ${w.runDays.length === 1 ? "Lauftag" : "Lauftage"}${w.estKm > 0 ? ` (~${Math.round(w.estKm)} km)` : ""}</span>
+                <span>· Ø <strong>${fmt(w.avg.kcal)} kcal</strong>/Tag</span>
+                <span>· Ø <strong>${w.avg.p} g</strong> Protein</span>
+                <span>· Ø <strong>${w.avg.k} g</strong> Carbs</span>
+                <span>· Ø ${w.avg.f} g Fett</span>
               </div>
-            `).join("")}
-          </div>
-
-          <div class="planner-summary">
-            <div class="summary-metrics">
-              <span>🏃‍♀️ <strong>${w.runDays.length}</strong> ${w.runDays.length === 1 ? "Lauftag" : "Lauftage"}${w.estKm > 0 ? ` (~${Math.round(w.estKm)} km)` : ""}</span>
-              <span>· Ø <strong>${fmt(w.avg.kcal)} kcal</strong>/Tag</span>
-              <span>· Ø <strong>${w.avg.p} g</strong> Protein</span>
-              <span>· Ø <strong>${w.avg.k} g</strong> Carbs</span>
-              <span>· Ø ${w.avg.f} g Fett</span>
+              ${clSummary}
             </div>
-            ${clSummary}
           </div>
+          ` : ""}
         </section>
       `;
     }
@@ -2776,6 +2850,8 @@
         });
       }
 
+      const plBtn = document.getElementById("togglePlannerBtn");
+      if (plBtn) plBtn.addEventListener("click", () => { state.plannerOpen = !state.plannerOpen; render(); });
       const tpBtn = document.getElementById("togglePrepBtn");
       if (tpBtn) tpBtn.addEventListener("click", () => { state.prepOpen = !state.prepOpen; render(); });
       app.querySelectorAll(".quiet-btn[data-f]").forEach(btn => btn.addEventListener("click", () => {
